@@ -1,6 +1,6 @@
 {
   "name": "activate-unity-license",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "A GitHub Action to activate a Unity Game Engine license for CI/CD workflows.",
   "author": "buildalon",
   "license": "MIT",
@@ -27,13 +27,14 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "@vercel/ncc": "^0.45.0",
+    "esbuild": "^0.28.2",
     "shx": "^0.4.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "scripts": {
     "build": "npm run clean && npm run bundle",
-    "bundle": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
-    "clean": "npm install && npm update && shx rm -rf dist/ out/ node_modules/ && npm ci"
+    "bundle": "tsc --noEmit && node scripts/bundle.cjs",
+    "clean": "npm install && npm update && shx rm -rf dist/ out/ node_modules/ && npm ci",
+    "typecheck": "tsc --noEmit"
   }
 }
