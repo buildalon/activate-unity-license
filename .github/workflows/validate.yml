@@ -19,8 +19,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'schedule' && 'legacy' || inputs.editors || 'unity-6-and-newer' }}
   cancel-in-progress: true
 jobs:
+  changes:
+    permissions:
+      contents: read
+      pull-requests: read
+    # docs-only pull requests skip validation; validate-result still reports for them
+    uses: RageAgainstThePixel/workflows/.github/workflows/detect-changes.yml@main
   setup:
-    if: github.event.pull_request.draft == false
+    needs: changes
+    if: ${{ needs.changes.outputs.code == 'true' && github.event.pull_request.draft == false }}
     permissions:
       contents: read
     # pull requests and pushes test the streams Unity lists; the older editors run monthly or on demand. One group per
@@ -37,7 +44,8 @@ jobs:
   # license-cleanup deletes it after the run. Windows runners are a new machine every job, so the Windows license is
   # returned by the post step and not shared.
   license:
-    if: github.event.pull_request.draft == false
+    needs: changes
+    if: ${{ needs.changes.outputs.code == 'true' && github.event.pull_request.draft == false }}
     name: license ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -110,7 +118,7 @@ jobs:
   license-cleanup:
     needs: [license, validate]
     # a failed run keeps its license for rerun-validate's retries, up to its last attempt; the artifact expires in a day
-    if: ${{ always() && (needs.validate.result == 'success' || github.run_attempt >= 3) }}
+    if: ${{ always() && needs.license.result != 'skipped' && (needs.validate.result == 'success' || github.run_attempt >= 3) }}
     runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions:
@@ -129,6 +137,27 @@ jobs:
             count=$((count + 1))
           done
           echo "Deleted ${count} license artifacts"
+  # the one required check: passes when every job passed, or was skipped for a draft or a docs-only change
+  validate-result:
+    # the license job counts here, since it tests this action
+    needs: [changes, setup, license, validate]
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check results
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            case "${result}" in
+              success|skipped) ;;
+              *) exit 1 ;;
+            esac
+          done
   timeline:
     needs: [setup, license, validate]
     if: always()
