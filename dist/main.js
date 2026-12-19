@@ -20567,3146 +20567,2991 @@ See annotations for details.
 // node_modules/glob/dist/commonjs/index.min.js
 var require_index_min = __commonJS({
   "node_modules/glob/dist/commonjs/index.min.js"(exports2) {
-    "use strict";
-    var _ = (r, t) => () => {
-      try {
-        return t || r((t = { exports: {} }).exports, t), t.exports;
-      } catch (e) {
-        throw t = 0, e;
+    Object.defineProperty(exports2, Symbol.toStringTag, { value: `Module` });
+    var e = Object.create;
+    var t = Object.defineProperty;
+    var n = Object.getOwnPropertyDescriptor;
+    var r = Object.getOwnPropertyNames;
+    var i = Object.getPrototypeOf;
+    var a = Object.prototype.hasOwnProperty;
+    var o = (e2, i2, o2, s2) => {
+      if (i2 && typeof i2 == `object` || typeof i2 == `function`) for (let c2 of r(i2)) !a.call(e2, c2) && c2 !== o2 && (s2 = n(i2, c2), t(e2, c2, { get: s2 && s2.get && !s2.configurable ? s2.get : () => i2[c2], enumerable: !s2 || s2.enumerable }));
+      return e2;
+    };
+    var s = (n2, r2, s2) => (s2 = n2 == null ? {} : e(i(n2)), o(r2 || !n2 || !n2.__esModule || !a.call(n2, `default`) ? t(s2, `default`, { value: n2, enumerable: true }) : s2, n2));
+    var c = require("node:url");
+    var l = require("node:path");
+    var u = require("fs");
+    var d = require("node:fs");
+    var f = require("node:fs/promises");
+    d = s(d, 1);
+    var p = (e2, t2, n2) => {
+      let r2 = e2 instanceof RegExp ? m(e2, n2) : e2, i2 = t2 instanceof RegExp ? m(t2, n2) : t2, a2 = r2 !== null && i2 != null && h(r2, i2, n2);
+      return a2 && { start: a2[0], end: a2[1], pre: n2.slice(0, a2[0]), body: n2.slice(a2[0] + r2.length, a2[1]), post: n2.slice(a2[1] + i2.length) };
+    };
+    var m = (e2, t2) => {
+      let n2 = t2.match(e2);
+      return n2 ? n2[0] : null;
+    };
+    var h = (e2, t2, n2) => {
+      let r2, i2, a2, o2, s2, c2 = n2.indexOf(e2), l2 = n2.indexOf(t2, c2 + 1), u2 = c2;
+      if (c2 >= 0 && l2 > 0) {
+        if (e2 === t2) return [c2, l2];
+        for (r2 = [], a2 = n2.length; u2 >= 0 && !s2; ) {
+          if (u2 === c2) r2.push(u2), c2 = n2.indexOf(e2, u2 + 1);
+          else if (r2.length === 1) {
+            let e3 = r2.pop();
+            e3 !== void 0 && (s2 = [e3, l2]);
+          } else (i2 = r2.pop()) !== void 0 && i2 < a2 && (a2 = i2, o2 = l2), l2 = n2.indexOf(t2, u2 + 1);
+          u2 = c2 < l2 && c2 >= 0 ? c2 : l2;
+        }
+        r2.length && o2 !== void 0 && (s2 = [a2, o2]);
+      }
+      return s2;
+    };
+    var g = `\0SLASH` + Math.random() + `\0`;
+    var _ = `\0OPEN` + Math.random() + `\0`;
+    var v = `\0CLOSE` + Math.random() + `\0`;
+    var y = `\0COMMA` + Math.random() + `\0`;
+    var ee = `\0PERIOD` + Math.random() + `\0`;
+    var te = new RegExp(g, `g`);
+    var ne = new RegExp(_, `g`);
+    var re = new RegExp(v, `g`);
+    var b = new RegExp(y, `g`);
+    var ie = new RegExp(ee, `g`);
+    var ae = /\\\\/g;
+    var oe = /\\{/g;
+    var se = /\\}/g;
+    var ce = /\\,/g;
+    var le = /\\\./g;
+    function ue(e2) {
+      return isNaN(e2) ? e2.charCodeAt(0) : parseInt(e2, 10);
+    }
+    function de(e2) {
+      return e2.replace(te, `\\`).replace(ne, `{`).replace(re, `}`).replace(b, `,`).replace(ie, `.`);
+    }
+    function et(e2, t2) {
+      for (let n2 = 0; n2 < t2.length; n2++) e2.push(t2[n2]);
+    }
+    function tt(e2) {
+      let t2 = [], n2 = ``;
+      for (; ; ) {
+        let r2 = p(`{`, `}`, e2);
+        if (!r2) {
+          let r3 = e2.split(`,`);
+          return r3[0] = n2 + r3[0], et(t2, r3), t2;
+        }
+        let { pre: i2, body: a2, post: o2 } = r2, s2 = i2.split(`,`);
+        if (s2[0] = n2 + s2[0], s2[s2.length - 1] += `{` + a2 + `}`, !o2.length) return et(t2, s2), t2;
+        n2 = s2.pop(), et(t2, s2), e2 = o2;
+      }
+    }
+    function nt(e2, t2 = {}) {
+      if (!e2) return [];
+      let { max: n2 = 1e5, maxLength: r2 = 4e6, maxDepth: i2 = 1e3, maxRewrites: a2 = 1e3 } = t2;
+      return e2.slice(0, 2) === `{}` && (e2 = `\\{\\}` + e2.slice(2)), ct(e2.replace(ae, g).replace(oe, _).replace(se, v).replace(ce, y).replace(le, ee), n2, r2, i2, 0, a2, true).map(de);
+    }
+    function rt(e2) {
+      return `{` + e2 + `}`;
+    }
+    function it(e2) {
+      return /^-?0\d/.test(e2);
+    }
+    function at(e2, t2) {
+      return e2 <= t2;
+    }
+    function ot(e2, t2) {
+      return e2 >= t2;
+    }
+    function x(e2, t2, n2, r2, i2, a2) {
+      let o2 = [], s2 = 0;
+      for (let c2 = 0; c2 < e2.length; c2++) for (let l2 = 0; l2 < n2.length; l2++) {
+        if (o2.length >= r2) return o2;
+        let u2 = e2[c2] + t2 + n2[l2];
+        if (!a2 || u2) {
+          if (s2 + u2.length > i2) return o2;
+          o2.push(u2), s2 += u2.length;
+        }
+      }
+      return o2;
+    }
+    function st(e2, t2, n2, r2) {
+      let i2 = e2.split(/\.\./), a2 = [];
+      if (i2[0] === void 0 || i2[1] === void 0) return a2;
+      let o2 = ue(i2[0]), s2 = ue(i2[1]), c2 = Math.max(i2[0].length, i2[1].length), l2 = i2.length === 3 && i2[2] !== void 0 ? Math.max(Math.abs(ue(i2[2])), 1) : 1, u2 = at;
+      s2 < o2 && (l2 *= -1, u2 = ot);
+      let d2 = i2.some(it), f2 = 0;
+      for (let e3 = o2; u2(e3, s2) && a2.length < n2; e3 += l2) {
+        let n3;
+        if (t2) (n3 = String.fromCharCode(e3)) === `\\` && (n3 = ``);
+        else if (n3 = String(e3), d2) {
+          let t3 = c2 - n3.length;
+          if (t3 > 0) {
+            let r3 = Array(t3 + 1).join(`0`);
+            n3 = e3 < 0 ? `-` + r3 + n3.slice(1) : r3 + n3;
+          }
+        }
+        if (f2 + n3.length > r2) break;
+        a2.push(n3), f2 += n3.length;
+      }
+      return a2;
+    }
+    function ct(e2, t2, n2, r2, i2, a2, o2) {
+      if (i2 > r2) return [e2];
+      let s2 = [``], c2 = 0, l2 = false, u2 = true;
+      for (; ; ) {
+        let d2 = p(`{`, `}`, e2);
+        if (!d2) return x(s2, e2, [``], t2, n2, l2);
+        let f2 = d2.pre;
+        if (/\$$/.test(f2)) {
+          if (s2 = x(s2, f2 + `{` + d2.body + `}`, [``], t2, n2, l2 && !d2.post.length), u2 = false, !d2.post.length) break;
+          e2 = d2.post;
+          continue;
+        }
+        let m2 = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(d2.body), h2 = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(d2.body), g2 = m2 || h2, _2 = d2.body.indexOf(`,`) >= 0, y2;
+        if (!g2 && !_2) {
+          if (c2 < a2 && d2.post.match(/,(?!,).*\}/)) {
+            c2++, e2 = d2.pre + `{` + d2.body + v + d2.post, o2 = true;
+            continue;
+          }
+          return x(s2, f2 + `{` + d2.body + `}` + d2.post, [``], t2, n2, l2);
+        }
+        if (u2 &&= (l2 = o2 && !g2, false), g2) y2 = st(d2.body, h2, t2, n2);
+        else {
+          let o3 = tt(d2.body);
+          if (o3.length === 1 && o3[0] !== void 0 && (o3 = ct(o3[0], t2, n2, r2, i2 + 1, a2, false).map(rt), o3.length === 1)) {
+            if (s2 = x(s2, f2 + o3[0], [``], t2, n2, l2 && !d2.post.length), !d2.post.length) break;
+            e2 = d2.post;
+            continue;
+          }
+          let c3 = l2 && !d2.post.length && !f2;
+          for (let e3 = 0; c3 && e3 < s2.length; e3++) s2[e3] && (c3 = false);
+          y2 = [];
+          let u3 = 0;
+          e: for (let e3 = 0; e3 < o3.length; e3++) {
+            let s3 = ct(o3[e3], t2, n2, r2, i2 + 1, a2, false);
+            for (let e4 = 0; e4 < s3.length; e4++) {
+              let r3 = s3[e4];
+              if (!c3 || r3) {
+                if (y2.length >= t2 || u3 + r3.length > n2) break e;
+                y2.push(r3), u3 += r3.length;
+              }
+            }
+          }
+        }
+        if (s2 = x(s2, f2, y2, t2, n2, l2 && !d2.post.length), !d2.post.length) break;
+        e2 = d2.post;
+      }
+      return s2;
+    }
+    var S = (e2, t2) => e2 === t2 ? { t: `lit`, ch: String(e2) } : { t: `class`, re: RegExp(`^[${e2}-${t2}]$`) };
+    var lt = (e2, t2) => t2.map((t3) => [S(e2, e2), ...t3]);
+    var C = (e2, t2) => {
+      let n2 = 0;
+      for (; n2 < e2.length && e2[n2] === t2[n2]; ) n2++;
+      if (n2) {
+        let r3 = Array.from(e2.slice(0, n2), (e3) => S(+e3, +e3));
+        return C(e2.slice(n2), t2.slice(n2)).map((e3) => [...r3, ...e3]);
+      }
+      if (!e2) return [[]];
+      let r2 = +e2[0], i2 = +t2[0], a2 = e2.slice(1), o2 = t2.slice(1), s2 = `0`.repeat(a2.length), c2 = `9`.repeat(a2.length), l2 = [];
+      a2 !== s2 && l2.push(...lt(r2++, C(a2, c2)));
+      let u2 = o2 === c2 ? [] : lt(i2--, C(s2, o2));
+      return r2 <= i2 && l2.push([S(r2, i2), ...Array.from(a2, () => S(0, 9))]), l2.push(...u2), l2;
+    };
+    var ut = (e2, t2, n2) => {
+      if (n2) return C(String(e2).padStart(n2, `0`), String(t2).padStart(n2, `0`));
+      let r2 = [];
+      for (let n3 = String(e2).length; n3 <= String(t2).length; n3++) {
+        let i2 = Math.max(e2, n3 === 1 ? 0 : 10 ** (n3 - 1)), a2 = Math.min(t2, 10 ** n3 - 1);
+        r2.push(...C(String(i2), String(a2)));
+      }
+      return r2;
+    };
+    var dt = (e2, t2) => {
+      let n2 = Number(e2), r2 = Number(t2);
+      if (!Number.isSafeInteger(n2) || !Number.isSafeInteger(r2)) return;
+      n2 > r2 && ([n2, r2] = [r2, n2]);
+      let i2 = /^-?0\d/.test(e2) || /^-?0\d/.test(t2) ? Math.max(e2.length, t2.length) : 0, a2 = [];
+      if (n2 < 0) {
+        let e3 = ut(Math.max(-r2, 1), -n2, i2 && i2 - 1);
+        a2.push(...e3.map((e4) => [{ t: `lit`, ch: `-` }, ...e4]));
+      }
+      return r2 >= 0 && a2.push(...ut(Math.max(n2, 0), r2, i2)), a2;
+    };
+    var en = { "[:alnum:]": [`\\p{L}\\p{Nl}\\p{Nd}`], "[:alpha:]": [`\\p{L}\\p{Nl}`], "[:ascii:]": [`\\x00-\\x7f`], "[:blank:]": [`\\p{Zs}\\t`], "[:cntrl:]": [`\\p{Cc}`], "[:digit:]": [`\\p{Nd}`], "[:graph:]": [`\\p{Z}\\p{C}`, true], "[:lower:]": [`\\p{Ll}`], "[:print:]": [`\\p{C}`, true], "[:punct:]": [`\\p{P}\\p{S}`], "[:space:]": [`\\p{Z}\\t\\r\\n\\v\\f`], "[:upper:]": [`\\p{Lu}`], "[:word:]": [`\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}`], "[:xdigit:]": [`A-Fa-f0-9`] };
+    var w = (e2) => e2.replace(/[[\]\\^-]/g, `\\$&`);
+    var tn = /$./;
+    var nn = (e2, t2, n2 = false, r2) => {
+      let i2 = (e3) => {
+        let t3 = r2 ? e3.normalize(r2) : e3;
+        return [...t3].length === 1 ? t3 : e3;
+      }, a2 = t2;
+      if (e2.charAt(a2) !== `[`) throw Error(`not in a brace expression`);
+      let o2 = [], s2 = [], c2 = a2 + 1, l2 = false, u2 = false, d2 = false, f2 = a2, p2 = ``;
+      e: for (; c2 < e2.length; ) {
+        let t3 = String.fromCodePoint(e2.codePointAt(c2));
+        if ((t3 === `!` || t3 === `^`) && c2 === a2 + 1) {
+          d2 = true, c2++;
+          continue;
+        }
+        if (t3 === `]` && l2 && !u2) {
+          f2 = c2 + 1;
+          break;
+        }
+        if (l2 = true, t3 === `\\` && !u2) {
+          u2 = true, c2++;
+          continue;
+        }
+        if (t3 === `[` && !u2) {
+          for (let [t4, [n4, r3]] of Object.entries(en)) if (e2.startsWith(t4, c2)) {
+            if (p2) return [tn, e2.length - a2];
+            c2 += t4.length, r3 ? s2.push(n4) : o2.push(n4);
+            continue e;
+          }
+        }
+        u2 = false;
+        let n3 = i2(t3);
+        p2 ? (n3.codePointAt(0) > p2.codePointAt(0) ? o2.push(w(p2) + `-` + w(n3)) : n3 === p2 && o2.push(w(n3)), p2 = ``, c2 += t3.length) : e2.startsWith(`-]`, c2 + t3.length) ? (o2.push(w(n3 + `-`)), c2 += t3.length + 1) : e2.startsWith(`-`, c2 + t3.length) ? (p2 = n3, c2 += t3.length + 1) : (o2.push(w(n3)), c2 += t3.length);
+      }
+      if (f2 < c2) return [tn, 0];
+      if (!o2.length && !s2.length) return [tn, e2.length - a2];
+      let m2 = `[` + (d2 ? `^` : ``) + o2.join(``) + `]`, h2 = `[` + (d2 ? `` : `^`) + s2.join(``) + `]`, g2 = `^` + (o2.length && s2.length ? `(` + m2 + `|` + h2 + `)` : o2.length ? m2 : h2);
+      return [new RegExp(g2, n2 ? `iu` : `u`), f2 - a2];
+    };
+    var rn = { t: `match`, id: 0 };
+    var T = (e2) => ({ t: `lit`, ch: e2 });
+    var an = (e2) => e2.replace(/[\\^$.*+?()[\]{}|/]/g, `\\$&`);
+    var on = (e2) => RegExp(`^${an(e2)}$`, `iu`);
+    var E = /* @__PURE__ */ new Map();
+    var sn = (e2) => {
+      let t2 = E.get(e2);
+      return t2 || (t2 = on(e2), E.size >= 1e3 && E.clear(), E.set(e2, t2)), t2;
+    };
+    var cn = (e2, t2) => {
+      if (t2 === e2.ch) return true;
+      if (!e2.re) return false;
+      let n2 = t2.charCodeAt(0);
+      if (n2 >= 128) return e2.re.test(t2);
+      let r2 = e2.ascii ??= /* @__PURE__ */ new Uint8Array(128);
+      return r2[n2] ||= e2.re.test(t2) ? 1 : 2, r2[n2] === 1;
+    };
+    var ln = (e2, t2, n2, r2, i2) => {
+      let a2 = [];
+      for (let o2 = 0; o2 < e2.length; ) {
+        let s2 = String.fromCodePoint(e2.codePointAt(o2));
+        if (i2) {
+          let t3 = s2 === `\\` && e2.startsWith(i2, o2 + 1) ? 1 : 0;
+          if (t3 || s2 === i2) {
+            let n3 = o2 + t3 + i2.length, r3 = e2.indexOf(i2, n3), s3 = /^(-?\d+)\.\.(-?\d+)$/.exec(e2.slice(n3, r3)), c2 = r3 !== -1 && s3 && dt(s3[1], s3[2]);
+            if (c2) {
+              a2.push({ t: `ext`, type: `@`, alts: c2 }), o2 = r3 + i2.length;
+              continue;
+            }
+          }
+        }
+        if (s2 === `\\`) {
+          let t3 = e2.codePointAt(o2 + 1), n3 = t3 === void 0 ? s2 : String.fromCodePoint(t3);
+          a2.push(T(n3)), o2 += 1 + n3.length;
+        } else {
+          if (s2 === `[`) {
+            let [n3, i3] = nn(e2, o2, t2, r2);
+            if (i3) {
+              a2.push({ t: `class`, re: n3 }), o2 += i3;
+              continue;
+            }
+          }
+          !n2 && `!?+*@`.includes(s2) && e2[o2 + 1] === `(` ? (a2.push({ t: `open`, type: s2 }), o2 += 2) : (a2.push(!n2 && s2 === `|` ? { t: `bar` } : !n2 && s2 === `)` ? { t: `close` } : s2 === `*` ? { t: `star` } : s2 === `?` ? { t: `any` } : T(s2)), o2 += s2.length);
+        }
+      }
+      return a2;
+    };
+    var un = (e2) => {
+      let t2 = /* @__PURE__ */ new Map(), n2 = [];
+      return e2.forEach((e3, r2) => {
+        e3.t === `open` ? n2.push(r2) : e3.t === `close` && n2.length && t2.set(n2.pop(), r2);
+      }), t2;
+    };
+    var dn = (e2, t2, n2, r2, i2) => {
+      let a2 = [], o2 = [a2];
+      for (let s2 = n2; s2 < r2; s2++) {
+        let n3 = e2[s2], r3 = t2.get(s2);
+        if (n3.t === `open` && r3 !== void 0) {
+          let i3 = dn(e2, t2, s2 + 1, r3, false);
+          a2.push({ t: `ext`, type: n3.type, alts: i3 }), s2 = r3;
+        } else n3.t === `bar` && !i2 ? o2.push(a2 = []) : n3.t === `open` ? a2.push(T(n3.type), T(`(`)) : n3.t === `bar` ? a2.push(T(`|`)) : n3.t === `close` ? a2.push(T(`)`)) : a2.push(n3);
+      }
+      return o2;
+    };
+    var er = (e2, t2) => {
+      let n2 = [], r2 = ``, i2 = () => {
+        for (let e3 of r2.normalize(t2)) n2.push(T(e3));
+        r2 = ``;
+      };
+      for (let a2 of e2) a2.t === `lit` ? r2 += a2.ch : (i2(), n2.push(a2.t === `ext` ? { ...a2, alts: a2.alts.map((e3) => er(e3, t2)) } : a2));
+      return i2(), n2;
+    };
+    var tr = (e2, t2) => {
+      let n2 = 1, r2 = (e3) => ({ t: `split`, id: n2++, out: e3 }), i2 = (e3, t3) => e3.reduceRight((e4, t4) => a2(t4, e4), t3), a2 = (e3, a3) => {
+        switch (e3.t) {
+          case `lit`:
+            let r3 = t2 ? sn(e3.ch) : void 0;
+            return { t: `lit`, id: n2++, ch: e3.ch, re: r3, next: a3 };
+          case `any`:
+          case `star`:
+            return { t: e3.t, id: n2++, next: a3 };
+          case `class`:
+            return { t: `class`, id: n2++, re: e3.re, next: a3 };
+        }
+        let o2 = (t3) => e3.alts.map((e4) => i2(e4, t3));
+        switch (e3.type) {
+          case `@`:
+            return r2(o2(a3));
+          case `?`:
+            return r2([a3, ...o2(a3)]);
+          case `!`:
+            return { t: `neg`, id: n2++, sub: r2(o2(rn)), next: a3 };
+        }
+        let s2 = r2([]), c2 = r2(o2(s2));
+        return s2.out.push(a3, c2), e3.type === `*` ? s2 : c2;
+      };
+      return [i2(e2, rn), n2];
+    };
+    var nr = (e2) => {
+      let t2 = [], n2 = /* @__PURE__ */ new Set(), r2 = (e3) => e3.t === `match` ? `match` : String(e3.id), i2 = (e3, a2) => {
+        if (e3.t === `match` || n2.has(e3)) return;
+        n2.add(e3);
+        let o2 = (n3) => t2.push(`${a2}${e3.id}: ${n3}`);
+        switch (e3.t) {
+          case `split`:
+            o2(`split -> ${e3.out.map(r2).join(`, `)}`);
+            for (let t3 of e3.out) i2(t3, a2);
+            return;
+          case `neg`:
+            return o2(`!(${r2(e3.sub)}) -> ${r2(e3.next)}`), i2(e3.sub, a2 + `  `), i2(e3.next, a2);
+          case `lit`:
+            o2(`${JSON.stringify(e3.ch)} -> ${r2(e3.next)}`);
+            break;
+          case `class`:
+            o2(`${e3.re} -> ${r2(e3.next)}`);
+            break;
+          default:
+            o2(`${e3.t === `any` ? `?` : `*`} -> ${r2(e3.next)}`);
+        }
+        i2(e3.next, a2);
+      };
+      return i2(e2, ``), [`start -> ${r2(e2)}`, ...t2].join(`
+`);
+    };
+    var rr = class {
+      gen;
+      threads = [];
+      match = false;
+      runs = [];
+      ids = [];
+      constructor(e2) {
+        this.gen = e2;
+      }
+      get dead() {
+        return !this.threads.length && !this.match && !this.runs.length;
       }
     };
-    var Ge = _(($) => {
-      "use strict";
-      Object.defineProperty($, "__esModule", { value: true });
-      $.range = $.balanced = void 0;
-      var Us = (r, t, e) => {
-        let s = r instanceof RegExp ? $e(r, e) : r, i = t instanceof RegExp ? $e(t, e) : t, n = s !== null && i != null && (0, $.range)(s, i, e);
-        return n && { start: n[0], end: n[1], pre: e.slice(0, n[0]), body: e.slice(n[0] + s.length, n[1]), post: e.slice(n[1] + i.length) };
-      };
-      $.balanced = Us;
-      var $e = (r, t) => {
-        let e = t.match(r);
-        return e ? e[0] : null;
-      }, qs = (r, t, e) => {
-        let s, i, n, o, h, a = e.indexOf(r), c = e.indexOf(t, a + 1), l = a;
-        if (a >= 0 && c > 0) {
-          if (r === t) return [a, c];
-          for (s = [], n = e.length; l >= 0 && !h; ) {
-            if (l === a) s.push(l), a = e.indexOf(r, l + 1);
-            else if (s.length === 1) {
-              let u = s.pop();
-              u !== void 0 && (h = [u, c]);
-            } else i = s.pop(), i !== void 0 && i < n && (n = i, o = c), c = e.indexOf(t, l + 1);
-            l = a < c && a >= 0 ? a : c;
-          }
-          s.length && o !== void 0 && (h = [n, o]);
-        }
-        return h;
-      };
-      $.range = qs;
-    });
-    var Ve = _((k) => {
-      "use strict";
-      Object.defineProperty(k, "__esModule", { value: true });
-      k.EXPANSION_MAX_STEPS = k.EXPANSION_MAX_REWRITES = k.EXPANSION_MAX_DEPTH = k.EXPANSION_MAX_LENGTH = k.EXPANSION_MAX = void 0;
-      k.expand = Ke;
-      k.default = Ke;
-      var Xs = Ge(), ze = "\0SLASH" + Math.random().toFixed(16) + "\0", Ue = "\0OPEN" + Math.random().toFixed(16) + "\0", wt = "\0CLOSE" + Math.random().toFixed(16) + "\0", qe = "\0COMMA" + Math.random().toFixed(16) + "\0", Xe = "\0PERIOD" + Math.random().toFixed(16) + "\0", Hs = new RegExp(ze, "g"), Ks = new RegExp(Ue, "g"), Vs = new RegExp(wt, "g"), Zs = new RegExp(qe, "g"), Js = new RegExp(Xe, "g"), Ys = /\\\\/g, Qs = /\\{/g, ti = /\\}/g, ei = /\\,/g, si = /\\\./g;
-      k.EXPANSION_MAX = 1e5;
-      k.EXPANSION_MAX_LENGTH = 4e6;
-      k.EXPANSION_MAX_DEPTH = 1e3;
-      k.EXPANSION_MAX_REWRITES = 1e3;
-      k.EXPANSION_MAX_STEPS = 2e7;
-      var ii = 16;
-      function Zt(r) {
-        return isNaN(r) ? r.charCodeAt(0) : parseInt(r, 10);
+    var ir = 0;
+    var ar = 0;
+    var D = (e2 = 1) => {
+      if ((ir += e2) > ar) throw RangeError(`pattern is too complex to match`);
+    };
+    var or = (e2, t2) => (D(), e2.ids.length !== t2.ids.length || e2.runs.length !== t2.runs.length || e2.ids.some((e3, n2) => e3 !== t2.ids[n2]) ? false : e2.runs.every((e3) => t2.runs.some((t3) => t3.neg === e3.neg && or(t3.state, e3.state))));
+    var sr = (e2) => ({ has: new Float64Array(e2), seen: new Float64Array(e2), gen: 0 });
+    var cr = class {
+      dots;
+      dotStart;
+      #e;
+      constructor(e2, t2, n2) {
+        this.dots = e2, this.dotStart = t2, this.#e = n2;
       }
-      function ni(r) {
-        return r.indexOf("\\") === -1 ? r : r.replace(Ys, ze).replace(Qs, Ue).replace(ti, wt).replace(ei, qe).replace(si, Xe);
+      state() {
+        return new rr(++this.#e.gen);
       }
-      function ri(r) {
-        return r.indexOf("\0") === -1 ? r : r.replace(Hs, "\\").replace(Ks, "{").replace(Vs, "}").replace(Zs, ",").replace(Js, ".");
+      done(e2) {
+        return D(e2.threads.length + 1), e2.ids = e2.threads.map((e3) => e3.id).sort((e3, t2) => e3 - t2), e2.match && e2.ids.unshift(rn.id), e2;
       }
-      function Jt(r, t) {
-        for (let e = 0; e < t.length; e++) r.push(t[e]);
+      #t(e2, t2) {
+        let { seen: n2 } = this.#e;
+        return n2[t2.id] !== e2.gen && (n2[t2.id] = e2.gen, true);
       }
-      function He(r, t, e) {
-        if (e.remaining < 0) return;
-        let s = (0, Xs.range)("{", "}", t), i = s !== void 0 && t.indexOf("{") < s[0];
-        if (e.remaining -= s && !i ? s[1] + 1 : r.length, !(!s || e.remaining < 0)) return { end: s[1], pre: r.slice(0, s[0]), body: r.slice(s[0] + 1, s[1]), post: r.slice(s[1] + 1), unmatched: i };
+      #n(e2, t2) {
+        let { has: n2 } = this.#e;
+        return n2[t2.id] !== e2.gen && (n2[t2.id] = e2.gen, e2.threads.push(t2), true);
       }
-      function oi(r, t) {
-        t.remaining -= r.length;
-        let e = [];
-        for (let n = 0; n < r.length; n++) {
-          let o = r.charCodeAt(n);
-          o === 123 ? e.push(n) : o === 125 && e.length && e.pop();
-        }
-        let s = "", i = 0;
-        for (let n = 0; n < e.length; n++) {
-          let o = e[n];
-          s += r.slice(i, o) + "\0", i = o + 1;
-        }
-        return s + r.slice(i);
+      restricted(e2, t2) {
+        return t2 && (this.dots || this.dotStart && e2 === 0);
       }
-      function hi(r, t) {
-        if (t.remaining -= r.length, t.remaining < 0) return false;
-        let e = false;
-        for (let s = r.length - 1; s >= 0; s--) {
-          let i = r.charCodeAt(s);
-          if (i === 125) e = true;
-          else if (i === 10 || i === 13 || i === 8232 || i === 8233) e = false;
-          else if (i === 44 && e && r.charCodeAt(s + 1) !== 44) return true;
-        }
-        return false;
-      }
-      function ai(r, t) {
-        let e = [], s = "";
-        for (; ; ) {
-          let i = He(r, r, t);
-          if (t.remaining < 0) return;
-          if (!i) {
-            let c = r.split(",");
-            return c[0] = s + c[0], Jt(e, c), e;
-          }
-          let { pre: n, body: o, post: h } = i, a = n.split(",");
-          if (a[0] = s + a[0], a[a.length - 1] += "{" + o + "}", !h.length) return Jt(e, a), e;
-          s = a.pop(), Jt(e, a), r = h;
+      add(e2, t2, n2, r2) {
+        switch (D(), t2.t) {
+          case `split`:
+            if (!this.#t(e2, t2)) return;
+            for (let i3 of t2.out) this.add(e2, i3, n2, r2);
+            return;
+          case `neg`:
+            if (!this.#t(e2, t2)) return;
+            let i2 = this.state();
+            return this.add(i2, t2.sub, n2, false), this.done(i2), this.addRun(e2, { t: `run`, neg: t2, state: i2 }, n2, r2);
+          case `star`:
+            if (this.restricted(n2, r2)) return;
+            this.#n(e2, t2) && this.add(e2, t2.next, n2, r2);
+            return;
+          case `match`:
+            e2.match = true;
+            return;
+          default:
+            this.#n(e2, t2);
         }
       }
-      function K(r, t) {
-        return r === void 0 || isNaN(r) ? t : r;
+      addRun(e2, t2, n2, r2) {
+        for (let n3 of e2.runs) if (n3.neg === t2.neg && or(n3.state, t2.state)) return;
+        e2.runs.push(t2), t2.state.match || this.add(e2, t2.neg.next, n2, r2);
       }
-      function Ke(r, t = {}) {
-        if (!r) return [];
-        let e = K(t.max, k.EXPANSION_MAX), s = K(t.maxLength, k.EXPANSION_MAX_LENGTH), i = K(t.maxDepth, k.EXPANSION_MAX_DEPTH), n = K(t.maxRewrites, k.EXPANSION_MAX_REWRITES), o = K(t.maxSteps, k.EXPANSION_MAX_STEPS);
-        return r.slice(0, 2) === "{}" && (r = "\\{\\}" + r.slice(2)), Yt(ni(r), e, s, i, 0, n, { remaining: o }, true).map(ri);
-      }
-      function ci(r) {
-        return "{" + r + "}";
-      }
-      function Be(r) {
-        return /^-?0\d/.test(r);
-      }
-      function li(r, t) {
-        return r <= t;
-      }
-      function ui(r, t) {
-        return r >= t;
-      }
-      function V(r, t, e, s, i, n, o) {
-        let h = [], a = 0, c;
-        t: for (let l = 0; l < r.length; l++) {
-          let u = r[l] + t, f = e;
-          n && !u && (c || (c = e.filter((d) => d)), f = c);
-          for (let d = 0; d < f.length; d++) {
-            if (h.length >= s) break t;
-            let p = u + f[d];
-            if (a + p.length > i) break t;
-            h.push(p), a += p.length;
-          }
+      step(e2, t2, n2, r2) {
+        let i2 = this.state();
+        for (let a2 of e2.threads) switch (a2.t) {
+          case `lit`:
+            cn(a2, t2) && this.add(i2, a2.next, n2 + 1, r2);
+            break;
+          case `any`:
+            this.restricted(n2, r2) || this.add(i2, a2.next, n2 + 1, r2);
+            break;
+          case `class`:
+            !this.restricted(n2, r2) && a2.re.test(t2) && this.add(i2, a2.next, n2 + 1, r2);
+            break;
+          case `star`:
+            this.restricted(n2, r2) || this.add(i2, a2, n2 + 1, r2);
         }
-        return o.remaining -= h.length, h;
-      }
-      function fi(r, t, e, s, i) {
-        let n = r.split(/\.\./), o = [];
-        if (n[0] === void 0 || n[1] === void 0) return o;
-        let h = Zt(n[0]), a = Zt(n[1]), c = Math.max(n[0].length, n[1].length), l = n.length === 3 && n[2] !== void 0 ? Math.max(Math.abs(Zt(n[2])), 1) : 1, u = li;
-        a < h && (l *= -1, u = ui);
-        let d = Be(n[0]) || Be(n[1]), p = d ? c : 1, g = 0;
-        for (let b = h; u(b, a) && o.length < e; b += l) {
-          if (i.remaining -= p, i.remaining < 0) return;
-          let m;
-          if (t) m = String.fromCharCode(b), m === "\\" && (m = "");
-          else if (m = String(b), d) {
-            let S = c - m.length;
-            if (S > 0) {
-              let F = new Array(S + 1).join("0");
-              b < 0 ? m = "-" + F + m.slice(1) : m = F + m;
-            }
-          }
-          if (g + m.length > s) break;
-          o.push(m), g += m.length;
-        }
-        return o;
-      }
-      function Yt(r, t, e, s, i, n, o, h) {
-        if (o.remaining -= ii, i > s) return [r];
-        let a = [""], c = 0, l = false, u = true, f = r;
-        for (; ; ) {
-          let d = He(r, f, o);
-          if (!d) return V(a, r, [""], t, e, l, o);
-          d.unmatched && (f = oi(f, o));
-          let p = d.pre, g = () => V(a, p + "{" + d.body + "}" + d.post, [""], t, e, l, o);
-          if (/\$$/.test(p)) {
-            if (a = V(a, p + "{" + d.body + "}", [""], t, e, l && !d.post.length, o), u = false, !d.post.length) break;
-            r = d.post, f = f.slice(d.end + 1);
+        if (!this.restricted(n2, r2)) for (let a2 of e2.runs) {
+          if (a2.state.dead) {
+            this.addRun(i2, a2, n2 + 1, r2);
             continue;
           }
-          let b = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(d.body), m = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(d.body), S = b || m, F = d.body.indexOf(",") >= 0;
-          if (!S && !F) {
-            if (c < n && hi(d.post, o)) {
-              c++, r = d.pre + "{" + d.body + wt + d.post, f = f.slice(0, d.end) + wt + f.slice(d.end + 1), h = true;
-              continue;
-            }
-            return g();
+          let e3 = this.step(a2.state, t2, n2, false);
+          this.addRun(i2, { t: `run`, neg: a2.neg, state: e3 }, n2 + 1, r2);
+        }
+        return this.done(i2);
+      }
+    };
+    var lr = (e2) => {
+      D(e2.ids.length + 1);
+      let t2 = e2.ids.join();
+      return e2.runs.length ? `${t2}|${e2.runs.map((e3) => `${e3.neg.id}(${lr(e3.state)})`).sort().join(`|`)}` : t2;
+    };
+    var ur = class {
+      #e;
+      #t = /* @__PURE__ */ new Map();
+      #n = 0;
+      #r;
+      #i;
+      #a;
+      #o;
+      constructor(e2, t2) {
+        this.#e = e2, this.#a = new cr(false, false, t2), this.#o = new cr(false, true, t2);
+      }
+      #s(e2) {
+        return { state: e2, match: e2.match, dead: e2.dead, next: /* @__PURE__ */ new Map() };
+      }
+      #c(e2) {
+        let t2 = lr(e2), n2 = this.#t.get(t2);
+        if (n2) return n2;
+        this.#n > 262144 && this.#l();
+        let r2 = this.#s(e2);
+        return this.#t.set(t2, r2), this.#n += t2.length + 1, r2;
+      }
+      #l() {
+        this.#t.clear(), this.#n = 0, this.#r = void 0, this.#i = void 0;
+      }
+      start(e2) {
+        if (e2) {
+          if (this.#i) return this.#i;
+          let e3 = this.#o.state();
+          return this.#o.add(e3, this.#e, 0, true), this.#i = this.#s(this.#o.done(e3));
+        }
+        if (this.#r) return this.#r;
+        let t2 = this.#a.state();
+        return this.#a.add(t2, this.#e, 0, true), this.#r = this.#c(this.#a.done(t2));
+      }
+      next(e2, t2) {
+        let n2 = t2.charCodeAt(0), r2 = n2 < 128 ? void 0 : e2.next.get(t2);
+        if (r2) return r2;
+        let i2 = e2 === this.#i ? this.#c(this.#o.step(e2.state, t2, 0, true)) : this.#c(this.#a.step(e2.state, t2, 1, true));
+        return n2 < 128 ? (e2.ascii || (e2.ascii = Array(128), this.#n += 128), e2.ascii[n2] = i2) : e2.next.set(t2, i2), this.#n++, i2;
+      }
+    };
+    var dr = (e2) => {
+      let t2 = [];
+      for (let n2 = e2; n2.t !== `match`; n2 = n2.next) {
+        if (n2.t === `split` || n2.t === `neg`) return;
+        t2.push(n2);
+      }
+      return t2;
+    };
+    var ei = (e2, t2, n2, r2) => {
+      let i2 = e2.length - 1;
+      for (; i2 >= 0 && e2[i2].t !== `star`; ) i2--;
+      let a2 = 0, o2 = n2, s2 = -1, c2 = 0;
+      for (; o2 < r2; ) {
+        let n3 = e2[a2];
+        if (n3?.t === `star`) {
+          if (a2 === i2) {
+            let t3 = r2 - (e2.length - ++a2);
+            if (t3 < o2) return false;
+            o2 = t3, s2 = -1;
+            continue;
           }
-          u && (l = h && !S, u = false);
-          let E;
-          if (S) {
-            if (E = fi(d.body, m, t, e, o), !E) return g();
+          s2 = a2++, c2 = o2;
+          continue;
+        }
+        let l2 = t2[o2];
+        if (n3 && (n3.t === `any` || n3.t === `lit` && cn(n3, l2) || n3.t === `class` && n3.re.test(l2))) a2++, o2++;
+        else {
+          if (s2 === -1) return false;
+          a2 = s2 + 1, o2 = ++c2;
+        }
+      }
+      for (; e2[a2]?.t === `star`; ) a2++;
+      return a2 === e2.length;
+    };
+    var ti = (e2) => {
+      let t2 = 0, n2 = 0;
+      for (let r2 of e2) {
+        let [e3, i2] = ni(r2);
+        t2 += e3, n2 += i2;
+      }
+      return [t2, n2];
+    };
+    var ni = (e2) => {
+      if (e2.t === `star`) return [0, 1 / 0];
+      if (e2.t !== `ext`) return [1, 1];
+      if (e2.type === `!`) return [0, 1 / 0];
+      let t2 = e2.alts.map(ti), n2 = Math.min(...t2.map((e3) => e3[0])), r2 = Math.max(...t2.map((e3) => e3[1])), i2 = r2 === 0 ? 0 : 1 / 0;
+      return e2.type === `@` ? [n2, r2] : e2.type === `?` ? [0, r2] : e2.type === `*` ? [0, i2] : [n2, i2];
+    };
+    var ri = (e2, t2, n2) => {
+      for (let r2 = 0; r2 < e2.length; r2++) if (!cn(e2[r2], t2[n2 + r2])) return false;
+      return true;
+    };
+    var ii = /[/\ud800-\udfff]/;
+    var ai = /[\ud800-\udfff]/;
+    var O = (e2) => ai.test(e2) ? [...e2] : e2;
+    var oi = (e2) => {
+      if (e2.includes(`/`)) throw Error(`can only match a single path portion, got: ` + e2);
+    };
+    var si = class {
+      pattern;
+      options;
+      #e;
+      #t;
+      #n;
+      #r;
+      #i;
+      #a = false;
+      #o;
+      #s;
+      #c = false;
+      #l = 0;
+      #u = 1 / 0;
+      #d = [];
+      #f = [];
+      #p;
+      #m;
+      #h = false;
+      #g;
+      #_;
+      constructor(e2, t2 = {}) {
+        if (e2.includes(`/`)) throw Error(`can only match a single path portion, got pattern: ` + e2);
+        this.pattern = e2, this.options = t2;
+        let { nocase: n2 = false, noext: r2 = false, normalize: i2 } = t2;
+        this.#_ = i2 === true ? `NFC` : i2 || void 0;
+        let a2 = /^[?*+@]\(\)$/.test(e2), o2 = ln(e2, n2, r2 || a2, this.#_, t2.rangeMark), [s2] = dn(o2, un(o2), 0, o2.length, true);
+        this.#_ && (s2 = er(s2, this.#_));
+        let [c2, l2] = tr(s2, n2);
+        if (this.#e = c2, this.#t = l2, s2.every((e3) => e3.t === `lit`)) this.#i = s2.map((e3) => e3.ch).join(``), this.#a = n2;
+        else {
+          let e3 = (e4) => e4.t === `lit` ? n2 ? { ch: e4.ch, re: sn(e4.ch) } : { ch: e4.ch } : void 0;
+          for (let t4 of s2) {
+            let n3 = e3(t4);
+            if (!n3) break;
+            this.#d.push(n3);
+          }
+          for (let t4 = s2.length - 1; t4 >= 0; t4--) {
+            let n3 = e3(s2[t4]);
+            if (!n3) break;
+            this.#f.unshift(n3);
+          }
+          this.#h = !!(this.#d.length || this.#f.length), n2 || (this.#p = this.#d.map((e4) => e4.ch).join(``), this.#m = this.#f.map((e4) => e4.ch).join(``)), this.#s = dr(this.#e)?.slice(this.#d.length, -this.#f.length || void 0), this.#c = !!this.#s?.every((e4) => e4.t === `star` || e4.t === `any`);
+          let [t3, r3] = ti(s2);
+          this.#l = t3, this.#u = r3;
+        }
+      }
+      test(e2) {
+        return this.#_ ? (oi(e2), this.#v(e2.normalize(this.#_))) : ii.test(e2) ? (oi(e2), this.#v(e2, [...e2])) : this.#v(e2, e2);
+      }
+      testUnchecked(e2) {
+        return this.#v(this.#_ ? e2.normalize(this.#_) : e2);
+      }
+      #v(e2, t2) {
+        if (this.#i !== void 0) return this.#a ? (this.#o ??= on(this.#i)).test(e2) : e2 === this.#i;
+        let n2 = this.#l, r2 = this.#u;
+        if (t2 === void 0) {
+          let i3 = e2.length, a3 = i3 + 1 >> 1;
+          if (i3 < n2 || a3 > r2) return false;
+          (a3 < n2 || i3 > r2) && (t2 = O(e2));
+        }
+        if (t2 !== void 0 && (t2.length < n2 || t2.length > r2)) return false;
+        let i2 = this.#d.length;
+        if (this.#h) {
+          if (this.#p !== void 0 && this.#m !== void 0) {
+            if (!e2.startsWith(this.#p) || !e2.endsWith(this.#m)) return false;
           } else {
-            let A = ai(d.body, o);
-            if (!A) return g();
-            if (A.length === 1 && A[0] !== void 0) {
-              if (A = Yt(A[0], t, e, s, i + 1, n, o, false).map(ci), o.remaining < 0) return g();
-              if (A.length === 1) {
-                let M = V(a, p + A[0], [""], t, e, l && !d.post.length, o);
-                if (o.remaining < 0) return g();
-                if (a = M, !d.post.length) break;
-                r = d.post, f = f.slice(d.end + 1);
-                continue;
-              }
-            }
-            let U = l && !d.post.length && !p;
-            for (let M = 0; U && M < a.length; M++) a[M] && (U = false);
-            E = [];
-            let mt = 0;
-            t: for (let M = 0; M < A.length; M++) {
-              let v = Yt(A[M], t, e, s, i + 1, n, o, false);
-              if (o.remaining < 0) return g();
-              for (let x = 0; x < v.length; x++) {
-                let R = v[x];
-                if (!(U && !R)) {
-                  if (E.length >= t || mt + R.length > e) break t;
-                  E.push(R), mt += R.length;
-                }
-              }
-            }
+            t2 ??= O(e2);
+            let n3 = t2.length - this.#f.length;
+            if (!ri(this.#d, t2, 0) || !ri(this.#f, t2, n3)) return false;
           }
-          let H = V(a, p, E, t, e, l && !d.post.length, o);
-          if (o.remaining < 0) return g();
-          if (a = H, !d.post.length) break;
-          r = d.post, f = f.slice(d.end + 1);
         }
-        return a;
+        let a2 = !this.options.dot && e2.startsWith(`.`);
+        if (this.#s) {
+          if (e2 === `.` || e2 === `..` || a2 && !i2) return false;
+          if (this.#c) return true;
+          t2 ??= O(e2);
+          let n3 = t2.length - this.#f.length;
+          return ei(this.#s, t2, i2, n3);
+        }
+        if (t2 ??= O(e2), ir = 0, ar = Math.min(16 * (t2.length + 1) * this.#t, 4194304), e2 === `.` || e2 === `..`) {
+          this.#n ??= sr(this.#t);
+          let e3 = this.#r ??= new cr(true, false, this.#n), n3 = e3.state();
+          e3.add(n3, this.#e, 0, true);
+          let r3 = e3.done(n3);
+          for (let n4 = 0; n4 < t2.length; n4++) r3 = e3.step(r3, t2[n4], n4, true);
+          return r3.match;
+        }
+        this.#n ??= sr(this.#t);
+        let o2 = this.#g ??= new ur(this.#e, this.#n), s2 = o2.start(a2), c2 = t2 === e2;
+        for (let n3 = 0; n3 < t2.length; n3++) {
+          if (s2.dead) return false;
+          let r3 = c2 ? e2.charCodeAt(n3) : t2[n3].charCodeAt(0);
+          s2 = s2.ascii?.[r3] ?? o2.next(s2, t2[n3]);
+        }
+        return s2.match;
       }
-    });
-    var Ye = _((yt) => {
-      "use strict";
-      Object.defineProperty(yt, "__esModule", { value: true });
-      yt.numericRange = void 0;
-      var bt = (r, t) => r === t ? { t: "lit", ch: String(r) } : { t: "class", re: new RegExp(`^[${r}-${t}]$`) }, Ze = (r, t) => t.map((e) => [bt(r, r), ...e]), Z = (r, t) => {
-        let e = 0;
-        for (; e < r.length && r[e] === t[e]; ) e++;
-        if (e) {
-          let u = Array.from(r.slice(0, e), (f) => bt(+f, +f));
-          return Z(r.slice(e), t.slice(e)).map((f) => [...u, ...f]);
-        }
-        if (!r) return [[]];
-        let s = +r[0], i = +t[0], n = r.slice(1), o = t.slice(1), h = "0".repeat(n.length), a = "9".repeat(n.length), c = [];
-        n !== h && c.push(...Ze(s++, Z(n, a)));
-        let l = o === a ? [] : Ze(i--, Z(h, o));
-        return s <= i && c.push([bt(s, i), ...Array.from(n, () => bt(0, 9))]), c.push(...l), c;
-      }, Je = (r, t, e) => {
-        if (e) return Z(String(r).padStart(e, "0"), String(t).padStart(e, "0"));
-        let s = [];
-        for (let i = String(r).length; i <= String(t).length; i++) {
-          let n = Math.max(r, i === 1 ? 0 : 10 ** (i - 1)), o = Math.min(t, 10 ** i - 1);
-          s.push(...Z(String(n), String(o)));
-        }
-        return s;
-      }, di = (r, t) => {
-        let e = Number(r), s = Number(t);
-        if (!Number.isSafeInteger(e) || !Number.isSafeInteger(s)) return;
-        e > s && ([e, s] = [s, e]);
-        let n = /^-?0\d/.test(r) || /^-?0\d/.test(t) ? Math.max(r.length, t.length) : 0, o = [];
-        if (e < 0) {
-          let h = Je(Math.max(-s, 1), -e, n && n - 1);
-          o.push(...h.map((a) => [{ t: "lit", ch: "-" }, ...a]));
-        }
-        return s >= 0 && o.push(...Je(Math.max(e, 0), s, n)), o;
-      };
-      yt.numericRange = di;
-    });
-    var Qe = _((St) => {
-      "use strict";
-      Object.defineProperty(St, "__esModule", { value: true });
-      St.parseClass = void 0;
-      var pi = { "[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}"], "[:alpha:]": ["\\p{L}\\p{Nl}"], "[:ascii:]": ["\\x00-\\x7f"], "[:blank:]": ["\\p{Zs}\\t"], "[:cntrl:]": ["\\p{Cc}"], "[:digit:]": ["\\p{Nd}"], "[:graph:]": ["\\p{Z}\\p{C}", true], "[:lower:]": ["\\p{Ll}"], "[:print:]": ["\\p{C}", true], "[:punct:]": ["\\p{P}\\p{S}"], "[:space:]": ["\\p{Z}\\t\\r\\n\\v\\f"], "[:upper:]": ["\\p{Lu}"], "[:word:]": ["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}"], "[:xdigit:]": ["A-Fa-f0-9"] }, J = (r) => r.replace(/[[\]\\-]/g, "\\$&"), Qt = /$./, gi = (r, t, e = false, s) => {
-        let i = (m) => {
-          let S = s ? m.normalize(s) : m;
-          return [...S].length === 1 ? S : m;
-        }, n = t;
-        if (r.charAt(n) !== "[") throw new Error("not in a brace expression");
-        let o = [], h = [], a = n + 1, c = false, l = false, u = false, f = n, d = "";
-        t: for (; a < r.length; ) {
-          let m = String.fromCodePoint(r.codePointAt(a));
-          if ((m === "!" || m === "^") && a === n + 1) {
-            u = true, a++;
-            continue;
-          }
-          if (m === "]" && c && !l) {
-            f = a + 1;
+      toString() {
+        return nr(this.#e);
+      }
+    };
+    var k = (e2) => {
+      if (typeof e2 != `string`) throw TypeError(`invalid pattern`);
+      if (e2.length > 65536) throw TypeError(`pattern is too long`);
+    };
+    var A = (e2, { windowsPathsNoEscape: t2 = false, magicalBraces: n2 = false } = {}) => {
+      let r2 = n2 ? t2 ? e2.replace(/[?*()[\]{}]/g, `[$&]`) : e2.replace(/[?*()[\]\\{}]/g, `\\$&`) : t2 ? e2.replace(/[?*()[\]]/g, `[$&]`) : e2.replace(/[?*()[\]\\]/g, `\\$&`), i2 = r2.charAt(0);
+      return i2 === `#` ? (t2 ? `[#]` : `\\#`) + r2.slice(1) : i2 === `!` ? (t2 ? `@(!)` : `\\!`) + r2.slice(1) : r2;
+    };
+    var j = (e2, { windowsPathsNoEscape: t2 = false, magicalBraces: n2 = true } = {}) => t2 && e2.startsWith(`@(!)`) ? `!` + j(e2.slice(4), { windowsPathsNoEscape: t2, magicalBraces: n2 }) : n2 ? t2 ? e2.replace(/\[([^/\\])\]/g, `$1`) : e2.replace(/\\.|\[([^/\\])\]/g, (e3, t3) => t3 ?? e3).replace(/\\([^/])/g, `$1`) : t2 ? e2.replace(/\[([^/\\{}])\]/g, `$1`) : e2.replace(/\\.|\[([^/\\{}])\]/g, (e3, t3) => t3 ?? e3).replace(/\\([^/{}])/g, `$1`);
+    var ci = 1e5;
+    var M = (e2) => Number.isFinite(e2) ? e2 : void 0;
+    var li = `allowWindowsEscape`;
+    var N = (e2, t2, n2) => (k(t2), !n2?.nocomment && t2.charAt(0) === `#` ? false : ca(t2, n2).match(e2));
+    var P = /* @__PURE__ */ new Map();
+    var ui = /* @__PURE__ */ new Map();
+    var di = 0;
+    var ea = 0;
+    var ta = 4096;
+    var na = (e2) => {
+      let t2 = 0;
+      for (let n3 of e2.globSet) if ((t2 += n3.length + 1) > ta) return t2;
+      let n2 = 0;
+      for (let t3 of e2.globParts) {
+        for (let e3 of t3) n2 += e3.length + 1;
+        if (n2 > ta) return n2;
+      }
+      return e2.pattern.length + Math.max(t2, n2);
+    };
+    var ra = (e2) => e2 === void 0 ? 0 : e2 ? 2 : 1;
+    var ia = new Map(Object.keys({ nobrace: 0, nocomment: 0, nonegate: 0, noglobstar: 0, noext: 0, nonull: 0, partial: 0, dot: 0, nocase: 0, nocaseMagicOnly: 0, magicalBraces: 0, matchBase: 0, flipNegate: 0, preserveMultipleSlashes: 0, windowsNoMagicRoot: 0 }).map((e2, t2) => [e2, 24 * 3 ** t2]));
+    var F = (e2) => JSON.stringify(oa(e2), (e3, t2) => typeof t2 == `string` ? `s` + t2 : typeof t2 == `number` && !Number.isFinite(t2) ? `n` + t2 : t2);
+    var aa = (e2) => {
+      let t2 = 0, n2 = false;
+      for (let r2 in e2) {
+        let i2 = e2[r2];
+        switch (r2) {
+          case `windowsPathsNoEscape`:
+            i2 && (n2 = true);
+            break;
+          case li:
+            i2 === false && (n2 = true);
+            break;
+          case `platform`: {
+            let n3 = i2 || I;
+            if (n3 === I) break;
+            if (n3 === `darwin`) t2 += 3;
+            else if (n3 === `win32`) t2 += 6;
+            else if (n3 === `linux`) t2 += 9;
+            else return F(e2);
             break;
           }
-          if (c = true, m === "\\" && !l) {
-            l = true, a++;
+          case `optimizationLevel`:
+            if (i2 === void 0) break;
+            t2 += i2 >= 2 ? 1 : i2 >= 1 ? 0 : 2;
+            break;
+          case `braceExpandMax`:
+            if ((M(i2) ?? ci) !== ci) return F(e2);
+            break;
+          case `maxGlobstarRecursion`:
+            if ((M(i2) ?? 200) !== 200) return F(e2);
+            break;
+          case `normalize`:
+            if (i2 !== void 0) return F(e2);
+            break;
+          default:
+            t2 += (ia.get(r2) ?? 0) * ra(i2);
+        }
+      }
+      return n2 ? t2 + 12 : t2;
+    };
+    var oa = (e2) => {
+      let t2 = /* @__PURE__ */ Object.create(null);
+      for (let n2 in e2) t2[n2] = e2[n2];
+      return t2;
+    };
+    var sa = {};
+    var ca = (e2, t2) => {
+      t2 ||= sa;
+      let n2 = aa(t2), r2 = P.get(n2)?.get(e2);
+      if (r2) return r2;
+      r2 = ui.get(n2)?.get(e2) ?? new U(e2, oa(t2));
+      let i2 = na(r2);
+      if (i2 > ta) return r2;
+      (di >= 256 || ea + i2 > 32768) && (ui = P, P = /* @__PURE__ */ new Map(), di = 0, ea = 0);
+      let a2 = P.get(n2);
+      return a2 || P.set(n2, a2 = /* @__PURE__ */ new Map()), a2.set(e2, r2), di++, ea += i2, r2;
+    };
+    var I = typeof process == `object` && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform : `posix`;
+    var la = { win32: { sep: `\\` }, posix: { sep: `/` } };
+    N.sep = I === `win32` ? la.win32.sep : la.posix.sep;
+    var L = /* @__PURE__ */ Symbol(`globstar **`);
+    N.GLOBSTAR = L, N.filter = (e2, t2) => {
+      let n2;
+      return (r2) => (n2 ??= ca(e2, t2)).match(r2);
+    };
+    var R = (e2, t2 = {}) => Object.assign({}, e2, t2);
+    N.defaults = (e2) => {
+      if (!e2 || typeof e2 != `object` || !Object.keys(e2).length) return N;
+      let t2 = N;
+      return Object.assign((n2, r2, i2 = {}) => t2(n2, r2, R(e2, i2)), { Minimatch: class extends t2.Minimatch {
+        constructor(t3, n2 = {}) {
+          super(t3, R(e2, n2));
+        }
+        static defaults(n2) {
+          return t2.defaults(R(e2, n2)).Minimatch;
+        }
+      }, unescape: (n2, r2 = {}) => t2.unescape(n2, R(e2, r2)), escape: (n2, r2 = {}) => t2.escape(n2, R(e2, r2)), filter: (n2, r2 = {}) => t2.filter(n2, R(e2, r2)), defaults: (n2) => t2.defaults(R(e2, n2)), braceExpand: (n2, r2 = {}) => t2.braceExpand(n2, R(e2, r2)), match: (n2, r2, i2 = {}) => t2.match(n2, r2, R(e2, i2)), sep: t2.sep, GLOBSTAR: L });
+    };
+    var ua = (e2, t2 = {}) => {
+      if (k(e2), t2.nobrace || !/\{(?:(?!\{).)*\}/.test(e2)) return [e2];
+      let n2 = e2.replace(/\\\\/g, `\\\\\\\\`);
+      return (t2.windowsPathsNoEscape || t2[li] === false) && (n2 = n2.replace(/\[([{}])\]/g, `[\\$1]`)), nt(n2, { max: M(t2.braceExpandMax) });
+    };
+    N.braceExpand = ua;
+    var da = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
+    var eo = (e2, t2) => {
+      let n2 = [];
+      for (let r2 = 0; r2 < e2.length; r2++) {
+        let i2 = e2.charAt(r2);
+        if (i2 === `\\`) r2++;
+        else if (i2 === t2) {
+          if (n2.some((e3) => e3 !== `@` && e3 !== `?`)) return true;
+        } else e2.charAt(r2 + 1) === `(` && `!?+*@`.includes(i2) ? (n2.push(i2), r2++) : i2 === `)` && n2.pop();
+      }
+      return false;
+    };
+    N.match = (e2, t2, n2 = {}) => {
+      let r2 = new U(t2, n2);
+      return e2 = e2.filter((e3) => r2.match(e3)), r2.options.nonull && !e2.length && e2.push(t2), e2;
+    };
+    var to = /[?*]|[+@!]\(.*?\)|\[|\]/;
+    var no = (e2, t2) => {
+      let n2 = t2 + 1;
+      (e2.charAt(n2) === `!` || e2.charAt(n2) === `^`) && n2++;
+      let r2 = false;
+      for (; n2 < e2.length; n2++) {
+        let t3 = e2.charAt(n2);
+        if (t3 === `]` && r2) return n2;
+        r2 = true, t3 === `\\` && n2++;
+      }
+      return -1;
+    };
+    var ro = (e2, t2) => {
+      if (!t2 && (e2 === `+()` || e2 === `@()`)) return e2;
+      let n2 = ``;
+      for (let r2 = 0; r2 < e2.length; r2++) {
+        let i2 = e2.charAt(r2);
+        if (i2 === `\\`) n2 += e2.charAt(++r2) || i2;
+        else if (i2 === `*` || i2 === `?`) return;
+        else if (i2 === `[`) {
+          let t3 = no(e2, r2);
+          if (t3 === -1) {
+            n2 += i2;
             continue;
           }
-          if (m === "[" && !l) {
-            for (let [F, [E, H]] of Object.entries(pi)) if (r.startsWith(F, a)) {
-              if (d) return [Qt, r.length - n];
-              a += F.length, H ? h.push(E) : o.push(E);
-              continue t;
-            }
+          let a2 = e2.slice(r2 + 1, t3);
+          if (a2.startsWith(`\\`) && (a2 = a2.slice(1)), [...a2].length !== 1 || `!^`.includes(e2.charAt(r2 + 1))) return;
+          n2 += a2, r2 = t3;
+        } else if (!t2 && `+@!`.includes(i2) && e2.charAt(r2 + 1) === `(` && e2.includes(`)`, r2 + 2)) return;
+        else n2 += i2;
+      }
+      return n2;
+    };
+    var io = (e2) => {
+      let t2 = 0;
+      for (let n2 = 0; n2 < e2.length - 1; n2++) {
+        let r2 = e2.charAt(n2);
+        r2 === `\\` ? n2++ : `+@!?*`.includes(r2) && e2.charAt(n2 + 1) === `(` && (t2++, n2++);
+      }
+      return t2;
+    };
+    var ao = (e2) => {
+      if (io(e2) > 256) throw TypeError(`pattern has too many extglobs`);
+    };
+    var oo = (e2) => {
+      if (/^[?*+@]\(\)$/.test(e2) || e2.includes(`[:`)) return false;
+      let t2 = 0;
+      for (let n2 = 0; n2 < e2.length; n2++) {
+        let r2 = e2.charAt(n2);
+        if (r2 === `\\`) {
+          if (++n2 === e2.length) return false;
+        } else if (r2 === `[`) {
+          let t3 = no(e2, n2);
+          if (t3 === -1) return false;
+          n2 = t3;
+        } else if (`+@!?*`.includes(r2) && e2.charAt(n2 + 1) === `(`) t2++, n2++;
+        else if (r2 === `)`) {
+          if (!t2--) return false;
+        } else if (r2 === `|` && !t2) return false;
+      }
+      return !t2;
+    };
+    var so;
+    var co;
+    var z = (e2, t2) => typeof e2 == `string` ? t2 === e2 : t2 !== `` && e2.testUnchecked(t2);
+    var lo = (e2, t2, n2, r2, i2) => z(e2, t2) ? n2 : r2 !== void 0 && z(e2, r2) ? i2 : -1;
+    var uo = (e2) => e2 === `.` || e2 === `..`;
+    var es = (e2) => typeof e2 == `string` && /^[a-z]:$/i.test(e2);
+    var B = (e2) => typeof e2 == `string` && /^unc$/i.test(e2);
+    var ts = (e2) => {
+      if (e2[0] !== `` || e2[1] !== ``) return -1;
+      let t2 = e2[2] === `?` ? B(e2[3]) ? 4 : -1 : 2, n2 = e2[t2], r2 = e2[t2 + 1];
+      return t2 !== -1 && n2 !== void 0 && n2 !== `` && n2 !== L && r2 !== void 0 && r2 !== `` && r2 !== L ? t2 : -1;
+    };
+    var ns = (e2, t2) => !uo(e2) && (t2 || !e2.startsWith(`.`));
+    var V = (e2, t2, n2, r2, i2) => {
+      for (let a2 = t2; a2 < n2; ) {
+        if (e2.charCodeAt(a2) === 46) {
+          if (!r2) return true;
+          let t4 = e2.charCodeAt(a2 + 1) === 46 ? a2 + 2 : a2 + 1;
+          if (t4 >= n2 || H(e2.charCodeAt(t4), i2)) return true;
+        }
+        let t3 = rs(e2, a2, i2);
+        if (t3 === -1) return false;
+        for (a2 = t3 + 1; a2 < n2 && H(e2.charCodeAt(a2), i2); ) a2++;
+      }
+      return false;
+    };
+    var H = (e2, t2) => t2 === `/` ? e2 === 47 : t2 === `\\` ? e2 === 92 : e2 === 47 || e2 === 92;
+    var rs = (e2, t2, n2) => {
+      if (n2 !== `both`) return e2.indexOf(n2, t2);
+      let r2 = e2.indexOf(`/`, t2), i2 = e2.indexOf(`\\`, t2);
+      return r2 === -1 ? i2 : i2 === -1 ? r2 : Math.min(r2, i2);
+    };
+    var is = (e2, t2, n2) => n2 === `both` ? Math.max(e2.lastIndexOf(`/`, t2), e2.lastIndexOf(`\\`, t2)) : e2.lastIndexOf(n2, t2);
+    var as = {};
+    var U = class {
+      options;
+      set;
+      pattern;
+      windowsPathsNoEscape;
+      nonegate;
+      negate;
+      comment;
+      empty;
+      preserveMultipleSlashes;
+      partial;
+      globSet;
+      globParts;
+      nocase;
+      isWindows;
+      platform;
+      windowsNoMagicRoot;
+      maxGlobstarRecursion;
+      #e;
+      #t;
+      #n;
+      #r;
+      #i = [];
+      #a = [];
+      #o = [];
+      #s = /* @__PURE__ */ new Map();
+      #c = false;
+      #l;
+      #u = /* @__PURE__ */ new WeakMap();
+      constructor(e2, t2 = {}) {
+        k(e2), t2 ||= {}, this.options = t2, this.maxGlobstarRecursion = M(t2.maxGlobstarRecursion) ?? 200, this.pattern = e2, this.platform = t2.platform || I, this.isWindows = this.platform === `win32`, this.windowsPathsNoEscape = !!t2.windowsPathsNoEscape || t2[li] === false, this.windowsPathsNoEscape && (this.pattern = this.pattern.replace(/\\/g, `/`)), this.preserveMultipleSlashes = !!t2.preserveMultipleSlashes, this.negate = false, this.nonegate = !!t2.nonegate, this.comment = false, this.empty = false, this.partial = !!t2.partial, this.nocase = !!this.options.nocase, this.windowsNoMagicRoot = t2.windowsNoMagicRoot === void 0 ? !!(this.isWindows && this.nocase) : t2.windowsNoMagicRoot, this.globSet = [], this.globParts = [], this.set = [], this.#e = !this.preserveMultipleSlashes, this.#n = (t2.optimizationLevel ?? 1) >= 2;
+        let n2 = t2.normalize;
+        this.#r = n2 === true ? `NFC` : n2 || void 0, this.make();
+        let r2 = this.set.map((e3) => this.#f(e3));
+        this.#o = this.set.map((e3, t3) => this.#e && e3.length - 1 > r2[t3]), this.#i = this.set.map((e3, t3) => {
+          let n3 = this.#o[t3] ? e3.length - 1 : e3.length, i2 = e3.slice(r2[t3] + 1, n3).filter((e4) => typeof e4 == `string` && !!e4);
+          return [...new Set(i2)];
+        }), this.#t = this.#i.some((e3) => e3.length), this.#a = this.set.map((e3, n3) => {
+          let [i2, a2, o2] = e3;
+          if (this.#o[n3] && e3.length === 2 && i2 === L && a2 !== L) return `tail`;
+          if (this.#o[n3] && t2.matchBase && e3.length === 1 && i2 !== L && i2 !== ``) return `base`;
+          if (this.#e && r2[n3] === -1) {
+            if (e3.length === 3 && i2 === L && o2 === L && a2 !== L && a2 !== `` && this.maxGlobstarRecursion > 0) return `mid`;
+            if (e3.length === 2 && a2 === L && i2 !== L && i2 !== ``) return `head`;
           }
-          l = false;
-          let S = i(m);
-          if (d) {
-            S.codePointAt(0) > d.codePointAt(0) ? o.push(J(d) + "-" + J(S)) : S === d && o.push(J(S)), d = "", a += m.length;
-            continue;
-          }
-          if (r.startsWith("-]", a + m.length)) {
-            o.push(J(S + "-")), a += m.length + 1;
-            continue;
-          }
-          if (r.startsWith("-", a + m.length)) {
-            d = S, a += m.length + 1;
-            continue;
-          }
-          o.push(J(S)), a += m.length;
-        }
-        if (f < a) return [Qt, 0];
-        if (!o.length && !h.length) return [Qt, r.length - n];
-        let p = "[" + (u ? "^" : "") + o.join("") + "]", g = "[" + (u ? "" : "^") + h.join("") + "]", b = "^" + (o.length && h.length ? "(" + p + "|" + g + ")" : o.length ? p : g);
-        return [new RegExp(b, e ? "iu" : "u"), f - n];
-      };
-      St.parseClass = gi;
-    });
-    var fs3 = _((_t) => {
-      "use strict";
-      Object.defineProperty(_t, "__esModule", { value: true });
-      _t.Matcher = void 0;
-      var mi = Ye(), wi = Qe(), te = { t: "match", id: 0 }, bi = "!?+*@", G = (r) => ({ t: "lit", ch: r }), yi = (r) => r.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&"), is = (r) => new RegExp(`^${yi(r)}$`, "iu"), vt = /* @__PURE__ */ new Map(), ns = (r) => {
-        let t = vt.get(r);
-        return t || (t = is(r), vt.size >= 1e3 && vt.clear(), vt.set(r, t)), t;
-      }, ne = (r, t) => {
-        if (t === r.ch) return true;
-        if (!r.re) return false;
-        let e = t.charCodeAt(0);
-        if (e >= 128) return r.re.test(t);
-        let s = r.ascii ??= new Uint8Array(128);
-        return s[e] ||= r.re.test(t) ? 1 : 2, s[e] === 1;
-      }, Si = (r, t, e, s, i) => {
-        let n = [];
-        for (let o = 0; o < r.length; ) {
-          let h = String.fromCodePoint(r.codePointAt(o));
-          if (i) {
-            let a = h === "\\" && r.startsWith(i, o + 1) ? 1 : 0;
-            if (a || h === i) {
-              let c = o + a + i.length, l = r.indexOf(i, c), u = /^(-?\d+)\.\.(-?\d+)$/.exec(r.slice(c, l)), f = l !== -1 && u && (0, mi.numericRange)(u[1], u[2]);
-              if (f) {
-                n.push({ t: "ext", type: "@", alts: f }), o = l + i.length;
-                continue;
-              }
-            }
-          }
-          if (h === "\\") {
-            let a = r.codePointAt(o + 1), c = a === void 0 ? h : String.fromCodePoint(a);
-            n.push(G(c)), o += 1 + c.length;
-            continue;
-          }
-          if (h === "[") {
-            let [a, c] = (0, wi.parseClass)(r, o, t, s);
-            if (c) {
-              n.push({ t: "class", re: a }), o += c;
-              continue;
-            }
-          }
-          if (!e && bi.includes(h) && r[o + 1] === "(") {
-            n.push({ t: "open", type: h }), o += 2;
-            continue;
-          }
-          n.push(!e && h === "|" ? { t: "bar" } : !e && h === ")" ? { t: "close" } : h === "*" ? { t: "star" } : h === "?" ? { t: "any" } : G(h)), o += h.length;
-        }
-        return n;
-      }, vi = (r) => {
-        let t = /* @__PURE__ */ new Map(), e = [];
-        return r.forEach((s, i) => {
-          s.t === "open" ? e.push(i) : s.t === "close" && e.length && t.set(e.pop(), i);
-        }), t;
-      }, rs = (r, t, e, s, i) => {
-        let n = [], o = [n];
-        for (let h = e; h < s; h++) {
-          let a = r[h], c = t.get(h);
-          if (a.t === "open" && c !== void 0) {
-            let l = rs(r, t, h + 1, c, false);
-            n.push({ t: "ext", type: a.type, alts: l }), h = c;
-          } else a.t === "bar" && !i ? o.push(n = []) : a.t === "open" ? n.push(G(a.type), G("(")) : a.t === "bar" ? n.push(G("|")) : a.t === "close" ? n.push(G(")")) : n.push(a);
-        }
-        return o;
-      }, os5 = (r, t) => {
-        let e = [], s = "", i = () => {
-          for (let n of s.normalize(t)) e.push(G(n));
-          s = "";
-        };
-        for (let n of r) {
-          if (n.t === "lit") {
-            s += n.ch;
-            continue;
-          }
-          i(), e.push(n.t === "ext" ? { ...n, alts: n.alts.map((o) => os5(o, t)) } : n);
-        }
-        return i(), e;
-      }, ki = (r, t) => {
-        let e = 1, s = (h) => ({ t: "split", id: e++, out: h }), i = (h, a) => h.reduceRight((c, l) => n(l, c), a), n = (h, a) => {
-          switch (h.t) {
-            case "lit":
-              let f = t ? ns(h.ch) : void 0;
-              return { t: "lit", id: e++, ch: h.ch, re: f, next: a };
-            case "any":
-            case "star":
-              return { t: h.t, id: e++, next: a };
-            case "class":
-              return { t: "class", id: e++, re: h.re, next: a };
-          }
-          let c = (f) => h.alts.map((d) => i(d, f));
-          switch (h.type) {
-            case "@":
-              return s(c(a));
-            case "?":
-              return s([a, ...c(a)]);
-            case "!":
-              return { t: "neg", id: e++, sub: s(c(te)), next: a };
-          }
-          let l = s([]), u = s(c(l));
-          return l.out.push(a, u), h.type === "*" ? l : u;
-        };
-        return [i(r, te), e];
-      }, xi = (r) => {
-        let t = [], e = /* @__PURE__ */ new Set(), s = (n) => n.t === "match" ? "match" : String(n.id), i = (n, o) => {
-          if (n.t === "match" || e.has(n)) return;
-          e.add(n);
-          let h = (a) => t.push(`${o}${n.id}: ${a}`);
-          switch (n.t) {
-            case "split":
-              h(`split -> ${n.out.map(s).join(", ")}`);
-              for (let a of n.out) i(a, o);
-              return;
-            case "neg":
-              return h(`!(${s(n.sub)}) -> ${s(n.next)}`), i(n.sub, o + "  "), i(n.next, o);
-            case "lit":
-              h(`${JSON.stringify(n.ch)} -> ${s(n.next)}`);
-              break;
-            case "class":
-              h(`${n.re} -> ${s(n.next)}`);
-              break;
-            default:
-              h(`${n.t === "any" ? "?" : "*"} -> ${s(n.next)}`);
-          }
-          i(n.next, o);
-        };
-        return i(r, ""), [`start -> ${s(r)}`, ...t].join(`
-`);
-      }, ee = class {
-        gen;
-        threads = [];
-        match = false;
-        runs = [];
-        ids = [];
-        constructor(t) {
-          this.gen = t;
-        }
-        get dead() {
-          return !this.threads.length && !this.match && !this.runs.length;
-        }
-      }, hs = 0, as = 0, _i = 16, Pi = 1 << 22, xt = (r = 1) => {
-        if ((hs += r) > as) throw new RangeError("pattern is too complex to match");
-      }, cs = (r, t) => (xt(), r.ids.length !== t.ids.length || r.runs.length !== t.runs.length || r.ids.some((e, s) => e !== t.ids[s]) ? false : r.runs.every((e) => t.runs.some((s) => s.neg === e.neg && cs(s.state, e.state)))), ts = (r) => ({ has: new Float64Array(r), seen: new Float64Array(r), gen: 0 }), Y = class {
-        dots;
-        dotStart;
-        #t;
-        constructor(t, e, s) {
-          this.dots = t, this.dotStart = e, this.#t = s;
-        }
-        state() {
-          return new ee(++this.#t.gen);
-        }
-        done(t) {
-          return xt(t.threads.length + 1), t.ids = t.threads.map((e) => e.id).sort((e, s) => e - s), t.match && t.ids.unshift(te.id), t;
-        }
-        #e(t, e) {
-          let { seen: s } = this.#t;
-          return s[e.id] === t.gen ? false : (s[e.id] = t.gen, true);
-        }
-        #s(t, e) {
-          let { has: s } = this.#t;
-          return s[e.id] === t.gen ? false : (s[e.id] = t.gen, t.threads.push(e), true);
-        }
-        restricted(t, e) {
-          return e && (this.dots || this.dotStart && t === 0);
-        }
-        add(t, e, s, i) {
-          switch (xt(), e.t) {
-            case "split":
-              if (!this.#e(t, e)) return;
-              for (let o of e.out) this.add(t, o, s, i);
-              return;
-            case "neg":
-              if (!this.#e(t, e)) return;
-              let n = this.state();
-              return this.add(n, e.sub, s, false), this.done(n), this.addRun(t, { t: "run", neg: e, state: n }, s, i);
-            case "star":
-              if (this.restricted(s, i)) return;
-              this.#s(t, e) && this.add(t, e.next, s, i);
-              return;
-            case "match":
-              t.match = true;
-              return;
-            default:
-              this.#s(t, e);
-          }
-        }
-        addRun(t, e, s, i) {
-          for (let n of t.runs) if (n.neg === e.neg && cs(n.state, e.state)) return;
-          t.runs.push(e), e.state.match || this.add(t, e.neg.next, s, i);
-        }
-        step(t, e, s, i) {
-          let n = this.state();
-          for (let o of t.threads) switch (o.t) {
-            case "lit":
-              ne(o, e) && this.add(n, o.next, s + 1, i);
-              break;
-            case "any":
-              this.restricted(s, i) || this.add(n, o.next, s + 1, i);
-              break;
-            case "class":
-              !this.restricted(s, i) && o.re.test(e) && this.add(n, o.next, s + 1, i);
-              break;
-            case "star":
-              this.restricted(s, i) || this.add(n, o, s + 1, i);
-          }
-          if (!this.restricted(s, i)) for (let o of t.runs) {
-            if (o.state.dead) {
-              this.addRun(n, o, s + 1, i);
-              continue;
-            }
-            let h = this.step(o.state, e, s, false);
-            this.addRun(n, { t: "run", neg: o.neg, state: h }, s + 1, i);
-          }
-          return this.done(n);
-        }
-      }, ls = (r) => {
-        xt(r.ids.length + 1);
-        let t = r.ids.join();
-        if (!r.runs.length) return t;
-        let e = r.runs.map((s) => `${s.neg.id}(${ls(s.state)})`);
-        return `${t}|${e.sort().join("|")}`;
-      }, Ei = 1 << 18, se = class {
-        #t;
-        #e = /* @__PURE__ */ new Map();
-        #s = 0;
-        #r;
-        #n;
-        #a;
-        #h;
-        constructor(t, e) {
-          this.#t = t, this.#a = new Y(false, false, e), this.#h = new Y(false, true, e);
-        }
-        #c(t) {
-          return { state: t, match: t.match, dead: t.dead, next: /* @__PURE__ */ new Map() };
-        }
-        #i(t) {
-          let e = ls(t), s = this.#e.get(e);
-          if (s) return s;
-          this.#s > Ei && this.#o();
-          let i = this.#c(t);
-          return this.#e.set(e, i), this.#s += e.length + 1, i;
-        }
-        #o() {
-          this.#e.clear(), this.#s = 0, this.#r = void 0, this.#n = void 0;
-        }
-        start(t) {
-          if (t) {
-            if (this.#n) return this.#n;
-            let s = this.#h.state();
-            return this.#h.add(s, this.#t, 0, true), this.#n = this.#c(this.#h.done(s));
-          }
-          if (this.#r) return this.#r;
-          let e = this.#a.state();
-          return this.#a.add(e, this.#t, 0, true), this.#r = this.#i(this.#a.done(e));
-        }
-        next(t, e) {
-          let s = e.charCodeAt(0), i = s < 128 ? void 0 : t.next.get(e);
-          if (i) return i;
-          let n = t === this.#n ? this.#i(this.#h.step(t.state, e, 0, true)) : this.#i(this.#a.step(t.state, e, 1, true));
-          return s < 128 ? (t.ascii || (t.ascii = new Array(128), this.#s += 128), t.ascii[s] = n) : t.next.set(e, n), this.#s++, n;
-        }
-      }, Mi = (r) => {
-        let t = [];
-        for (let e = r; e.t !== "match"; e = e.next) {
-          if (e.t === "split" || e.t === "neg") return;
-          t.push(e);
-        }
-        return t;
-      }, Ri = (r, t, e, s) => {
-        let i = r.length - 1;
-        for (; i >= 0 && r[i].t !== "star"; ) i--;
-        let n = 0, o = e, h = -1, a = 0;
-        for (; o < s; ) {
-          let c = r[n];
-          if (c?.t === "star") {
-            if (n === i) {
-              let u = s - (r.length - ++n);
-              if (u < o) return false;
-              o = u, h = -1;
-              continue;
-            }
-            h = n++, a = o;
-            continue;
-          }
-          let l = t[o];
-          if (c && (c.t === "any" || c.t === "lit" && ne(c, l) || c.t === "class" && c.re.test(l))) {
-            n++, o++;
-            continue;
-          }
-          if (h === -1) return false;
-          n = h + 1, o = ++a;
-        }
-        for (; r[n]?.t === "star"; ) n++;
-        return n === r.length;
-      }, us = (r) => {
-        let t = 0, e = 0;
-        for (let s of r) {
-          let [i, n] = Ai(s);
-          t += i, e += n;
-        }
-        return [t, e];
-      }, Ai = (r) => {
-        if (r.t === "star") return [0, 1 / 0];
-        if (r.t !== "ext") return [1, 1];
-        if (r.type === "!") return [0, 1 / 0];
-        let t = r.alts.map(us), e = Math.min(...t.map((n) => n[0])), s = Math.max(...t.map((n) => n[1])), i = s === 0 ? 0 : 1 / 0;
-        return r.type === "@" ? [e, s] : r.type === "?" ? [0, s] : r.type === "*" ? [0, i] : [e, i];
-      }, es = (r, t, e) => {
-        for (let s = 0; s < r.length; s++) if (!ne(r[s], t[e + s])) return false;
-        return true;
-      }, Ci = /[/\ud800-\udfff]/, Oi = /[\ud800-\udfff]/, kt = (r) => Oi.test(r) ? [...r] : r, ss = (r) => {
-        if (r.includes("/")) throw new Error("can only match a single path portion, got: " + r);
-      }, ie = class {
-        pattern;
-        options;
-        #t;
-        #e;
-        #s;
-        #r;
-        #n;
-        #a = false;
-        #h;
-        #c;
-        #i = false;
-        #o = 0;
-        #m = 1 / 0;
-        #u = [];
-        #l = [];
-        #w;
-        #b;
-        #v = false;
-        #f;
-        #d;
-        constructor(t, e = {}) {
-          if (t.includes("/")) throw new Error("can only match a single path portion, got pattern: " + t);
-          this.pattern = t, this.options = e;
-          let { nocase: s = false, noext: i = false, normalize: n } = e;
-          this.#d = n === true ? "NFC" : n || void 0;
-          let o = /^[?*+@]\(\)$/.test(t), h = Si(t, s, i || o, this.#d, e.rangeMark), [a] = rs(h, vi(h), 0, h.length, true);
-          this.#d && (a = os5(a, this.#d));
-          let [c, l] = ki(a, s);
-          if (this.#t = c, this.#e = l, a.every((u) => u.t === "lit")) this.#n = a.map((u) => u.ch).join(""), this.#a = s;
-          else {
-            let u = (p) => p.t !== "lit" ? void 0 : s ? { ch: p.ch, re: ns(p.ch) } : { ch: p.ch };
-            for (let p of a) {
-              let g = u(p);
-              if (!g) break;
-              this.#u.push(g);
-            }
-            for (let p = a.length - 1; p >= 0; p--) {
-              let g = u(a[p]);
-              if (!g) break;
-              this.#l.unshift(g);
-            }
-            this.#v = !!(this.#u.length || this.#l.length), s || (this.#w = this.#u.map((p) => p.ch).join(""), this.#b = this.#l.map((p) => p.ch).join("")), this.#c = Mi(this.#t)?.slice(this.#u.length, -this.#l.length || void 0), this.#i = !!this.#c?.every((p) => p.t === "star" || p.t === "any");
-            let [f, d] = us(a);
-            this.#o = f, this.#m = d;
-          }
-        }
-        test(t) {
-          return this.#d ? (ss(t), this.#p(t.normalize(this.#d))) : Ci.test(t) ? (ss(t), this.#p(t, [...t])) : this.#p(t, t);
-        }
-        testUnchecked(t) {
-          return this.#p(this.#d ? t.normalize(this.#d) : t);
-        }
-        #p(t, e) {
-          if (this.#n !== void 0) return this.#a ? (this.#h ??= is(this.#n)).test(t) : t === this.#n;
-          let s = this.#o, i = this.#m;
-          if (e === void 0) {
-            let l = t.length, u = l + 1 >> 1;
-            if (l < s || u > i) return false;
-            (u < s || l > i) && (e = kt(t));
-          }
-          if (e !== void 0 && (e.length < s || e.length > i)) return false;
-          let n = this.#u.length;
-          if (this.#v) if (this.#w !== void 0 && this.#b !== void 0) {
-            if (!t.startsWith(this.#w) || !t.endsWith(this.#b)) return false;
-          } else {
-            e ??= kt(t);
-            let l = e.length - this.#l.length;
-            if (!es(this.#u, e, 0) || !es(this.#l, e, l)) return false;
-          }
-          let o = !this.options.dot && t.startsWith(".");
-          if (this.#c) {
-            if (t === "." || t === ".." || o && !n) return false;
-            if (this.#i) return true;
-            e ??= kt(t);
-            let l = e.length - this.#l.length;
-            return Ri(this.#c, e, n, l);
-          }
-          if (e ??= kt(t), hs = 0, as = Math.min(_i * (e.length + 1) * this.#e, Pi), t === "." || t === "..") {
-            this.#s ??= ts(this.#e);
-            let l = this.#r ??= new Y(true, false, this.#s), u = l.state();
-            l.add(u, this.#t, 0, true);
-            let f = l.done(u);
-            for (let d = 0; d < e.length; d++) f = l.step(f, e[d], d, true);
-            return f.match;
-          }
-          this.#s ??= ts(this.#e);
-          let h = this.#f ??= new se(this.#t, this.#s), a = h.start(o), c = e === t;
-          for (let l = 0; l < e.length; l++) {
-            if (a.dead) return false;
-            let u = c ? t.charCodeAt(l) : e[l].charCodeAt(0);
-            a = a.ascii?.[u] ?? h.next(a, e[l]);
-          }
-          return a.match;
-        }
-        toString() {
-          return xi(this.#t);
-        }
-      };
-      _t.Matcher = ie;
-    });
-    var ds = _((Pt) => {
-      "use strict";
-      Object.defineProperty(Pt, "__esModule", { value: true });
-      Pt.assertValidPattern = void 0;
-      var Ni = 1024 * 64, Ti = (r) => {
-        if (typeof r != "string") throw new TypeError("invalid pattern");
-        if (r.length > Ni) throw new TypeError("pattern is too long");
-      };
-      Pt.assertValidPattern = Ti;
-    });
-    var re = _((Et) => {
-      "use strict";
-      Object.defineProperty(Et, "__esModule", { value: true });
-      Et.escape = void 0;
-      var ji = (r, { windowsPathsNoEscape: t = false, magicalBraces: e = false } = {}) => {
-        let s = e ? t ? r.replace(/[?*()[\]{}]/g, "[$&]") : r.replace(/[?*()[\]\\{}]/g, "\\$&") : t ? r.replace(/[?*()[\]]/g, "[$&]") : r.replace(/[?*()[\]\\]/g, "\\$&"), i = s.charAt(0);
-        return i === "#" ? (t ? "[#]" : "\\#") + s.slice(1) : i === "!" ? (t ? "@(!)" : "\\!") + s.slice(1) : s;
-      };
-      Et.escape = ji;
-    });
-    var oe = _((Q) => {
-      "use strict";
-      Object.defineProperty(Q, "__esModule", { value: true });
-      Q.unescape = void 0;
-      var Fi = (r, { windowsPathsNoEscape: t = false, magicalBraces: e = true } = {}) => t && r.startsWith("@(!)") ? "!" + (0, Q.unescape)(r.slice(4), { windowsPathsNoEscape: t, magicalBraces: e }) : e ? t ? r.replace(/\[([^/\\])\]/g, "$1") : r.replace(/\\.|\[([^/\\])\]/g, (s, i) => i ?? s).replace(/\\([^/])/g, "$1") : t ? r.replace(/\[([^/\\{}])\]/g, "$1") : r.replace(/\\.|\[([^/\\{}])\]/g, (s, i) => i ?? s).replace(/\\([^/{}])/g, "$1");
-      Q.unescape = Fi;
-    });
-    var L = _((w) => {
-      "use strict";
-      Object.defineProperty(w, "__esModule", { value: true });
-      w.unescape = w.escape = w.Minimatch = w.match = w.braceExpand = w.defaults = w.filter = w.GLOBSTAR = w.sep = w.minimatch = void 0;
-      var Wi = Ve(), ps = fs3(), Ct = ds(), Li = re(), Di = oe(), de = 1e5, pe = 200, st = (r) => Number.isFinite(r) ? r : void 0, be = "allowWindowsEscape", Ii = (r, t, e) => ((0, Ct.assertValidPattern)(t), !e?.nocomment && t.charAt(0) === "#" ? false : ks(t, e).match(r));
-      w.minimatch = Ii;
-      var tt = /* @__PURE__ */ new Map(), gs = /* @__PURE__ */ new Map(), he = 0, ae = 0, $i = 256, Gi = 32768, ge = 4096, Bi = (r) => {
-        let t = 0;
-        for (let s of r.globSet) if (t += s.length + 1, t > ge) return t;
-        let e = 0;
-        for (let s of r.globParts) {
-          for (let i of s) e += i.length + 1;
-          if (e > ge) return e;
-        }
-        return r.pattern.length + Math.max(t, e);
-      }, zi = (r) => r === void 0 ? 0 : r ? 2 : 1, Ui = new Map(Object.keys({ nobrace: 0, nocomment: 0, nonegate: 0, noglobstar: 0, noext: 0, nonull: 0, partial: 0, dot: 0, nocase: 0, nocaseMagicOnly: 0, magicalBraces: 0, matchBase: 0, flipNegate: 0, preserveMultipleSlashes: 0, windowsNoMagicRoot: 0 }).map((r, t) => [r, 24 * 3 ** t])), Mt = (r) => JSON.stringify(vs(r), (t, e) => typeof e == "string" ? "s" + e : typeof e == "number" && !Number.isFinite(e) ? "n" + e : e), qi = (r) => {
-        let t = 0, e = false;
-        for (let s in r) {
-          let i = r[s];
-          switch (s) {
-            case "windowsPathsNoEscape":
-              i && (e = true);
-              break;
-            case be:
-              i === false && (e = true);
-              break;
-            case "platform": {
-              let n = i || Ot;
-              if (n === Ot) break;
-              if (n === "darwin") t += 3;
-              else if (n === "win32") t += 6;
-              else if (n === "linux") t += 9;
-              else return Mt(r);
-              break;
-            }
-            case "optimizationLevel":
-              if (i === void 0) break;
-              t += i >= 2 ? 1 : i >= 1 ? 0 : 2;
-              break;
-            case "braceExpandMax":
-              if ((st(i) ?? de) !== de) return Mt(r);
-              break;
-            case "maxGlobstarRecursion":
-              if ((st(i) ?? pe) !== pe) return Mt(r);
-              break;
-            case "normalize":
-              if (i !== void 0) return Mt(r);
-              break;
-            default:
-              t += (Ui.get(s) ?? 0) * zi(i);
-          }
-        }
-        return e ? t + 12 : t;
-      }, vs = (r) => {
-        let t = /* @__PURE__ */ Object.create(null);
-        for (let e in r) t[e] = r[e];
-        return t;
-      }, Xi = {}, ks = (r, t) => {
-        t ||= Xi;
-        let e = qi(t), s = tt.get(e)?.get(r);
-        if (s) return s;
-        s = gs.get(e)?.get(r) ?? new q(r, vs(t));
-        let i = Bi(s);
-        if (i > ge) return s;
-        (he >= $i || ae + i > Gi) && (gs = tt, tt = /* @__PURE__ */ new Map(), he = 0, ae = 0);
-        let n = tt.get(e);
-        return n || tt.set(e, n = /* @__PURE__ */ new Map()), n.set(r, s), he++, ae += i, s;
-      }, Ot = typeof process == "object" && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix", ms = { win32: { sep: "\\" }, posix: { sep: "/" } };
-      w.sep = Ot === "win32" ? ms.win32.sep : ms.posix.sep;
-      w.minimatch.sep = w.sep;
-      w.GLOBSTAR = /* @__PURE__ */ Symbol("globstar **");
-      w.minimatch.GLOBSTAR = w.GLOBSTAR;
-      var Hi = (r, t) => {
-        let e;
-        return (s) => (e ??= ks(r, t)).match(s);
-      };
-      w.filter = Hi;
-      w.minimatch.filter = w.filter;
-      var W = (r, t = {}) => Object.assign({}, r, t), Ki = (r) => {
-        if (!r || typeof r != "object" || !Object.keys(r).length) return w.minimatch;
-        let t = w.minimatch;
-        return Object.assign((s, i, n = {}) => t(s, i, W(r, n)), { Minimatch: class extends t.Minimatch {
-          constructor(i, n = {}) {
-            super(i, W(r, n));
-          }
-          static defaults(i) {
-            return t.defaults(W(r, i)).Minimatch;
-          }
-        }, unescape: (s, i = {}) => t.unescape(s, W(r, i)), escape: (s, i = {}) => t.escape(s, W(r, i)), filter: (s, i = {}) => t.filter(s, W(r, i)), defaults: (s) => t.defaults(W(r, s)), braceExpand: (s, i = {}) => t.braceExpand(s, W(r, i)), match: (s, i, n = {}) => t.match(s, i, W(r, n)), sep: t.sep, GLOBSTAR: w.GLOBSTAR });
-      };
-      w.defaults = Ki;
-      w.minimatch.defaults = w.defaults;
-      var Vi = (r, t = {}) => {
-        if ((0, Ct.assertValidPattern)(r), t.nobrace || !/\{(?:(?!\{).)*\}/.test(r)) return [r];
-        let e = r.replace(/\\\\/g, "\\\\\\\\");
-        return (t.windowsPathsNoEscape || t[be] === false) && (e = e.replace(/\[([{}])\]/g, "[\\$1]")), (0, Wi.expand)(e, { max: st(t.braceExpandMax) });
-      };
-      w.braceExpand = Vi;
-      w.minimatch.braceExpand = w.braceExpand;
-      var Zi = 100, Ji = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g, Yi = (r, t) => {
-        let e = [];
-        for (let s = 0; s < r.length; s++) {
-          let i = r.charAt(s);
-          if (i === "\\") s++;
-          else if (i === t) {
-            if (e.some((n) => n !== "@" && n !== "?")) return true;
-          } else r.charAt(s + 1) === "(" && "!?+*@".includes(i) ? (e.push(i), s++) : i === ")" && e.pop();
-        }
+        });
+      }
+      #d(e2) {
+        return this.#r ? e2.normalize(this.#r) : e2;
+      }
+      #f(e2) {
+        if (!this.isWindows) return -1;
+        if (es(e2[0])) return 0;
+        if (e2[0] === `` && e2[1] === `` && e2[2] === `?` && es(e2[3])) return 3;
+        let t2 = ts(e2);
+        return t2 === -1 ? -1 : t2 + 1;
+      }
+      hasMagic() {
+        if (this.options.magicalBraces && this.set.length > 1) return true;
+        for (let e2 of this.set) for (let t2 of e2) if (typeof t2 != `string`) return true;
         return false;
-      }, Qi = (r, t, e = {}) => {
-        let s = new q(t, e);
-        return r = r.filter((i) => s.match(i)), s.options.nonull && !r.length && r.push(t), r;
-      };
-      w.match = Qi;
-      w.minimatch.match = w.match;
-      var ws = /[?*]|[+@!]\(.*?\)|\[|\]/, xs = (r, t) => {
-        let e = t + 1;
-        (r.charAt(e) === "!" || r.charAt(e) === "^") && e++;
-        let s = false;
-        for (; e < r.length; e++) {
-          let i = r.charAt(e);
-          if (i === "]" && s) return e;
-          s = true, i === "\\" && e++;
+      }
+      make() {
+        let e2 = this.pattern, t2 = this.options;
+        if (!t2.nocomment && e2.charAt(0) === `#`) {
+          this.comment = true;
+          return;
         }
-        return -1;
-      }, tn = (r, t) => {
-        if (!t && (r === "+()" || r === "@()")) return r;
-        let e = "";
-        for (let s = 0; s < r.length; s++) {
-          let i = r.charAt(s);
-          if (i === "\\") e += r.charAt(++s) || i;
-          else {
-            if (i === "*" || i === "?") return;
-            if (i === "[") {
-              let n = xs(r, s);
-              if (n === -1) {
-                e += i;
-                continue;
-              }
-              let o = r.slice(s + 1, n);
-              if (o.startsWith("\\") && (o = o.slice(1)), [...o].length !== 1 || "!^".includes(r.charAt(s + 1))) return;
-              e += o, s = n;
-            } else {
-              if (!t && "+@!".includes(i) && r.charAt(s + 1) === "(" && r.includes(")", s + 2)) return;
-              e += i;
-            }
+        if (!e2) {
+          this.empty = true;
+          return;
+        }
+        this.parseNegate(), this.globSet = [...new Set(this.#T())];
+        let n2 = this.globSet.map((e3) => this.#E(e3));
+        this.globParts = this.preprocess(n2), this.#c = true;
+        let r2 = this.globParts.map((e3, t3, n3) => {
+          if (this.isWindows && this.windowsNoMagicRoot) {
+            let t4 = e3[2] === `?` && B(e3[3]) ? 6 : 4, n4 = e3[0] === `` && e3[1] === `` && (e3[2] === `?` || !to.test(e3[2])) && e3.slice(3, t4).every((e4) => !to.test(e4)), r3 = /^[a-z]:/i.test(e3[0]);
+            if (n4) return [...e3.slice(0, t4).map((e4) => this.#d(e4)), ...e3.slice(t4).map((e4) => this.parse(e4))];
+            if (r3) return [this.#d(e3[0]), ...e3.slice(1).map((e4) => this.parse(e4))];
           }
+          return e3.map((e4) => this.parse(e4));
+        });
+        if (this.set = r2.filter((e3) => e3.indexOf(false) === -1), this.isWindows) for (let e3 = 0; e3 < this.set.length; e3++) {
+          let t3 = this.set[e3];
+          t3[0] === `` && t3[1] === `` && this.globParts[e3][2] === `?` && (es(t3[3]) || B(this.globParts[e3][3])) && (B(this.globParts[e3][3]) && (t3[3] = `UNC`), t3[2] = `?`);
         }
-        return e;
-      }, _s = 256, Ps = (r) => {
-        let t = 0;
-        for (let e = 0; e < r.length - 1; e++) {
-          let s = r.charAt(e);
-          s === "\\" ? e++ : "+@!?*".includes(s) && r.charAt(e + 1) === "(" && (t++, e++);
-        }
-        return t;
-      }, en = (r) => {
-        if (Ps(r) > _s) throw new TypeError("pattern has too many extglobs");
-      }, sn = (r) => {
-        if (/^[?*+@]\(\)$/.test(r) || r.includes("[:")) return false;
-        let t = 0;
-        for (let e = 0; e < r.length; e++) {
-          let s = r.charAt(e);
-          if (s === "\\") {
-            if (++e === r.length) return false;
-          } else if (s === "[") {
-            let i = xs(r, e);
-            if (i === -1) return false;
-            e = i;
-          } else if ("+@!?*".includes(s) && r.charAt(e + 1) === "(") t++, e++;
-          else if (s === ")") {
-            if (!t--) return false;
-          } else if (s === "|" && !t) return false;
-        }
-        return !t;
-      }, ce, bs, I = (r, t) => typeof r == "string" ? t === r : t !== "" && r.testUnchecked(t), ys = (r, t, e, s, i) => I(r, t) ? e : s !== void 0 && I(r, s) ? i : -1, me = (r) => r === "." || r === "..", le = (r) => typeof r == "string" && /^[a-z]:$/i.test(r), At = (r) => typeof r == "string" && /^unc$/i.test(r), ue = (r) => {
-        if (r[0] !== "" || r[1] !== "") return -1;
-        let t = r[2] !== "?" ? 2 : At(r[3]) ? 4 : -1, e = r[t], s = r[t + 1];
-        return t !== -1 && e !== void 0 && e !== "" && e !== w.GLOBSTAR && s !== void 0 && s !== "" && s !== w.GLOBSTAR ? t : -1;
-      }, Rt = (r, t) => !me(r) && (t || !r.startsWith(".")), et = (r, t, e, s, i) => {
-        for (let n = t; n < e; ) {
-          if (r.charCodeAt(n) === 46) {
-            if (!s) return true;
-            let h = r.charCodeAt(n + 1) === 46 ? n + 2 : n + 1;
-            if (h >= e || Nt(r.charCodeAt(h), i)) return true;
-          }
-          let o = we(r, n, i);
-          if (o === -1) return false;
-          for (n = o + 1; n < e && Nt(r.charCodeAt(n), i); ) n++;
-        }
-        return false;
-      }, Nt = (r, t) => t === "/" ? r === 47 : t === "\\" ? r === 92 : r === 47 || r === 92, we = (r, t, e) => {
-        if (e !== "both") return r.indexOf(e, t);
-        let s = r.indexOf("/", t), i = r.indexOf("\\", t);
-        return s === -1 ? i : i === -1 ? s : Math.min(s, i);
-      }, Ss = (r, t, e) => e !== "both" ? r.lastIndexOf(e, t) : Math.max(r.lastIndexOf("/", t), r.lastIndexOf("\\", t)), fe = {}, q = class {
-        options;
-        set;
-        pattern;
-        windowsPathsNoEscape;
-        nonegate;
-        negate;
-        comment;
-        empty;
-        preserveMultipleSlashes;
-        partial;
-        globSet;
-        globParts;
-        nocase;
-        isWindows;
-        platform;
-        windowsNoMagicRoot;
-        maxGlobstarRecursion;
-        #t;
-        #e;
-        #s;
-        #r;
-        #n = [];
-        #a = [];
-        #h = [];
-        #c = /* @__PURE__ */ new Map();
-        #i = false;
-        #o;
-        #m = /* @__PURE__ */ new WeakMap();
-        constructor(t, e = {}) {
-          (0, Ct.assertValidPattern)(t), e = e || {}, this.options = e, this.maxGlobstarRecursion = st(e.maxGlobstarRecursion) ?? pe, this.pattern = t, this.platform = e.platform || Ot, this.isWindows = this.platform === "win32", this.windowsPathsNoEscape = !!e.windowsPathsNoEscape || e[be] === false, this.windowsPathsNoEscape && (this.pattern = this.pattern.replace(/\\/g, "/")), this.preserveMultipleSlashes = !!e.preserveMultipleSlashes, this.negate = false, this.nonegate = !!e.nonegate, this.comment = false, this.empty = false, this.partial = !!e.partial, this.nocase = !!this.options.nocase, this.windowsNoMagicRoot = e.windowsNoMagicRoot !== void 0 ? e.windowsNoMagicRoot : !!(this.isWindows && this.nocase), this.globSet = [], this.globParts = [], this.set = [], this.#t = !this.preserveMultipleSlashes, this.#s = (e.optimizationLevel ?? 1) >= 2;
-          let s = e.normalize;
-          this.#r = s === true ? "NFC" : s || void 0, this.make();
-          let i = this.set.map((n) => this.#l(n));
-          this.#h = this.set.map((n, o) => this.#t && n.length - 1 > i[o]), this.#n = this.set.map((n, o) => {
-            let h = this.#h[o] ? n.length - 1 : n.length, a = n.slice(i[o] + 1, h).filter((c) => typeof c == "string" && !!c);
-            return [...new Set(a)];
-          }), this.#e = this.#n.some((n) => n.length), this.#a = this.set.map((n, o) => {
-            let [h, a, c] = n;
-            if (this.#h[o] && n.length === 2 && h === w.GLOBSTAR && a !== w.GLOBSTAR) return "tail";
-            if (this.#h[o] && e.matchBase && n.length === 1 && h !== w.GLOBSTAR && h !== "") return "base";
-            if (!(!this.#t || i[o] !== -1)) {
-              if (n.length === 3 && h === w.GLOBSTAR && c === w.GLOBSTAR && a !== w.GLOBSTAR && a !== "" && this.maxGlobstarRecursion > 0) return "mid";
-              if (n.length === 2 && a === w.GLOBSTAR && h !== w.GLOBSTAR && h !== "") return "head";
-            }
-          });
-        }
-        #u(t) {
-          return this.#r ? t.normalize(this.#r) : t;
-        }
-        #l(t) {
-          if (!this.isWindows) return -1;
-          if (le(t[0])) return 0;
-          if (t[0] === "" && t[1] === "" && t[2] === "?" && le(t[3])) return 3;
-          let s = ue(t);
-          return s === -1 ? -1 : s + 1;
-        }
-        hasMagic() {
-          if (this.options.magicalBraces && this.set.length > 1) return true;
-          for (let t of this.set) for (let e of t) if (typeof e != "string") return true;
-          return false;
-        }
-        make() {
-          let t = this.pattern, e = this.options;
-          if (!e.nocomment && t.charAt(0) === "#") {
-            this.comment = true;
-            return;
-          }
-          if (!t) {
-            this.empty = true;
-            return;
-          }
-          this.parseNegate(), this.globSet = [...new Set(this.#x())];
-          let s = this.globSet.map((n) => this.#P(n));
-          this.globParts = this.preprocess(s), this.#i = true;
-          let i = this.globParts.map((n, o, h) => {
-            if (this.isWindows && this.windowsNoMagicRoot) {
-              let a = n[2] === "?" && At(n[3]) ? 6 : 4, c = n[0] === "" && n[1] === "" && (n[2] === "?" || !ws.test(n[2])) && n.slice(3, a).every((u) => !ws.test(u)), l = /^[a-z]:/i.test(n[0]);
-              if (c) return [...n.slice(0, a).map((u) => this.#u(u)), ...n.slice(a).map((u) => this.parse(u))];
-              if (l) return [this.#u(n[0]), ...n.slice(1).map((u) => this.parse(u))];
-            }
-            return n.map((a) => this.parse(a));
-          });
-          if (this.set = i.filter((n) => n.indexOf(false) === -1), this.isWindows) for (let n = 0; n < this.set.length; n++) {
-            let o = this.set[n];
-            o[0] === "" && o[1] === "" && this.globParts[n][2] === "?" && (le(o[3]) || At(this.globParts[n][3])) && (At(this.globParts[n][3]) && (o[3] = "UNC"), o[2] = "?");
-          }
-          e.noext || this.mergeRows(), this.#i = false, this.set.forEach((n, o) => {
-            for (let h = 0; h < n.length; h++) n[h] === fe && (n[h] = this.parse(this.globParts[o][h]));
-          });
-        }
-        mergeRows() {
-          let t = true;
-          for (; t; ) {
-            if (t = false, this.set.length < 2) return;
-            let e = this.#w(), s = Math.max(0, ...this.set.map((i) => i.length));
-            for (let i = 0; i < s; i++) {
-              let n = /* @__PURE__ */ new Map(), o = this.set.length + 1;
-              this.set.forEach((a, c) => {
-                if (!(a[i] instanceof ps.Matcher || a[i] === fe) || !sn(this.globParts[c][i])) return;
-                let { pre: l, suf: u } = e[c], f = l[i] * o + u[i + 1], d = n.get(f);
-                d ? d.push(c) : n.set(f, [c]);
-              });
-              let h = /* @__PURE__ */ new Set();
-              for (let a of n.values()) {
-                if (a.length < 2) continue;
-                let [c, ...l] = a, f = `@(${a.map((d) => this.globParts[d][i]).join("|")})`;
-                if (!(Ps(f) > _s)) {
-                  this.globParts[c][i] = f, this.set[c][i] = this.parse(f);
-                  for (let d of l) h.add(d);
-                }
-              }
-              if (h.size) {
-                if (t = true, this.set = this.set.filter((a, c) => !h.has(c)), this.globParts = this.globParts.filter((a, c) => !h.has(c)), this.set.length < 2) return;
-                e = this.#w();
-              }
-            }
-          }
-        }
-        #w() {
-          let t = /* @__PURE__ */ new Map(), e = this.globParts.map((o) => o.map((h) => {
-            let a = t.get(h);
-            return a === void 0 && t.set(h, a = t.size), a;
-          })), s = t.size, i = Math.max(0, ...e.map((o) => o.length)), n = e.map((o) => ({ pre: [0], suf: new Array(o.length + 1).fill(0) }));
-          for (let o = 0; o < i; o++) {
-            let h = /* @__PURE__ */ new Map();
-            e.forEach((a, c) => {
-              if (o >= a.length) return;
-              let { pre: l } = n[c], u = l[o] * s + a[o], f = h.get(u);
-              f === void 0 && h.set(u, f = h.size + 1), l.push(f);
+        t2.noext || this.mergeRows(), this.#c = false, this.set.forEach((e3, t3) => {
+          for (let n3 = 0; n3 < e3.length; n3++) e3[n3] === as && (e3[n3] = this.parse(this.globParts[t3][n3]));
+        });
+      }
+      mergeRows() {
+        let e2 = true;
+        for (; e2; ) {
+          if (e2 = false, this.set.length < 2) return;
+          let t2 = this.#p(), n2 = Math.max(0, ...this.set.map((e3) => e3.length));
+          for (let r2 = 0; r2 < n2; r2++) {
+            let n3 = /* @__PURE__ */ new Map(), i2 = this.set.length + 1;
+            this.set.forEach((e3, a3) => {
+              if (!(e3[r2] instanceof si || e3[r2] === as) || !oo(this.globParts[a3][r2])) return;
+              let { pre: o2, suf: s2 } = t2[a3], c2 = o2[r2] * i2 + s2[r2 + 1], l2 = n3.get(c2);
+              l2 ? l2.push(a3) : n3.set(c2, [a3]);
             });
-          }
-          for (let o = i - 1; o >= 0; o--) {
-            let h = /* @__PURE__ */ new Map();
-            e.forEach((a, c) => {
-              if (o >= a.length) return;
-              let { suf: l } = n[c], u = l[o + 1] * s + a[o], f = h.get(u);
-              f === void 0 && h.set(u, f = h.size + 1), l[o] = f;
-            });
-          }
-          return n;
-        }
-        preprocess(t) {
-          if (this.options.noglobstar) for (let s of t) for (let i = 0; i < s.length; i++) s[i] === "**" && (s[i] = "*");
-          let { optimizationLevel: e = 1 } = this.options;
-          return e >= 2 ? (t = this.firstPhasePreProcess(t), t = this.secondPhasePreProcess(t)) : e >= 1 ? t = this.levelOneOptimize(t) : t = this.adjascentGlobstarOptimize(t), t;
-        }
-        adjascentGlobstarOptimize(t) {
-          return t.map((e) => {
-            let s = -1;
-            for (; (s = e.indexOf("**", s + 1)) !== -1; ) {
-              let i = s;
-              for (; e[i + 1] === "**"; ) i++;
-              i !== s && e.splice(s, i - s);
+            let a2 = /* @__PURE__ */ new Set();
+            for (let e3 of n3.values()) {
+              if (e3.length < 2) continue;
+              let [t3, ...n4] = e3, i3 = `@(${e3.map((e4) => this.globParts[e4][r2]).join(`|`)})`;
+              if (!(io(i3) > 256)) {
+                this.globParts[t3][r2] = i3, this.set[t3][r2] = this.parse(i3);
+                for (let e4 of n4) a2.add(e4);
+              }
             }
-            return e;
+            if (a2.size) {
+              if (e2 = true, this.set = this.set.filter((e3, t3) => !a2.has(t3)), this.globParts = this.globParts.filter((e3, t3) => !a2.has(t3)), this.set.length < 2) return;
+              t2 = this.#p();
+            }
+          }
+        }
+      }
+      #p() {
+        let e2 = /* @__PURE__ */ new Map(), t2 = this.globParts.map((t3) => t3.map((t4) => {
+          let n3 = e2.get(t4);
+          return n3 === void 0 && e2.set(t4, n3 = e2.size), n3;
+        })), n2 = e2.size, r2 = Math.max(0, ...t2.map((e3) => e3.length)), i2 = t2.map((e3) => ({ pre: [0], suf: Array(e3.length + 1).fill(0) }));
+        for (let e3 = 0; e3 < r2; e3++) {
+          let r3 = /* @__PURE__ */ new Map();
+          t2.forEach((t3, a2) => {
+            if (e3 >= t3.length) return;
+            let { pre: o2 } = i2[a2], s2 = o2[e3] * n2 + t3[e3], c2 = r3.get(s2);
+            c2 === void 0 && r3.set(s2, c2 = r3.size + 1), o2.push(c2);
           });
         }
-        levelOneOptimize(t) {
-          return t.map((e) => {
-            let s = this.#l(e) + 1;
-            return e = e.reduce((i, n) => {
-              let o = i[i.length - 1];
-              return n === "**" && o === "**" ? i : n === ".." && i.length > s && o && o !== ".." && o !== "." && o !== "**" ? (i.pop(), i) : (i.push(n), i);
-            }, []), e.length === 0 ? [""] : e;
+        for (let e3 = r2 - 1; e3 >= 0; e3--) {
+          let r3 = /* @__PURE__ */ new Map();
+          t2.forEach((t3, a2) => {
+            if (e3 >= t3.length) return;
+            let { suf: o2 } = i2[a2], s2 = o2[e3 + 1] * n2 + t3[e3], c2 = r3.get(s2);
+            c2 === void 0 && r3.set(s2, c2 = r3.size + 1), o2[e3] = c2;
           });
         }
-        #b(t) {
-          let e = !this.isWindows || !t.includes("\\") ? "/" : t.includes("/") ? "both" : "\\", s = this.#t ? 0 : -1, i = "", n = 0, o, h = 0, a = !!this.options.dot;
-          t: for (let c = 0; c < this.set.length; c++) {
-            let l = this.set[c], u = l[l.length - 1], f = s !== -1 && this.#h[c] && u !== w.GLOBSTAR;
-            if (f && s === 0) {
-              let g = Ss(t, t.length, e);
-              if (n = g + 1, i = t.slice(n), i === "" && g >= 0) {
-                let m = g;
-                for (; m > 0 && Nt(t.charCodeAt(m - 1), e); ) m--;
-                h = m === 0 ? 0 : Ss(t, m - 1, e) + 1, o = t.slice(h, m);
-              }
-              let b = this.#s && (me(i) || i === "" && o !== void 0 && me(o));
-              s = b ? -1 : 1, f = !b;
+        return i2;
+      }
+      preprocess(e2) {
+        if (this.options.noglobstar) for (let t3 of e2) for (let e3 = 0; e3 < t3.length; e3++) t3[e3] === `**` && (t3[e3] = `*`);
+        let { optimizationLevel: t2 = 1 } = this.options;
+        return t2 >= 2 ? (e2 = this.firstPhasePreProcess(e2), e2 = this.secondPhasePreProcess(e2)) : e2 = t2 >= 1 ? this.levelOneOptimize(e2) : this.adjascentGlobstarOptimize(e2), e2;
+      }
+      adjascentGlobstarOptimize(e2) {
+        return e2.map((e3) => {
+          let t2 = -1;
+          for (; (t2 = e3.indexOf(`**`, t2 + 1)) !== -1; ) {
+            let n2 = t2;
+            for (; e3[n2 + 1] === `**`; ) n2++;
+            n2 !== t2 && e3.splice(t2, n2 - t2);
+          }
+          return e3;
+        });
+      }
+      levelOneOptimize(e2) {
+        return e2.map((e3) => {
+          let t2 = this.#f(e3) + 1;
+          return (e3 = e3.reduce((e4, n2) => {
+            let r2 = e4[e4.length - 1];
+            return n2 === `**` && r2 === `**` ? e4 : n2 === `..` && e4.length > t2 && r2 && r2 !== `..` && r2 !== `.` && r2 !== `**` ? (e4.pop(), e4) : (e4.push(n2), e4);
+          }, [])).length === 0 ? [``] : e3;
+        });
+      }
+      #m(e2) {
+        let t2 = !this.isWindows || !e2.includes(`\\`) ? `/` : e2.includes(`/`) ? `both` : `\\`, n2 = this.#e ? 0 : -1, r2 = ``, i2 = 0, a2, o2 = 0, s2 = !!this.options.dot;
+        e: for (let c2 = 0; c2 < this.set.length; c2++) {
+          let l2 = this.set[c2], u2 = l2[l2.length - 1], d2 = n2 !== -1 && this.#o[c2] && u2 !== L;
+          if (d2 && n2 === 0) {
+            let s3 = is(e2, e2.length, t2);
+            if (i2 = s3 + 1, (r2 = e2.slice(i2)) === `` && s3 >= 0) {
+              let n3 = s3;
+              for (; n3 > 0 && H(e2.charCodeAt(n3 - 1), t2); ) n3--;
+              o2 = n3 === 0 ? 0 : is(e2, n3 - 1, t2) + 1, a2 = e2.slice(o2, n3);
             }
-            let d = -1;
-            if (f && typeof u == "string" && (d = ys(u, i, n, o, h), d === -1)) continue;
-            if (this.#e) {
-              for (let g of this.#n[c]) if (!t.includes(g)) continue t;
-            }
-            if (f && typeof u == "object" && (d = ys(u, i, n, o, h), d === -1)) continue;
-            let p = this.#a[c];
-            if (p === "base" && f) return "yes";
-            if (p === "tail" && f) {
-              if (this.#s && et(t, 0, d, true, e)) return "maybe";
-              if (!et(t, 0, d, a, e)) return "yes";
-              continue;
-            }
-            if (p === "mid" || p === "head") {
-              let g = this.#f(t, l, p === "head", a, e);
-              if (g !== "no") return g;
-              continue;
-            }
-            return "maybe";
+            let c3 = this.#n && (uo(r2) || r2 === `` && a2 !== void 0 && uo(a2));
+            n2 = c3 ? -1 : 1, d2 = !c3;
           }
-          return "no";
-        }
-        #v(t, e, s) {
-          let i = !!this.options.dot, n = t.length;
-          if (s === "head") {
-            if (n < 2 || !I(e[0], t[0])) return false;
-            for (let h = 1; h < n; h++) if (!Rt(t[h], i)) return false;
-            return true;
-          }
-          let o = e[1];
-          if (s === "tail") {
-            let h = n - 1;
-            if (!I(o, t[h]) && (t[h] !== "" || n === 1 || !I(o, t[--h]))) return false;
-            for (let a = 0; a < h; a++) if (!Rt(t[a], i)) return false;
-            return true;
-          }
-          for (let h = 0; h < n; h++) {
-            if (I(o, t[h]) && h + 1 < n) {
-              let a = h + 1;
-              for (; a < n && Rt(t[a], i); ) a++;
-              if (a === n) return true;
-            }
-            if (!Rt(t[h], i)) return false;
-          }
-          return false;
-        }
-        #f(t, e, s, i, n) {
-          if (this.#s && et(t, 0, t.length, true, n)) return "maybe";
-          let o = e[s ? 0 : 1], h = 0;
-          for (let a = we(t, h, n); a !== -1; a = we(t, h, n)) {
-            let c = a + 1;
-            for (; c < t.length && Nt(t.charCodeAt(c), n); ) c++;
-            if ((typeof o == "string" ? a - h === o.length && t.startsWith(o, h) : a > h && o.testUnchecked(t.slice(h, a))) && !et(t, c, t.length, i, n)) return "yes";
-            if (s || et(t, h, c, i, n)) return "no";
-            h = c;
-          }
-          return "no";
-        }
-        #d(t) {
-          let e = ce;
-          return e?.f === t && e.isWindows === this.isWindows && e.preserveMultipleSlashes === this.preserveMultipleSlashes && e.normalize === this.#r ? e : void 0;
-        }
-        #p(t) {
-          let { isWindows: e, preserveMultipleSlashes: s } = this, i = this.#P(e ? t.split("\\").join("/") : t), n = this.#r;
-          return n && (i = i.map((o) => o.normalize(n))), ce = { f: t, isWindows: e, preserveMultipleSlashes: s, normalize: n, parts: i }, ce;
-        }
-        #g(t) {
-          let e = [...t], s = false;
-          do {
-            if (s = false, !this.preserveMultipleSlashes) {
-              for (let o = 1; o < e.length - 1; o++) {
-                let h = e[o];
-                o === 1 && h === "" && e[0] === "" || (h === "." || h === "") && (s = true, e.splice(o, 1), o--);
-              }
-              e[0] === "." && e.length === 2 && (e[1] === "." || e[1] === "") && (s = true, e.pop());
-            }
-            let i = this.#l(e) + 1, n = i;
-            for (; (n = e.indexOf("..", n + 1)) !== -1; ) {
-              let o = e[n - 1];
-              o && o !== "." && o !== ".." && o !== "**" && (s = true, e.splice(n - 1, 2), n = Math.max(n - 2, i));
-            }
-          } while (s);
-          return e.length === 0 ? [""] : e;
-        }
-        firstPhasePreProcess(t) {
-          let e = st(this.options.braceExpandMax) ?? de, s = 0, i = 1e6, n = false;
-          do {
-            n = false;
-            for (let o of t) {
-              let h = -1;
-              for (; (h = o.indexOf("**", h + 1)) !== -1; ) {
-                let l = h;
-                for (; o[l + 1] === "**"; ) l++;
-                l > h && o.splice(h + 1, l - h);
-                let u = o[h + 1], f = o[h + 2], d = o[h + 3];
-                if (u !== ".." || !f || f === "." || f === ".." || !d || d === "." || d === "..") continue;
-                let p = o.length - 1;
-                if (t.length >= e || s + p > i) throw new RangeError("optimizationLevel 2: too many patterns from '**/..'");
-                n = true, o.splice(h, 1);
-                let g = o.slice(0);
-                g[h] = "**", s += p, t.push(g), h--;
-              }
-              if (!this.preserveMultipleSlashes) {
-                for (let l = 1; l < o.length - 1; l++) {
-                  let u = o[l];
-                  l === 1 && u === "" && o[0] === "" || (u === "." || u === "") && (n = true, o.splice(l, 1), l--);
-                }
-                o[0] === "." && o.length === 2 && (o[1] === "." || o[1] === "") && (n = true, o.pop());
-              }
-              let a = this.#l(o) + 1, c = a;
-              for (; (c = o.indexOf("..", c + 1)) !== -1; ) {
-                let l = o[c - 1];
-                if (l && l !== "." && l !== ".." && l !== "**") {
-                  n = true;
-                  let f = c === 1 && o[c + 1] === "**" ? ["."] : [];
-                  o.splice(c - 1, 2, ...f), o.length === 0 && o.push(""), c = Math.max(c - 2, a);
-                }
-              }
-            }
-          } while (n);
-          return t;
-        }
-        secondPhasePreProcess(t) {
-          let e = /* @__PURE__ */ new Set(), s = t.filter((o) => {
-            let h = o.join("/");
-            return e.has(h) ? false : (e.add(h), true);
-          }), i = /* @__PURE__ */ new Map();
-          for (let o of s) {
-            let h = [];
-            for (let a = 0; a < o.length; a++) o[a] === "*" && h.push(a);
-            h.length && i.set(h.join(","), h);
-          }
-          if (!i.size || s.length * i.size > 1e5) return s;
-          let { dot: n } = this.options;
-          return s.filter((o) => {
-            for (let h of i.values()) {
-              if (h[h.length - 1] >= o.length) continue;
-              let a = [...o], c = true, l = false;
-              for (let u of h) {
-                let f = o[u];
-                if (f !== "*") {
-                  if (!f || f === "**" || !n && f.startsWith(".")) {
-                    c = false;
-                    break;
-                  }
-                  a[u] = "*", l = true;
-                }
-              }
-              if (c && l && e.has(a.join("/"))) return false;
-            }
-            return true;
-          });
-        }
-        parseNegate() {
-          if (this.nonegate) return;
-          let t = this.pattern, e = false, s = 0;
-          for (let i = 0; i < t.length && t.charAt(i) === "!"; i++) e = !e, s++;
-          s && (this.pattern = t.slice(s)), this.negate = e;
-        }
-        #_(t, e, s, i) {
-          let n = 0, o = 0, h = this.isWindows ? ue(e) : -1, a = h === -1 ? -1 : ue(s);
-          if (a !== -1) {
-            let c = s[a], l = s[a + 1];
-            typeof c != "string" || typeof l != "string" ? (n = h, o = a) : e[h].toLowerCase() === c.toLowerCase() && e[h + 1].toLowerCase() === l.toLowerCase() && (n = h + 2, o = a + 2);
-          } else if (this.isWindows) {
-            let c = typeof t[0] == "string" && /^[a-z]:$/i.test(t[0]), l = !c && t[0] === "" && t[1] === "" && t[2] === "?" && /^[a-z]:$/i.test(t[3]), u = typeof s[0] == "string" && /^[a-z]:$/i.test(s[0]), f = !u && s[0] === "" && s[1] === "" && s[2] === "?" && typeof s[3] == "string" && /^[a-z]:$/i.test(s[3]), d = l ? 3 : c ? 0 : void 0, p = f ? 3 : u ? 0 : void 0;
-            if (typeof d == "number" && typeof p == "number") {
-              let [g, b] = [t[d], s[p]];
-              g.toLowerCase() === b.toLowerCase() && (o = p + 1, n = d + 1);
-            }
-          }
-          return t = e, s.includes(w.GLOBSTAR) ? this.#S(t, s, i, n, o) : this.#y(t, s, i, n, o);
-        }
-        #S(t, e, s, i, n) {
-          let { head: o, body: h, tail: a, segments: c } = this.#E(e, s, n);
-          if (o.length) {
-            let u = i + o.length;
-            if (!this.#y(t, o, s, i, 0, u)) return false;
-            i += o.length, n += o.length;
-          }
-          let l = 0;
-          if (a.length) {
-            if (a.length + i > t.length) return false;
-            let u = t.length - a.length;
-            if (this.#y(t, a, s, u, 0)) l = a.length;
-            else {
-              if (t[t.length - 1] !== "" || i + a.length === t.length || (u--, !this.#y(t, a, s, u, 0))) return false;
-              l = a.length + 1;
-            }
-          }
-          if (!h.length) {
-            let u = !!l;
-            for (let f = i; f < t.length - l; f++) {
-              let d = String(t[f]);
-              if (u = true, d === "." || d === ".." || !this.options.dot && d.startsWith(".")) return false;
-            }
-            return s || u;
-          }
-          return !!this.#k(t, c, t.length - l, i, 0, s, 0, !!l, new Array(c.length).fill(-1));
-        }
-        #E(t, e, s) {
-          let i = this.#m.get(t);
-          i || (i = [], this.#m.set(t, i));
-          let n = s * 2 + (e ? 1 : 0), o = i[n];
-          if (o) return o;
-          let h = t.indexOf(w.GLOBSTAR, s), a = t.lastIndexOf(w.GLOBSTAR), c = t.slice(s, h), l = t.slice(h + 1, e ? void 0 : a), u = e ? [] : t.slice(a + 1), f = [[[], 0]], d = f[0], p = 0, g = [0];
-          for (let m of l) m === w.GLOBSTAR ? (g.push(p), d = [[], 0], f.push(d)) : (d[0].push(m), p++);
-          f.forEach((m, S) => {
-            m[1] = p - g[S];
-          });
-          let b = { head: c, body: l, tail: u, segments: f };
-          return i[n] = b, b;
-        }
-        #k(t, e, s, i, n, o, h, a, c) {
-          let l = e[n];
-          if (!l) {
-            if (o) return i >= s || i === s - 1 && t[i] === "";
-            for (let p = i; p < s; p++) {
-              a = true;
-              let g = t[p];
-              if (g === "." || g === ".." || !this.options.dot && g.startsWith(".")) return false;
-            }
-            return a;
-          }
-          let [u, f] = l, d = o ? s : s - f;
-          for (; i <= d; ) {
-            if (i <= c[n]) return false;
-            if (c[n] = i, this.#y(t, u, o, i, 0, i + u.length) && h < this.maxGlobstarRecursion) {
-              let b = this.#k(t, e, s, i + u.length, n + 1, o, h + 1, a, c);
-              if (b !== false) return b;
-            }
-            if (i === d) break;
-            let g = t[i];
-            if (g === "." || g === ".." || !this.options.dot && g.startsWith(".")) return false;
-            i++;
-          }
-          return o || null;
-        }
-        #y(t, e, s, i, n, o = t.length) {
-          let h, a, c, l;
-          for (h = i, a = n, l = Math.min(o, t.length), c = e.length; h < l && a < c; h++, a++) {
-            let u = e[a], f = t[h];
-            if (u === false || u === w.GLOBSTAR || !I(u, f)) return false;
-          }
-          if (h === l && a === c) return true;
-          if (h === l) return s;
-          if (a === c) return h === l - 1 && t[h] === "";
-          throw new Error("wtf?");
-        }
-        braceExpand() {
-          return (0, w.braceExpand)(this.pattern, this.options);
-        }
-        #x() {
-          let { pattern: t } = this;
-          if (this.options.nobrace) return this.braceExpand();
-          let e = 57344;
-          for (; t.includes(String.fromCharCode(e)); ) if (++e > 63743) return this.braceExpand();
-          let s = String.fromCharCode(e), i = false, n = t.replace(Ji, (h, a, c) => {
-            let l = Number(a), u = Number(c);
-            return !Number.isSafeInteger(l) || !Number.isSafeInteger(u) || Math.abs(l - u) + 1 < Zi ? h : (i = true, `${s}${a}..${c}${s}`);
-          });
-          if (!i) return this.braceExpand();
-          let o = (0, w.braceExpand)(n, this.options);
-          for (let h of o) for (let a of h.split("/")) {
-            let c = a.indexOf("[");
-            if (c !== -1 && c < a.lastIndexOf(s)) return this.braceExpand();
-            if (!this.options.noext && Yi(a, s)) return this.braceExpand();
-          }
-          return this.#o = s, o;
-        }
-        parse(t) {
-          (0, Ct.assertValidPattern)(t);
-          let e = this.options;
-          if (t === "**") return w.GLOBSTAR;
-          if (t === "") return "";
-          let { nocase: s, nocaseMagicOnly: i, noext: n = false, dot: o, normalize: h } = e, a = this.#o, c = a && t.includes(a) ? void 0 : tn(t, n);
-          if (c !== void 0 && !(s && !i && t.toUpperCase() !== t.toLowerCase())) return this.#u(c);
-          if (this.#i) return fe;
-          let l = this.#c.get(t);
-          return l || (n || en(t), l = new ps.Matcher(t, { nocase: s, noext: n, dot: o, normalize: h, ...a && { rangeMark: a } }), this.#c.set(t, l)), l;
-        }
-        #P(t) {
-          return this.preserveMultipleSlashes ? t.split("/") : this.isWindows && /^\/\/[^/]+/.test(t) ? ["", ...t.split(/\/+/)] : t.split(/\/+/);
-        }
-        match(t, e = this.partial) {
-          if (this.comment) return false;
-          if (this.empty) return t === "";
-          if (t === "/" && e) return true;
-          let s = this.options, i = this.#d(t);
-          if (!i) {
-            if (!e && !this.#r && (this.#t || this.#e) && bs !== t) {
-              bs = t;
-              let c = this.#b(t);
-              if (c === "no") return s.flipNegate ? false : this.negate;
-              if (c === "yes") return s.flipNegate ? true : !this.negate;
-            }
-            i = this.#p(t);
-          }
-          let n = i.parts, o = this.#s ? i.resolved ??= this.#g(n) : n, h = this.set, a = n[n.length - 1];
-          if (!a) for (let c = n.length - 2; !a && c >= 0; c--) a = n[c];
-          for (let c = 0; c < h.length; c++) {
-            let l = h[c], u = e ? void 0 : this.#a[c];
-            if (u === "base" ? I(l[0], a) : u ? this.#v(o, l, u) : s.matchBase && l.length === 1 ? this.#_([a], [a], l, e) : this.#_(n, o, l, e)) return s.flipNegate ? true : !this.negate;
-          }
-          return s.flipNegate ? false : this.negate;
-        }
-        static defaults(t) {
-          return w.minimatch.defaults(t).Minimatch;
-        }
-      };
-      w.Minimatch = q;
-      var nn = re();
-      Object.defineProperty(w, "escape", { enumerable: true, get: function() {
-        return nn.escape;
-      } });
-      var rn = oe();
-      Object.defineProperty(w, "unescape", { enumerable: true, get: function() {
-        return rn.unescape;
-      } });
-      w.minimatch.Minimatch = q;
-      w.minimatch.escape = Li.escape;
-      w.minimatch.unescape = Di.unescape;
-    });
-    var ke = _((y) => {
-      "use strict";
-      var on = y && y.__createBinding || (Object.create ? (function(r, t, e, s) {
-        s === void 0 && (s = e);
-        var i = Object.getOwnPropertyDescriptor(t, e);
-        (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: true, get: function() {
-          return t[e];
-        } }), Object.defineProperty(r, s, i);
-      }) : (function(r, t, e, s) {
-        s === void 0 && (s = e), r[s] = t[e];
-      })), hn = y && y.__setModuleDefault || (Object.create ? (function(r, t) {
-        Object.defineProperty(r, "default", { enumerable: true, value: t });
-      }) : function(r, t) {
-        r.default = t;
-      }), an = y && y.__importStar || /* @__PURE__ */ (function() {
-        var r = function(t) {
-          return r = Object.getOwnPropertyNames || function(e) {
-            var s = [];
-            for (var i in e) Object.prototype.hasOwnProperty.call(e, i) && (s[s.length] = i);
-            return s;
-          }, r(t);
-        };
-        return function(t) {
-          if (t && t.__esModule) return t;
-          var e = {};
-          if (t != null) for (var s = r(t), i = 0; i < s.length; i++) s[i] !== "default" && on(e, t, s[i]);
-          return hn(e, t), e;
-        };
-      })();
-      Object.defineProperty(y, "__esModule", { value: true });
-      y.PathScurry = y.Path = y.PathScurryDarwin = y.PathScurryPosix = y.PathScurryWin32 = y.PathScurryBase = y.PathPosix = y.PathWin32 = y.DirEntries = y.PathBase = y.ITERATE_BUFFER = y.ChildrenCache = void 0;
-      var B = require("node:path"), cn = require("node:url"), nt = require("fs"), ln = an(require("node:fs")), un = nt.realpathSync.native, Tt = require("node:fs/promises"), rt = { lstatSync: nt.lstatSync, readdir: nt.readdir, readdirSync: nt.readdirSync, readlinkSync: nt.readlinkSync, realpathSync: un, promises: { lstat: Tt.lstat, readdir: Tt.readdir, readlink: Tt.readlink, realpath: Tt.realpath } }, fn = (r) => !r || r === rt || r === ln ? rt : { ...rt, ...r, promises: { ...rt.promises, ...r.promises } }, dn = /^\\\\\?\\([a-z]:)\\?$/i, pn = /^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i, gn = /^(\\\\[^\\?]+\\[^\\]+)\\?$/, Es = (r) => {
-        let t = r.includes("/") ? r.replace(/\//g, "\\") : r;
-        return t.startsWith("\\\\") ? t.replace(dn, "$1\\").replace(pn, "\\\\$1\\").replace(gn, "$1\\") : t;
-      }, mn = /^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i, wn = /^[\\/]{2}\?[\\/](?=[a-z]:)/i, bn = /^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i, yn = /[\\/]/, Se = /^[a-z]:(?:$|[^\\/])/i, j = 0, Os = 1, Ns = 2, O = 4, Ts = 6, js = 8, D = 10, Fs = 12, C = 15, it = ~C, ye = 16, Ms = 32, ot = 64, T = 128, jt = 256, Wt = 512, Rs = ot | T | Wt, Sn = 1023, Ft = (r) => r.isFile() ? js : r.isDirectory() ? O : r.isSymbolicLink() ? D : r.isCharacterDevice() ? Ns : r.isBlockDevice() ? Ts : r.isSocket() ? Fs : r.isFIFO() ? Os : j, vn = /[^\x00-\x7f]/, z = (r) => vn.test(r) ? r.normalize("NFKD") : r, X = (r) => z(r.toLowerCase()), kn = 256, As = (r, t, e) => {
-        r.size >= kn && r.clear(), r.set(t, e);
-      }, Lt = class {
-        max;
-        gen = 1;
-        young = [];
-        old = [];
-        constructor(t = 16 * 1024) {
-          this.max = t;
-        }
-      };
-      y.ChildrenCache = Lt;
-      var Cs = () => Object.assign([], { provisional: 0 }), xn = 16, Ws = /* @__PURE__ */ Symbol("PathScurry setAsCwd"), ve = /* @__PURE__ */ Symbol("PathScurry makeEntry");
-      y.ITERATE_BUFFER = 1024;
-      var P = class {
-        name;
-        parent;
-        isCWD = false;
-        #t;
-        #e;
-        get dev() {
-          return this.#e?.dev;
-        }
-        get mode() {
-          return this.#e?.mode;
-        }
-        get nlink() {
-          return this.#e?.nlink;
-        }
-        get uid() {
-          return this.#e?.uid;
-        }
-        get gid() {
-          return this.#e?.gid;
-        }
-        get rdev() {
-          return this.#e?.rdev;
-        }
-        get blksize() {
-          return this.#e?.blksize;
-        }
-        get ino() {
-          return this.#e?.ino;
-        }
-        get size() {
-          return this.#e?.size;
-        }
-        get blocks() {
-          return this.#e?.blocks;
-        }
-        get atimeMs() {
-          return this.#e?.atimeMs;
-        }
-        get mtimeMs() {
-          return this.#e?.mtimeMs;
-        }
-        get ctimeMs() {
-          return this.#e?.ctimeMs;
-        }
-        get birthtimeMs() {
-          return this.#e?.birthtimeMs;
-        }
-        get atime() {
-          return this.#e?.atime;
-        }
-        get mtime() {
-          return this.#e?.mtime;
-        }
-        get ctime() {
-          return this.#e?.ctime;
-        }
-        get birthtime() {
-          return this.#e?.birthtime;
-        }
-        #s;
-        #r;
-        #n;
-        #a;
-        #h;
-        #c;
-        #i;
-        #o;
-        #m = 0;
-        #u;
-        #l;
-        get parentPath() {
-          return (this.parent || this).fullpath();
-        }
-        get path() {
-          return this.parentPath;
-        }
-        constructor(t, e, s, i) {
-          this.name = t, this.#i = e & Sn, this.#n = i, #t in s ? (this.parent = s, this.#t = s.#t) : this.#t = { root: this, roots: s.roots, nocase: s.nocase, children: s.children, fs: s.fs }, this.#s = this.#t.nocase ? X(t) : z(t);
-        }
-        get root() {
-          return this.#t.root;
-        }
-        get roots() {
-          return this.#t.roots;
-        }
-        get nocase() {
-          return this.#t.nocase;
-        }
-        get fs() {
-          return this.#t.fs;
-        }
-        depth() {
-          return this.#r !== void 0 ? this.#r : this.parent ? this.#r = this.parent.depth() + 1 : this.#r = 0;
-        }
-        resolve(t) {
-          if (!t) return this;
-          let e = this.getRootString(t), i = t.substring(e.length).split(this.splitSep);
-          return e ? this.getRoot(e).#w(i) : this.#w(i);
-        }
-        #w(t) {
-          let e = this;
-          for (let s of t) e = e.child(s);
-          return e;
-        }
-        children() {
-          let t = this.#b();
-          return t.holes && this.#d(t), t;
-        }
-        #b() {
-          let t = this.#o;
-          if (t) return this.#m !== this.#t.children.gen && this.#v(), t;
-          let e = [];
-          return e.provisional = 0, this.#o = e, this.#i &= ~ye, this.#v(), e;
-        }
-        #v() {
-          let t = this.#t.children;
-          if (this.#m = t.gen, t.young.push(this) > t.max) {
-            for (let e of t.old) e.#m !== t.gen && (e.#o = void 0);
-            t.old = t.young, t.young = [], t.gen++;
-          }
-        }
-        child(t, e) {
-          if (t === "" || t === ".") return this;
-          if (t === "..") return this.parent || this;
-          let s = this.children(), i = this.#t.nocase ? X(t) : z(t), n = s.index;
-          if (!n && s.length >= xn) {
-            n = s.index = /* @__PURE__ */ new Map();
-            for (let c of s) n.set(c.#s, c);
-          }
-          if (n) {
-            let c = n.get(i);
-            if (c) return c;
-          } else for (let c of s) if (c.#s === i) return c;
-          let o = this.parent ? this.sep : "", h = this.#n ? this.#n + o + t : void 0, a = this.newChild(t, j, h);
-          return e && (a.#h = e.relative, a.#c = e.relativePosix), this.canReaddir() || (a.#i |= T), s.push(a), n?.set(i, a), a;
-        }
-        relative() {
-          if (this.isCWD) return "";
-          if (this.#h !== void 0) return this.#h;
-          let t = this.name, e = this.parent;
-          if (!e) return this.#h = this.name;
-          let s = e.relative();
-          return s + (!s || !e.parent ? "" : this.sep) + t;
-        }
-        relativePosix() {
-          if (this.sep === "/") return this.relative();
-          if (this.isCWD) return "";
-          if (this.#c !== void 0) return this.#c;
-          let t = this.name, e = this.parent;
-          if (!e) return this.#c = this.fullpathPosix();
-          let s = e.relativePosix();
-          return s + (!s || !e.parent ? "" : "/") + t;
-        }
-        fullpath() {
-          if (this.#n !== void 0) return this.#n;
-          let t = this.name, e = this.parent;
-          if (!e) return this.#n = this.name;
-          let i = e.fullpath() + (e.parent ? this.sep : "") + t;
-          return this.#n = i;
-        }
-        fullpathPosix() {
-          if (this.#a !== void 0) return this.#a;
-          if (this.sep === "/") return this.#a = this.fullpath();
-          if (!this.parent) {
-            let i = this.fullpath().replace(/\\/g, "/");
-            return this.#a = /^[a-z]:\//i.test(i) ? `//?/${i}` : i;
-          }
-          let t = this.parent, e = t.fullpathPosix(), s = e + (!e || !t.parent ? "" : "/") + this.name;
-          return this.#a = s;
-        }
-        isUnknown() {
-          return (this.#i & C) === j;
-        }
-        isType(t) {
-          return this[`is${t}`]();
-        }
-        getType() {
-          return this.isUnknown() ? "Unknown" : this.isDirectory() ? "Directory" : this.isFile() ? "File" : this.isSymbolicLink() ? "SymbolicLink" : this.isFIFO() ? "FIFO" : this.isCharacterDevice() ? "CharacterDevice" : this.isBlockDevice() ? "BlockDevice" : this.isSocket() ? "Socket" : "Unknown";
-        }
-        isFile() {
-          return (this.#i & C) === js;
-        }
-        isDirectory() {
-          return (this.#i & C) === O;
-        }
-        isCharacterDevice() {
-          return (this.#i & C) === Ns;
-        }
-        isBlockDevice() {
-          return (this.#i & C) === Ts;
-        }
-        isFIFO() {
-          return (this.#i & C) === Os;
-        }
-        isSocket() {
-          return (this.#i & C) === Fs;
-        }
-        isSymbolicLink() {
-          return (this.#i & D) === D;
-        }
-        lstatCached() {
-          return this.#i & Ms ? this : void 0;
-        }
-        readlinkCached() {
-          return this.#u;
-        }
-        realpathCached() {
-          return this.#l;
-        }
-        readdirCached() {
-          return this.#f(this.children());
-        }
-        #f(t) {
-          return t.holes && this.#d(t), t.slice(0, t.provisional);
-        }
-        #d(t) {
-          let e = t.names.length;
-          for (let s = 0; s < e; s++) t[s] || this[ve](t, s);
-        }
-        [ve](t, e) {
-          let s = this.#p(t.names[e], t.types[e]);
-          return t[e] = s, t.holes--, s;
-        }
-        #p(t, e) {
-          let s = this.newChild(t, e);
-          return e !== O && e !== D && e !== j && (s.#i |= ot), s;
-        }
-        #g(t) {
-          let e = t.provisional;
-          if (t.names?.length !== e) {
-            let s = t.names = new Array(e), i = t.types = new Array(e);
-            for (let n = 0; n < e; n++) {
-              let o = t[n];
-              s[n] = o.name, i[n] = o.#i & C;
-            }
-            t.holes = 0;
-          }
-          return new Dt(this, t, this.#t.nocase);
-        }
-        canReadlink() {
-          if (this.#u) return true;
-          if (!this.parent) return false;
-          let t = this.#i & C;
-          return !(t !== j && t !== D || this.#i & jt || this.#i & T);
-        }
-        calledReaddir() {
-          return !!(this.#i & ye);
-        }
-        isENOENT() {
-          return !!(this.#i & T);
-        }
-        isNamed(t) {
-          return this.#t.nocase ? this.#s === X(t) : this.#s === z(t);
-        }
-        async readlink() {
-          let t = this.#u;
-          if (t) return t;
-          if (this.canReadlink() && this.parent) try {
-            let e = await this.#t.fs.promises.readlink(this.fullpath()), s = (await this.parent.realpath())?.resolve(e);
-            if (s) return this.#u = s;
-          } catch (e) {
-            this.#N(e.code);
-            return;
-          }
-        }
-        readlinkSync() {
-          let t = this.#u;
-          if (t) return t;
-          if (this.canReadlink() && this.parent) try {
-            let e = this.#t.fs.readlinkSync(this.fullpath()), s = this.parent.realpathSync()?.resolve(e);
-            if (s) return this.#u = s;
-          } catch (e) {
-            this.#N(e.code);
-            return;
-          }
-        }
-        #_(t) {
-          this.#i |= ye;
-          for (let e = t.provisional; e < t.length; e++) {
-            let s = t[e];
-            s && s.#S();
-          }
-        }
-        #S() {
-          this.#i & T || (this.#i = (this.#i | T) & it, this.#E());
-        }
-        #E() {
-          let t = this.children();
-          t.provisional = 0;
-          for (let e of t) e.#S();
-        }
-        #k() {
-          this.#i |= Wt, this.#y();
-        }
-        #y() {
-          if (this.#i & ot) return;
-          let t = this.#i;
-          (t & C) === O && (t &= it), this.#i = t | ot, this.#E();
-        }
-        #x(t = "") {
-          t === "ENOTDIR" || t === "EPERM" ? this.#y() : t === "ENOENT" ? this.#S() : this.children().provisional = 0;
-        }
-        #P(t = "") {
-          t === "ENOTDIR" ? this.parent.#y() : t === "ENOENT" && this.#S();
-        }
-        #N(t = "") {
-          let e = this.#i;
-          e |= jt, t === "ENOENT" && (e |= T), (t === "EINVAL" || t === "UNKNOWN") && (e &= it), this.#i = e, t === "ENOTDIR" && this.parent && this.parent.#y();
-        }
-        #R(t, e) {
-          if (!e.provisional) {
-            if (e.provisional < e.length) this.#W(t, e);
-            else for (let s of t) this.#L(s, e);
-            this.#_(e);
-          }
-        }
-        #W(t, e) {
-          let s = /* @__PURE__ */ new Map();
-          for (let i = e.provisional; i < e.length; i++) {
-            let n = e[i];
-            s.set(n.#s, n);
-          }
-          e.length = e.provisional;
-          for (let i of t) {
-            let n = this.#t.nocase ? X(i.name) : z(i.name), o = s.get(n);
-            if (!o) {
-              this.#L(i, e);
-              continue;
-            }
-            s.delete(n), o.#i = o.#i & it | Ft(i), o.name = i.name, e.provisional = e.push(o);
-          }
-          for (let i of s.values()) e.push(i);
-        }
-        #L(t, e) {
-          let s = this.#p(t.name, Ft(t));
-          e.provisional = e.push(s), e.index?.set(s.#s, s);
-        }
-        #T(t, e) {
-          if (e.length) return this.#R(t, e);
-          let s = t.length, i = e.names = new Array(s), n = e.types = new Array(s);
-          for (let o = 0; o < s; o++) {
-            let h = t[o];
-            i[o] = h.name, n[o] = Ft(h);
-          }
-          e.length = e.provisional = e.holes = s, this.#_(e);
-        }
-        async lstat() {
-          if ((this.#i & T) === 0) try {
-            return this.#j(await this.#t.fs.promises.lstat(this.fullpath())), this;
-          } catch (t) {
-            this.#P(t.code);
-          }
-        }
-        lstatSync() {
-          if ((this.#i & T) === 0) try {
-            return this.#j(this.#t.fs.lstatSync(this.fullpath())), this;
-          } catch (t) {
-            this.#P(t.code);
-          }
-        }
-        #j(t) {
-          this.#e = t;
-          let e = Ft(t);
-          this.#i = this.#i & it | e | Ms, e !== j && e !== O && e !== D && (this.#i |= ot);
-        }
-        #M;
-        #D(t) {
-          let e = this.#M;
-          this.#M = void 0;
-          for (let s of e) s(t);
-        }
-        readdirCB(t, e = false) {
-          this.#F((s) => t(null, this.#f(s)), e, false);
-        }
-        readdirLazyCB(t, e = false) {
-          this.#F((s) => t(this.#g(s)), e, true);
-        }
-        #F(t, e, s) {
-          let i = this.canReaddir(), n = i ? this.#b() : Cs();
-          if (!i || this.calledReaddir()) {
-            e ? t(n) : queueMicrotask(() => t(n));
-            return;
-          }
-          if (this.#M) {
-            this.#M.push(t);
-            return;
-          }
-          this.#M = [t];
-          let o = this.fullpath();
-          this.#t.fs.readdir(o, { withFileTypes: true }, (h, a) => {
-            h ? (this.#x(h.code), n.provisional = 0) : s ? this.#T(a, n) : this.#R(a, n), this.#D(n);
-          });
-        }
-        #A;
-        async readdir() {
-          if (!this.canReaddir()) return [];
-          let t = this.children();
-          if (this.calledReaddir()) return this.#f(t);
-          let e = this.fullpath();
-          if (this.#A) await this.#A;
-          else {
-            let s = () => {
-            };
-            this.#A = new Promise((i) => s = i);
-            try {
-              this.#R(await this.#t.fs.promises.readdir(e, { withFileTypes: true }), t);
-            } catch (i) {
-              this.#x(i.code), t.provisional = 0;
-            }
-            this.#A = void 0, s();
-          }
-          return this.#f(t);
-        }
-        readdirSync() {
-          if (!this.canReaddir()) return [];
-          let t = this.children();
-          if (this.calledReaddir()) return this.#f(t);
-          let e = this.fullpath();
-          try {
-            this.#R(this.#t.fs.readdirSync(e, { withFileTypes: true }), t);
-          } catch (s) {
-            this.#x(s.code), t.provisional = 0;
-          }
-          return this.#f(t);
-        }
-        readdirLazySync() {
-          let t = this.canReaddir(), e = t ? this.#b() : Cs();
-          if (t && !this.calledReaddir()) try {
-            this.#T(this.#t.fs.readdirSync(this.fullpath(), { withFileTypes: true }), e);
-          } catch (s) {
-            this.#x(s.code), e.provisional = 0;
-          }
-          return this.#g(e);
-        }
-        canReaddir() {
-          if (this.#i & Rs) return false;
-          let t = C & this.#i;
-          return t === j || t === O || t === D;
-        }
-        shouldWalk(t, e) {
-          return (this.#i & O) === O && !(this.#i & Rs) && !t?.has(this) && (!e || e(this));
-        }
-        async realpath() {
-          if (this.#l) return this.#l;
-          if (!((Wt | jt | T) & this.#i)) try {
-            let t = await this.#t.fs.promises.realpath(this.fullpath());
-            return this.#l = this.resolve(t);
-          } catch {
-            this.#k();
-          }
-        }
-        realpathSync() {
-          if (this.#l) return this.#l;
-          if (!((Wt | jt | T) & this.#i)) try {
-            let t = this.#t.fs.realpathSync(this.fullpath());
-            return this.#l = this.resolve(t);
-          } catch {
-            this.#k();
-          }
-        }
-        [Ws](t) {
-          if (t === this) return;
-          t.isCWD = false, this.isCWD = true;
-          let e = /* @__PURE__ */ new Set([]), s = [], i = this;
-          for (; i.parent; ) e.add(i), i.#h = s.join(this.sep), i.#c = s.join("/"), i = i.parent, s.push("..");
-          for (i = t; i.parent && !e.has(i); ) i.#h = void 0, i.#c = void 0, i = i.parent;
-        }
-      };
-      y.PathBase = P;
-      var Dt = class {
-        dir;
-        #t;
-        #e;
-        #s;
-        #r;
-        #n;
-        #a;
-        length;
-        constructor(t, e, s) {
-          this.dir = t, this.#t = e, this.#e = e.names, this.#s = e.types, this.#r = s, this.length = e.provisional;
-        }
-        name(t) {
-          return this.#e[t];
-        }
-        path(t) {
-          return this.#t[t] ?? this.dir[ve](this.#t, t);
-        }
-        cached(t) {
-          return this.#t[t];
-        }
-        isNamed(t, e) {
-          let s = this.#t[t];
-          if (s) return s.isNamed(e);
-          let i = this.#e[t];
-          return i === e ? true : (e !== this.#n && (this.#n = e, this.#a = this.#r ? X(e) : z(e)), (this.#r ? X(i) : z(i)) === this.#a);
-        }
-        isUnknown(t) {
-          let e = this.#t[t];
-          return e ? e.isUnknown() : this.#s[t] === j;
-        }
-        isDirectory(t) {
-          let e = this.#t[t];
-          return e ? e.isDirectory() : this.#s[t] === O;
-        }
-        isSymbolicLink(t) {
-          let e = this.#t[t];
-          return e ? e.isSymbolicLink() : this.#s[t] === D;
-        }
-        canReaddir(t) {
-          let e = this.#t[t];
-          if (e) return e.canReaddir();
-          let s = this.#s[t];
-          return s === O || s === D || s === j;
-        }
-      };
-      y.DirEntries = Dt;
-      var ht = class r extends P {
-        get sep() {
-          return "\\";
-        }
-        get splitSep() {
-          return yn;
-        }
-        newChild(t, e = j, s) {
-          return new r(t, e, this, s);
-        }
-        resolve(t) {
-          return t && Se.test(t) && (t = this.sameRoot(t.slice(0, 2) + this.sep) ? "." + this.sep + t.slice(2) : B.win32.resolve(this.fullpath(), t)), super.resolve(t);
-        }
-        getRootString(t) {
-          let e = t.charCodeAt(0);
-          return e !== 47 && e !== 92 && t.charCodeAt(1) !== 58 ? "" : mn.exec(t)?.[0] ?? B.win32.parse(t).root;
-        }
-        getRoot(t) {
-          if (t = Es(t.toUpperCase()), t === this.root.name || /^[\\/]$/.test(t)) return this.root;
-          let e = this.roots[t];
-          return e || (this.roots[t] = new lt(t, { nocase: this.nocase, fs: this.fs }).root);
-        }
-        sameRoot(t, e = this.root.name) {
-          return Es(t.toUpperCase()) === e;
-        }
-      };
-      y.PathWin32 = ht;
-      var at = class r extends P {
-        get splitSep() {
-          return "/";
-        }
-        get sep() {
-          return "/";
-        }
-        getRootString(t) {
-          return t.startsWith("/") ? "/" : "";
-        }
-        getRoot(t) {
-          return this.root;
-        }
-        newChild(t, e = j, s) {
-          return new r(t, e, this, s);
-        }
-      };
-      y.PathPosix = at;
-      var ct = class {
-        root;
-        rootPath;
-        roots;
-        cwd;
-        #t = /* @__PURE__ */ new Map();
-        #e = /* @__PURE__ */ new Map();
-        #s;
-        nocase;
-        #r;
-        constructor(t = process.cwd(), e, s, { nocase: i, childrenCacheSize: n = 16 * 1024, fs: o = rt } = {}) {
-          this.#r = fn(o), (t instanceof URL || t.startsWith("file://")) && (t = (0, cn.fileURLToPath)(t));
-          let h = e.resolve(t);
-          this.roots = /* @__PURE__ */ Object.create(null), this.rootPath = this.parseRootPath(h), this.#s = new Lt(n);
-          let a = h.substring(this.rootPath.length).split(s);
-          if (a.length === 1 && !a[0] && a.pop(), i === void 0) throw new TypeError("must provide nocase setting to PathScurryBase ctor");
-          this.nocase = i, this.root = this.newRoot(this.#r), this.roots[this.rootPath] = this.root;
-          let c = this.root, l = a.length - 1, u = e.sep;
-          for (let f of a) {
-            let d = l--;
-            c = c.child(f, { relative: new Array(d).fill("..").join(u), relativePosix: new Array(d).fill("..").join("/") });
-          }
-          this.cwd = c;
-        }
-        depth(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), t.depth();
-        }
-        childrenCache() {
-          return this.#s;
-        }
-        resolve(...t) {
-          let e = "";
-          for (let n = t.length - 1; n >= 0; n--) {
-            let o = t[n];
-            if (!(!o || o === ".") && (e = e ? `${o}/${e}` : o, this.isAbsolute(o))) break;
-          }
-          let s = this.#t.get(e);
-          if (s !== void 0) return s;
-          let i = this.cwd.resolve(e).fullpath();
-          return As(this.#t, e, i), i;
-        }
-        resolvePosix(...t) {
-          let e = "";
-          for (let n = t.length - 1; n >= 0; n--) {
-            let o = t[n];
-            if (!(!o || o === ".") && (e = e ? `${o}/${e}` : o, this.isAbsolute(o))) break;
-          }
-          let s = this.#e.get(e);
-          if (s !== void 0) return s;
-          let i = this.cwd.resolve(e).fullpathPosix();
-          return As(this.#e, e, i), i;
-        }
-        relative(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), t.relative();
-        }
-        relativePosix(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), t.relativePosix();
-        }
-        basename(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), t.name;
-        }
-        dirname(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), (t.parent || t).fullpath();
-        }
-        async readdir(t = this.cwd, e = { withFileTypes: true }) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t, t = this.cwd);
-          let { withFileTypes: s } = e;
-          if (t.canReaddir()) {
-            let i = await t.readdir();
-            return s ? i : i.map((n) => n.name);
-          } else return [];
-        }
-        readdirSync(t = this.cwd, e = { withFileTypes: true }) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t, t = this.cwd);
-          let { withFileTypes: s } = e;
-          return t.canReaddir() ? s ? t.readdirSync() : t.readdirSync().map((i) => i.name) : [];
-        }
-        async lstat(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), t.lstat();
-        }
-        lstatSync(t = this.cwd) {
-          return typeof t == "string" && (t = this.cwd.resolve(t)), t.lstatSync();
-        }
-        async readlink(t = this.cwd, { withFileTypes: e } = { withFileTypes: false }) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t.withFileTypes, t = this.cwd);
-          let s = await t.readlink();
-          return e ? s : s?.fullpath();
-        }
-        readlinkSync(t = this.cwd, { withFileTypes: e } = { withFileTypes: false }) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t.withFileTypes, t = this.cwd);
-          let s = t.readlinkSync();
-          return e ? s : s?.fullpath();
-        }
-        async realpath(t = this.cwd, { withFileTypes: e } = { withFileTypes: false }) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t.withFileTypes, t = this.cwd);
-          let s = await t.realpath();
-          return e ? s : s?.fullpath();
-        }
-        realpathSync(t = this.cwd, { withFileTypes: e } = { withFileTypes: false }) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t.withFileTypes, t = this.cwd);
-          let s = t.realpathSync();
-          return e ? s : s?.fullpath();
-        }
-        async walk(t = this.cwd, e = {}) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t, t = this.cwd);
-          let { withFileTypes: s = true, follow: i = false, filter: n, walkFilter: o } = e, h = [];
-          (!n || n(t)) && h.push(s ? t : t.fullpath());
-          let a = i ? /* @__PURE__ */ new Set() : void 0, c = (u, f) => {
-            a?.add(u), u.readdirCB((d, p) => {
-              try {
-                if (d) return f(d);
-                let g = p.length;
-                if (!g) return f();
-                let b = (m) => {
-                  if (m) return f(m);
-                  --g === 0 && f();
-                };
-                for (let m of p) (!n || n(m)) && h.push(s ? m : m.fullpath()), i && m.isSymbolicLink() ? m.realpath().then((S) => S?.isUnknown() ? S.lstat() : S).then((S) => S?.shouldWalk(a, o) ? c(S, b) : b()).catch(b) : m.shouldWalk(a, o) ? c(m, b) : b();
-              } catch (g) {
-                f(g);
-              }
-            }, true);
-          }, l = t;
-          return new Promise((u, f) => {
-            c(l, (d) => {
-              if (d) return f(d);
-              u(h);
-            });
-          });
-        }
-        walkSync(t = this.cwd, e = {}) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t, t = this.cwd);
-          let { withFileTypes: s = true, follow: i = false, filter: n, walkFilter: o } = e, h = [];
-          (!n || n(t)) && h.push(s ? t : t.fullpath());
-          let a = i ? /* @__PURE__ */ new Set([t]) : void 0, c = [t];
-          for (let l of c) {
-            let u = l.readdirSync();
-            for (let f of u) {
-              (!n || n(f)) && h.push(s ? f : f.fullpath());
-              let d = f;
-              if (f.isSymbolicLink()) {
-                if (!(i && (d = f.realpathSync()))) continue;
-                d.isUnknown() && d.lstatSync();
-              }
-              d.shouldWalk(a, o) && (a?.add(d), c.push(d));
-            }
-          }
-          return h;
-        }
-        [Symbol.asyncIterator]() {
-          return this.iterate();
-        }
-        iterate(t, e) {
-          return this.#n(t, e, false);
-        }
-        iterateBatches(t, e) {
-          return this.#n(t, e, true);
-        }
-        #n(t = this.cwd, e = {}, s) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t, t = this.cwd);
-          let { withFileTypes: i = true, follow: n = false, filter: o, walkFilter: h } = e, a = { value: void 0, done: true }, c = [], l = 0, u = [t], f = 0, d = n ? new Set(u) : void 0, p = 0, g = false, b = false, m, S = [], F = () => {
-            if (s) {
-              let x = c;
-              return c = [], { value: x, done: false };
-            }
-            let v = c[l++];
-            return l === c.length ? (c = [], l = 0) : l >= y.ITERATE_BUFFER && l * 2 >= c.length && (c = c.slice(l), l = 0), { value: v, done: false };
-          }, E = () => {
-            b = true;
-            for (let v of S.splice(0)) m ? (v.reject(m.er), m = void 0) : v.resolve(a);
-          }, H = (v) => {
-            m = { er: v }, c = [], l = 0, E();
-          }, A = (v) => {
-            (!o || o(v)) && c.push(i ? v : v.fullpath());
-          }, U = (v) => {
-            if (!b) {
-              try {
-                for (let x of v) {
-                  A(x);
-                  let R = x;
-                  x.isSymbolicLink() && !(n && (R = x.realpathCached())) || R.shouldWalk(d, h) && (d?.add(R), u.push(R));
-                }
-              } catch (x) {
-                return H(x);
-              }
-              p--, M();
-            }
-          }, mt = (v, x) => {
-            if (n) {
-              let R = [];
-              for (let Ie of x) Ie.isSymbolicLink() && R.push(Ie.realpath().then((Vt) => Vt?.isUnknown() ? Vt.lstat() : Vt));
-              if (R.length) {
-                Promise.all(R).then(() => U(x));
-                return;
-              }
-            }
-            U(x);
-          }, M = () => {
-            if (!g) {
-              for (g = true; !b; ) {
-                for (; S.length && l < c.length; ) S.shift()?.resolve(F());
-                let v = u[f];
-                if (!v || c.length - l >= y.ITERATE_BUFFER) break;
-                f++, p++, v.readdirCB(mt, true);
-              }
-              g = false, !b && p === 0 && f === u.length && l === c.length && E();
-            }
-          };
-          return A(t), { next() {
-            if (m) {
-              let { er: v } = m;
-              return m = void 0, Promise.reject(v);
-            }
-            if (l < c.length) {
-              let v = F();
-              return M(), Promise.resolve(v);
-            }
-            return b ? Promise.resolve(a) : new Promise((v, x) => {
-              S.push({ resolve: v, reject: x }), M();
-            });
-          }, return() {
-            return c = [], l = 0, E(), Promise.resolve(a);
-          }, [Symbol.asyncIterator]() {
-            return this;
-          } };
-        }
-        [Symbol.iterator]() {
-          return this.iterateSync();
-        }
-        iterateSync(t = this.cwd, e = {}) {
-          typeof t == "string" ? t = this.cwd.resolve(t) : t instanceof P || (e = t, t = this.cwd);
-          let { withFileTypes: s = true, follow: i = false, filter: n, walkFilter: o } = e, h = t, a = i ? /* @__PURE__ */ new Set([h]) : void 0, c = [h], l = 0, u = [], f = 0, d = false;
-          return { next() {
-            if (!d && (d = true, !n || n(h))) return { value: s ? h : h.fullpath(), done: false };
-            for (; ; ) {
-              for (; f === u.length; ) {
-                let b = c[l];
-                if (!b) return { value: void 0, done: true };
-                l++, u = b.readdirSync(), f = 0;
-              }
-              let p = u[f++], g = p;
-              if (p.isSymbolicLink() && (g = i ? p.realpathSync() : void 0, g?.isUnknown() && g.lstatSync()), g?.shouldWalk(a, o) && (a?.add(g), c.push(g)), !n || n(p)) return { value: s ? p : p.fullpath(), done: false };
-            }
-          }, [Symbol.iterator]() {
-            return this;
-          } };
-        }
-        chdir(t = this.cwd) {
-          let e = this.cwd;
-          this.cwd = typeof t == "string" ? this.cwd.resolve(t) : t, this.#t.clear(), this.#e.clear(), this.cwd[Ws](e);
-        }
-      };
-      y.PathScurryBase = ct;
-      var lt = class extends ct {
-        sep = "\\";
-        constructor(t = process.cwd(), e = {}) {
-          let { nocase: s = true } = e;
-          typeof t == "string" && !t.startsWith("file://") && (t = t.replace(wn, "").replace(bn, "\\")), super(t, B.win32, "\\", { ...e, nocase: s }), this.nocase = s;
-        }
-        resolve(...t) {
-          return t.some((e) => Se.test(e)) ? super.resolve(B.win32.resolve(this.cwd.fullpath(), ...t)) : super.resolve(...t);
-        }
-        resolvePosix(...t) {
-          return t.some((e) => Se.test(e)) ? super.resolvePosix(B.win32.resolve(this.cwd.fullpath(), ...t)) : super.resolvePosix(...t);
-        }
-        parseRootPath(t) {
-          let e = B.win32.parse(t).root.toUpperCase();
-          return e.endsWith("\\") ? e : e + "\\";
-        }
-        newRoot(t) {
-          return new ht(this.rootPath, O, { roots: this.roots, nocase: this.nocase, children: this.childrenCache(), fs: t });
-        }
-        isAbsolute(t) {
-          return t.startsWith("/") || t.startsWith("\\") || /^[a-z]:(\/|\\)/i.test(t);
-        }
-      };
-      y.PathScurryWin32 = lt;
-      var ut = class extends ct {
-        sep = "/";
-        constructor(t = process.cwd(), e = {}) {
-          let { nocase: s = false } = e;
-          super(t, B.posix, "/", { ...e, nocase: s }), this.nocase = s;
-        }
-        parseRootPath(t) {
-          return "/";
-        }
-        newRoot(t) {
-          return new at(this.rootPath, O, { roots: this.roots, nocase: this.nocase, children: this.childrenCache(), fs: t });
-        }
-        isAbsolute(t) {
-          return t.startsWith("/");
-        }
-      };
-      y.PathScurryPosix = ut;
-      var It = class extends ut {
-        constructor(t = process.cwd(), e = {}) {
-          let { nocase: s = true } = e;
-          super(t, { ...e, nocase: s });
-        }
-      };
-      y.PathScurryDarwin = It;
-      y.Path = process.platform === "win32" ? ht : at;
-      y.PathScurry = process.platform === "win32" ? lt : process.platform === "darwin" ? It : ut;
-    });
-    var _e = _(($t) => {
-      "use strict";
-      Object.defineProperty($t, "__esModule", { value: true });
-      $t.Pattern = void 0;
-      var _n = L(), Pn = (r) => r.length >= 1, En = (r) => r.length >= 1, Mn = /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom"), xe = class r {
-        #t;
-        #e;
-        #s;
-        length;
-        #r;
-        #n;
-        #a;
-        #h;
-        #c;
-        #i;
-        constructor(t, e, s, i) {
-          if (!Pn(t)) throw new TypeError("empty pattern list");
-          if (!En(e)) throw new TypeError("empty glob list");
-          if (e.length !== t.length) throw new TypeError("mismatched pattern list and glob list lengths");
-          if (this.length = t.length, s < 0 || s >= this.length) throw new TypeError("index out of range");
-          if (this.#t = t, this.#e = e, this.#s = s, this.#r = i, this.#s === 0) {
-            if (this.isUNC()) {
-              let n = this.#o() ? 6 : 4, o = this.#t.slice(0, n), h = this.#e.slice(0, n), a = this.#t.slice(n), c = this.#e.slice(n);
-              a[0] === "" && (a.shift(), c.shift());
-              let l = [...o, ""].join("/"), u = [...h, ""].join("/");
-              this.#t = [l, ...a], this.#e = [u, ...c], this.length = this.#t.length;
-            } else if (this.isDrive() || this.isAbsolute()) {
-              let [n, ...o] = this.#t, [h, ...a] = this.#e;
-              o[0] === "" && (o.shift(), a.shift());
-              let c = `${n}/`, l = `${h}/`;
-              this.#t = [c, ...o], this.#e = [l, ...a], this.length = this.#t.length;
-            }
-          }
-        }
-        [Mn]() {
-          return `Pattern <${this.#e.slice(this.#s).join("/")}>`;
-        }
-        pattern() {
-          return this.#t[this.#s];
-        }
-        isString() {
-          return typeof this.#t[this.#s] == "string";
-        }
-        isGlobstar() {
-          return this.#t[this.#s] === _n.GLOBSTAR;
-        }
-        isMatcher() {
-          return typeof this.#t[this.#s] == "object";
-        }
-        globString() {
-          return this.#a = this.#a || (this.#s === 0 ? this.isAbsolute() ? this.#e[0] + this.#e.slice(1).join("/") : this.#e.join("/") : this.#e.slice(this.#s).join("/"));
-        }
-        hasMore() {
-          return this.length > this.#s + 1;
-        }
-        rest() {
-          return this.#n !== void 0 ? this.#n : this.hasMore() ? (this.#n = new r(this.#t, this.#e, this.#s + 1, this.#r), this.#n.#i = this.#i, this.#n.#c = this.#c, this.#n.#h = this.#h, this.#n) : this.#n = null;
-        }
-        #o() {
-          let t = this.#t;
-          return t[2] === "?" && typeof t[3] == "string" && /^unc$/i.test(t[3]);
-        }
-        isUNC() {
-          let t = this.#t, e = this.#o() ? 4 : 2;
-          return this.#c !== void 0 ? this.#c : this.#c = this.#r === "win32" && this.#s === 0 && t[0] === "" && t[1] === "" && typeof t[e] == "string" && !!t[e] && typeof t[e + 1] == "string" && !!t[e + 1];
-        }
-        isDrive() {
-          let t = this.#t;
-          return this.#h !== void 0 ? this.#h : this.#h = this.#r === "win32" && this.#s === 0 && this.length > 1 && typeof t[0] == "string" && /^[a-z]:$/i.test(t[0]);
-        }
-        isAbsolute() {
-          let t = this.#t;
-          return this.#i !== void 0 ? this.#i : this.#i = t[0] === "" && t.length > 1 || this.isDrive() || this.isUNC();
-        }
-        root() {
-          let t = this.#t[0];
-          return typeof t == "string" && this.isAbsolute() && this.#s === 0 ? t : "";
-        }
-        checkFollowGlobstar() {
-          return this.#s !== 0 && this.isGlobstar();
-        }
-      };
-      $t.Pattern = xe;
-    });
-    var Me = _((Gt) => {
-      "use strict";
-      Object.defineProperty(Gt, "__esModule", { value: true });
-      Gt.Ignore = void 0;
-      var Pe = L(), Rn = _e(), An = typeof process == "object" && process && typeof process.platform == "string" ? process.platform : "linux", Ee = class {
-        relative;
-        relativeChildren;
-        absolute;
-        absoluteChildren;
-        platform;
-        mmopts;
-        slashRoot;
-        constructor(t, { nobrace: e, nocase: s, noext: i, noglobstar: n, normalize: o, platform: h = An, root: a, windowsPathsNoEscape: c, allowWindowsEscape: l, braceExpandMax: u = 1e4 }, f) {
-          this.relative = [], this.absolute = [], this.relativeChildren = [], this.absoluteChildren = [], this.platform = h, c = !!c || l === false, this.mmopts = { braceExpandMax: u, dot: true, nobrace: e, nocase: s, noext: i, noglobstar: n, normalize: o, optimizationLevel: 2, platform: h, nocomment: true, nonegate: true, windowsPathsNoEscape: c };
-          let d = f?.resolve(a ?? "/").fullpath() ?? "/", p = h === "win32" ? d.replace(/\\/g, "/") : d;
-          this.slashRoot = (0, Pe.escape)(p.replace(/\/$/, ""), { magicalBraces: true });
-          for (let g of t) this.add(g);
-        }
-        add(t) {
-          let e = new Pe.Minimatch(t, this.mmopts);
-          for (let s = 0; s < e.set.length; s++) {
-            let i = e.set[s], n = e.globParts[s];
-            if (!i || !n) throw new Error("invalid pattern object");
-            for (; i[0] === "." && n[0] === "." && i.length > 1 && i[1] !== ""; ) i.shift(), n.shift();
-            let o = new Rn.Pattern(i, n, 0, this.platform), h = o.root() === "/" ? `${this.slashRoot}/${o.rest()?.globString() ?? ""}` : o.globString(), a = new Pe.Minimatch(h, { ...this.mmopts, windowsPathsNoEscape: false, nobrace: true }), c = n[n.length - 1] === "**", l = o.isAbsolute();
-            l ? this.absolute.push(a) : this.relative.push(a), c && (l ? this.absoluteChildren.push(a) : this.relativeChildren.push(a));
-          }
-        }
-        ignored(t) {
-          return this.ignoredPath(this.relative.length ? t.relative() : "", this.absolute.length ? t.fullpath() : "");
-        }
-        ignoredPath(t, e) {
-          if (this.relative.length) {
-            t ||= ".";
-            let s = `${t}/`;
-            for (let i of this.relative) if (i.match(t) || i.match(s)) return true;
-          }
-          if (this.absolute.length) {
-            let s = `${e}/`;
-            for (let i of this.absolute) if (i.match(e) || i.match(s)) return true;
-          }
-          return false;
-        }
-        childrenIgnored(t) {
-          if (this.relativeChildren.length) {
-            let e = `${t.relative() || "."}/`;
-            for (let s of this.relativeChildren) if (s.match(e)) return true;
-          }
-          if (this.absoluteChildren.length) {
-            let e = `${t.fullpath()}/`;
-            for (let s of this.absoluteChildren) if (s.match(e)) return true;
-          }
-          return false;
-        }
-      };
-      Gt.Ignore = Ee;
-    });
-    var Ds = _((N) => {
-      "use strict";
-      var Re;
-      Object.defineProperty(N, "__esModule", { value: true });
-      N.EntryResults = N.Processor = N.SubWalks = N.MatchRecord = N.HasWalkedCache = void 0;
-      var Ls = L(), Ae = class r {
-        parent;
-        store;
-        #t;
-        constructor(t) {
-          if (t instanceof r) {
-            this.parent = t, this.#t = t.#t;
-            return;
-          }
-          this.#t = /* @__PURE__ */ new Set();
-          for (let e of t) {
-            let s = e, i;
-            for (; s && (i = s.rest()); ) s.isString() && this.#t.add(i.globString()), s = i;
-          }
-        }
-        stores(t) {
-          return this.#t.size !== 0 && this.#t.has(t.globString()) && !(t.isGlobstar() && !t.checkFollowGlobstar());
-        }
-        copy() {
-          return this.#t.size ? new r(this) : this;
-        }
-        #e(t) {
-          let e = this.store?.get(t);
-          return e || !this.parent ? e : this.parent.#e(t);
-        }
-        hasWalked(t, e) {
-          return !!this.#e(t.fullpath())?.has(e.globString());
-        }
-        storeWalked(t, e) {
-          if (!this.stores(e)) return;
-          let s = e.globString(), i = t.fullpath(), n = this.#e(i);
-          n ? n.add(s) : (this.store ??= /* @__PURE__ */ new Map()).set(i, /* @__PURE__ */ new Set([s]));
-        }
-      };
-      N.HasWalkedCache = Ae;
-      var ft = class {
-        static ABSOLUTE = 2;
-        static IF_DIR = 1;
-        paths = [];
-        flags = [];
-        #t;
-        add(t, e, s) {
-          let { paths: i } = this, n = i.length - 1;
-          n >= 0 && i[n] !== t && (this.#t ??= new Map(i.map((o, h) => [o, h])), n = this.#t.get(t) ?? -1), n === -1 && this.#t?.set(t, i.length), this.#e(n, t, e, s);
-        }
-        #e(t, e, s, i) {
-          let n = (s ? Re.ABSOLUTE : 0) | (i ? Re.IF_DIR : 0);
-          t === -1 ? (this.paths.push(e), this.flags.push(n)) : this.flags[t] = n & this.flags[t];
-        }
-      };
-      N.MatchRecord = ft;
-      Re = ft;
-      var dt = class {
-        targets = [];
-        patterns = [];
-        #t;
-        add(t, e) {
-          let { targets: s } = this, i = s.length - 1;
-          i >= 0 && s[i] !== t && (this.#t ??= new Map(s.map((n, o) => [n, o])), i = this.#t.get(t) ?? -1), this.#e(i, t, e);
-        }
-        addEntry(t, e) {
-          if (this.#t) return this.add(t, e);
-          let s = this.targets.length - 1;
-          this.#e(s >= 0 && this.targets[s] === t ? s : -1, t, e);
-        }
-        #e(t, e, s) {
-          if (e.canReaddir()) if (t >= 0) {
-            let i = this.patterns[t], n = s.globString(), o = s.checkFollowGlobstar();
-            for (let h of i) if (h === s || h.globString() === n && h.checkFollowGlobstar() === o) return;
-            i.push(s);
-          } else this.#t?.set(e, this.targets.length), this.targets.push(e), this.patterns.push([s]);
-        }
-      };
-      N.SubWalks = dt;
-      var Ce = class r {
-        hasWalkedCache;
-        matches = new ft();
-        subwalks = new dt();
-        patterns;
-        follow;
-        dot;
-        opts;
-        constructor(t, e) {
-          this.opts = t, this.follow = !!t.follow, this.dot = !!t.dot, this.hasWalkedCache = e;
-        }
-        processPatterns(t, e) {
-          this.patterns = e;
-          for (let s of e) {
-            let i = t;
-            this.hasWalkedCache.storeWalked(i, s);
-            let n = s.root(), o = s.isAbsolute() && this.opts.absolute !== false;
-            if (n) {
-              i = i.resolve(n === "/" && this.opts.root !== void 0 ? this.opts.root : n);
-              let l = s.rest();
-              if (l) s = l;
-              else {
-                this.matches.add(i, true, false);
-                continue;
-              }
-            }
-            if (i.isENOENT()) continue;
-            let h, a, c = false;
-            for (; typeof (h = s.pattern()) == "string" && (a = s.rest()); ) i = i.resolve(h), s = a, c = true;
-            if (h = s.pattern(), a = s.rest(), c) {
-              if (this.hasWalkedCache.hasWalked(i, s)) continue;
-              this.hasWalkedCache.storeWalked(i, s);
-            }
-            if (typeof h == "string") {
-              let l = h === ".." || h === "" || h === ".";
-              this.matches.add(i.resolve(h), o, l);
-              continue;
-            } else if (h === Ls.GLOBSTAR) {
-              (!i.isSymbolicLink() || this.follow || s.checkFollowGlobstar()) && this.subwalks.add(i, s);
-              let l = a?.pattern(), u = a?.rest();
-              if (!a || (l === "" || l === ".") && !u) this.matches.add(i, o, l === "" || l === ".");
-              else if (l === "..") {
-                let f = i.parent || i;
-                u ? this.hasWalkedCache.hasWalked(f, u) || this.subwalks.add(f, u) : this.matches.add(f, o, true);
-              }
-            } else typeof h == "object" && this.subwalks.add(i, s);
-          }
-          return this;
-        }
-        child() {
-          return new r(this.opts, this.hasWalkedCache.copy());
-        }
-        filterEntries(t, e) {
-          let s = new Bt(e, this.dot, this.follow), { matches: i, matched: n, subwalks: o } = s, { targets: h } = o;
-          for (let a = 0; a < e.length; a++) {
-            let c = i.length;
-            for (let l of t) {
-              let u = l.isAbsolute(), f = l.pattern(), d = l.rest();
-              f === Ls.GLOBSTAR ? s.testGlobstar(a, l, d, u) : typeof f == "object" ? s.testMatcher(a, f, d, u) : s.testString(a, f, d, u);
-            }
-            for (; n.length < h.length; ) n.push(i.length > c);
-          }
-          return s;
-        }
-      };
-      N.Processor = Ce;
-      var Bt = class {
-        entries;
-        matches = [];
-        absolute = [];
-        subwalks = new dt();
-        matched = [];
-        dot;
-        follow;
-        constructor(t, e, s) {
-          this.entries = t, this.dot = e, this.follow = s;
-        }
-        #t(t, e) {
-          let s = this.matches.length - 1;
-          s >= 0 && this.matches[s] === t ? e || (this.absolute[s] = false) : (this.matches.push(t), this.absolute.push(e));
-        }
-        testGlobstar(t, e, s, i) {
-          let n = this.entries;
-          if ((this.dot || !n.name(t).startsWith(".")) && (e.hasMore() || this.#t(t, i), n.canReaddir(t) && (this.follow || !n.isSymbolicLink(t) ? this.subwalks.addEntry(n.path(t), e) : s && e.checkFollowGlobstar() && this.subwalks.addEntry(n.path(t), s))), s) {
-            let o = s.pattern();
-            typeof o == "string" && o !== ".." && o !== "" && o !== "." ? this.testString(t, o, s.rest(), i) : o === ".." ? this.subwalks.add(n.dir, s) : typeof o == "object" && this.testMatcher(t, o, s.rest(), i);
-          }
-        }
-        testMatcher(t, e, s, i) {
-          let n = this.entries;
-          e.testUnchecked(n.name(t)) && (s ? n.canReaddir(t) && this.subwalks.addEntry(n.path(t), s) : this.#t(t, i));
-        }
-        testString(t, e, s, i) {
-          let n = this.entries, o = e.charCodeAt(0), h = n.name(t).charCodeAt(0);
-          o < 128 && h < 128 && (o | 32) !== (h | 32) || n.isNamed(t, e) && (s ? n.canReaddir(t) && this.subwalks.addEntry(n.path(t), s) : this.#t(t, i));
-        }
-      };
-      N.EntryResults = Bt;
-    });
-    var $s = _((Ut) => {
-      "use strict";
-      Object.defineProperty(Ut, "__esModule", { value: true });
-      Ut.GlobWalker = void 0;
-      var Cn = L(), Is = ke(), Oe = Me(), Ne = Ds(), { ABSOLUTE: On, IF_DIR: Nn } = Ne.MatchRecord, Tn = (r, t, e) => typeof r == "string" ? new Oe.Ignore([r], t, e) : Array.isArray(r) ? new Oe.Ignore(r, t, e) : r, jn = (r) => {
-        let t;
-        for (let e of r) {
-          let s = e, i = "";
-          for (; s?.isString(); s = s.rest()) i += `${s.globString()}
-`;
-          if (!s || t !== void 0 && i !== t) return false;
-          for (t = i; s; s = s.rest()) if (s.isString()) return false;
-        }
-        return true;
-      }, zt = { value: void 0, done: true }, Te = class {
-        path;
-        patterns;
-        opts;
-        seen = /* @__PURE__ */ new Set();
-        matches = [];
-        #t;
-        #e;
-        #s;
-        #r;
-        #n;
-        signal;
-        maxDepth;
-        includeChildMatches;
-        #a;
-        #h;
-        #c;
-        #i = "";
-        #o = 0;
-        #m = [];
-        #u = [];
-        #l = [];
-        #w = [];
-        #b = [];
-        #v = 1 / 0;
-        #f = 0;
-        #d = false;
-        #p = false;
-        #g;
-        #_;
-        #S = [];
-        constructor(t, e, s) {
-          if (this.patterns = t, this.path = e, this.opts = s, this.#n = !s.posix && s.platform === "win32" ? "\\" : "/", this.includeChildMatches = s.includeChildMatches !== false, (s.ignore || !this.includeChildMatches) && (this.#s = Tn(s.ignore ?? [], s, e), !this.includeChildMatches && typeof this.#s.add != "function")) {
-            let i = "cannot ignore child matches, ignore lacks add() method.";
-            throw new Error(i);
-          }
-          this.maxDepth = s.maxDepth ?? 1 / 0, this.signal = s.signal, this.#t = !!s.realpath || !jn(t), this.includeChildMatches && this.#s instanceof Oe.Ignore && this.#s !== s.ignore && (!s.posix || e.sep === "/") && (this.#r = this.#s), this.#e = !(this.#t || this.#s && !this.#r || s.withFileTypes || s.stat);
-        }
-        #E(t) {
-          return this.seen.has(t) || this.#k(t);
-        }
-        #k(t) {
-          let e = this.#r;
-          return e ? e.ignoredPath(e.relative.length ? this.#P(t) : "", e.absolute.length ? t.fullpath() : "") : !!this.#s?.ignored?.(t);
-        }
-        #y(t) {
-          return !!this.#s?.childrenIgnored?.(t);
-        }
-        async matchCheck(t, e) {
-          if (e && this.opts.nodir) return;
-          let s, i;
-          if (this.opts.realpath) {
-            if (s = t.realpathCached() || await t.realpath(), !s) return;
-            i = s;
-          } else i = t;
-          let o = i.isUnknown() || this.opts.stat ? await i.lstat() : i;
-          if (this.opts.follow && this.opts.nodir && o?.isSymbolicLink()) {
-            let h = await o.realpath();
-            h && (h.isUnknown() || this.opts.stat) && await h.lstat();
-          }
-          return this.matchCheckTest(o, e);
-        }
-        matchCheckTest(t, e) {
-          return t && (this.maxDepth === 1 / 0 || t.depth() <= this.maxDepth) && (!e || t.canReaddir()) && (!this.opts.nodir || !t.isDirectory()) && (!this.opts.nodir || !this.opts.follow || !t.isSymbolicLink() || !t.realpathCached()?.isDirectory()) && !this.#k(t) ? t : void 0;
-        }
-        matchCheckSync(t, e) {
-          if (e && this.opts.nodir) return;
-          let s, i;
-          if (this.opts.realpath) {
-            if (s = t.realpathCached() || t.realpathSync(), !s) return;
-            i = s;
-          } else i = t;
-          let o = i.isUnknown() || this.opts.stat ? i.lstatSync() : i;
-          if (this.opts.follow && this.opts.nodir && o?.isSymbolicLink()) {
-            let h = o.realpathSync();
-            h && (h?.isUnknown() || this.opts.stat) && h.lstatSync();
-          }
-          return this.matchCheckTest(o, e);
-        }
-        matchFinish(t, e) {
-          this.#k(t) || this.#x(t, e);
-        }
-        #x(t, e) {
+          let f2 = -1;
+          if (d2 && typeof u2 == `string` && (f2 = lo(u2, r2, i2, a2, o2)) === -1) continue;
           if (this.#t) {
-            let { seen: o } = this, h = o.size;
-            if (o.add(t), o.size === h) return;
+            for (let t3 of this.#i[c2]) if (!e2.includes(t3)) continue e;
           }
-          if (!this.includeChildMatches && this.#s?.add) {
-            let { windowsPathsNoEscape: o, allowWindowsEscape: h } = this.opts, a = (0, Cn.escape)(t.relativePosix(), { windowsPathsNoEscape: !!o || h === false, magicalBraces: true });
-            this.#s.add(`${a}/**`);
-          }
-          let s = this.opts.absolute === void 0 ? e : this.opts.absolute, i = this.opts.mark && t.isDirectory() ? this.#n : "", n = this.matches;
-          if (this.opts.withFileTypes) n.push(t);
-          else if (s) {
-            let o = this.opts.posix ? t.fullpathPosix() : t.fullpath();
-            n.push(o + i);
-          } else {
-            let o = this.#P(t), h = this.opts.dotRelative && !o.startsWith(`..${this.#n}`) ? `.${this.#n}` : "";
-            n.push(o ? h + o + i : `.${i}`);
-          }
+          if (d2 && typeof u2 == `object` && (f2 = lo(u2, r2, i2, a2, o2)) === -1) continue;
+          let p2 = this.#a[c2];
+          if (p2 === `base` && d2) return `yes`;
+          if (p2 === `tail` && d2) {
+            if (this.#n && V(e2, 0, f2, true, t2)) return `maybe`;
+            if (!V(e2, 0, f2, s2, t2)) return `yes`;
+          } else if (p2 === `mid` || p2 === `head`) {
+            let n3 = this.#g(e2, l2, p2 === `head`, s2, t2);
+            if (n3 !== `no`) return n3;
+          } else return `maybe`;
         }
-        #P(t) {
-          let e = t.parent, s = e && this.#N(e);
-          return s !== void 0 ? s + t.name : this.opts.posix ? t.relativePosix() : t.relative();
-        }
-        #N(t) {
-          if (t !== this.#a) {
-            let e = this.opts.posix, s = e ? t.relativePosix() : t.relative();
-            this.#a = t, this.#h = !t.parent || s.endsWith("..") ? void 0 : s ? s + (e ? "/" : t.sep) : "";
-          }
-          return this.#h;
-        }
-        #R(t, e, s) {
-          let { opts: i } = this;
-          if (!this.#e || t.cached(e) || t.isUnknown(e) || i.follow && i.nodir && t.isSymbolicLink(e)) return false;
-          let n = t.isDirectory(e);
-          if (n && i.nodir) return true;
-          let o = n && i.mark ? this.#n : "", { dir: h } = t, a = this.#r, c = i.absolute ?? s, l = "";
-          (c || a?.absolute.length) && (h !== this.#c && (this.#c = h, this.#i = i.posix ? h.fullpathPosix() + (h.parent ? "/" : "") : h.fullpath() + (h.parent ? h.sep : "")), l = this.#i + t.name(e));
-          let u = "";
-          if (!c || a?.relative.length) {
-            let d = this.#N(h);
-            if (d === void 0) return false;
-            u = d + t.name(e);
-          }
-          if (a?.ignoredPath(u, l)) return true;
-          if (c) return this.matches.push(l + o), true;
-          let f = i.dotRelative && !u.startsWith(`..${this.#n}`) ? `.${this.#n}` : "";
-          return this.matches.push(f + u + o), true;
-        }
-        async match(t, e, s) {
-          let i = await this.matchCheck(t, s);
-          i && this.matchFinish(i, e);
-        }
-        matchSync(t, e, s) {
-          let i = this.matchCheckSync(t, s);
-          i && this.#x(i, e);
-        }
-        #W(t, e, s, i, n) {
-          this.#m.push(t), this.#u.push(e), this.#l.push(s), this.#w.push(i), this.#b.push(n);
-        }
-        #L(t, e, s) {
-          let { paths: i, flags: n } = t.matches;
-          for (let o = 0; o < i.length; o++) {
-            let h = i[o];
-            if (h === s) continue;
-            let a = n[o];
-            this.#T(h, !!(a & On), !!(a & Nn), e);
-          }
-        }
-        #T(t, e, s, i) {
-          let { realpath: n, stat: o, follow: h, nodir: a } = this.opts;
-          if (i || !(n || o || t.isUnknown() || h && a && t.isSymbolicLink())) {
-            if (n && this.#E(t)) return;
-            this.matchSync(t, e, s);
-          } else {
-            if (this.#E(t)) return;
-            this.#f++, this.match(t, e, s).then(this.#q, this.#C);
-          }
-        }
-        #j(t, e, s, i) {
-          let n = s.filterEntries(e, t), { matches: o, absolute: h, matched: a } = n;
-          for (let f = 0; f < o.length; f++) {
-            let d = o[f], p = h[f];
-            this.#R(t, d, p) || this.#T(t.path(d), p, false, i);
-          }
-          let { targets: c, patterns: l } = n.subwalks, u = !this.#t;
-          for (let f = 0; f < c.length; f++) {
-            let d = c[f];
-            if (d.canReaddir()) {
-              let p = l[f], g = u && a[f], b = this.#M(d, p, g, s);
-              this.#W(d, p, b ? s : s.child(), g, b);
-            }
-          }
-        }
-        #M(t, e, s, i) {
-          if (t.isSymbolicLink() && !this.opts.follow) return false;
-          let n = i.hasWalkedCache;
-          for (let o of e) {
-            if (n.stores(o)) return false;
-            if (o.isMatcher()) continue;
-            if (!o.isGlobstar()) return false;
-            let h = o.rest();
-            if (!h) {
-              if (!s) return false;
-              continue;
-            }
-            let a = h.pattern();
-            if (a === "" || a === "." || a === "..") return false;
-          }
+        return `no`;
+      }
+      #h(e2, t2, n2) {
+        let r2 = !!this.options.dot, i2 = e2.length;
+        if (n2 === `head`) {
+          if (i2 < 2 || !z(t2[0], e2[0])) return false;
+          for (let t3 = 1; t3 < i2; t3++) if (!ns(e2[t3], r2)) return false;
           return true;
         }
-        #D(t) {
-          let e = this.#m.pop();
-          if (!e) return false;
-          let s = this.#u.pop(), i = this.#l.pop(), n = this.#w.pop(), o = this.#b.pop();
-          if (this.#y(e)) return true;
-          if (o) return this.#F(e, s, i, t), true;
-          i.processPatterns(e, s), this.#L(i, t, n ? e : void 0);
-          let { targets: h, patterns: a } = i.subwalks;
-          for (let c = 0; c < h.length; c++) this.#F(h[c], a[c], i, t);
+        let a2 = t2[1];
+        if (n2 === `tail`) {
+          let t3 = i2 - 1;
+          if (!z(a2, e2[t3]) && (e2[t3] !== `` || i2 === 1 || !z(a2, e2[--t3]))) return false;
+          for (let n3 = 0; n3 < t3; n3++) if (!ns(e2[n3], r2)) return false;
           return true;
         }
-        #F(t, e, s, i) {
-          this.#A(t) && (i ? this.#j(t.readdirLazySync(), e, s, true) : (this.#f++, t.readdirLazyCB((n) => this.#X(n, e, s), true)));
-        }
-        #A(t) {
-          return t.canReaddir() && (this.maxDepth === 1 / 0 || t.depth() < this.maxDepth);
-        }
-        #I() {
-          this.#W(this.path, this.patterns, new Ne.Processor(this.opts, new Ne.HasWalkedCache(this.patterns)), false, false);
-        }
-        #G() {
-          if (this.signal?.aborted) throw this.signal.reason;
-          return this.#D(true);
-        }
-        #B() {
-          this.path.isUnknown() && this.path.lstatSync(), this.#I();
-        }
-        #z() {
-          if (this.signal?.aborted) return this.#C(this.signal.reason);
-          this.path.isUnknown() ? (this.#f++, this.path.lstat().then(() => {
-            this.#f--, this.#I(), this.#O();
-          })) : (this.#I(), this.#O());
-        }
-        #U() {
-          let t = this.matches[this.#o++];
-          return this.#o === this.matches.length ? (this.matches = [], this.#o = 0) : this.#o >= Is.ITERATE_BUFFER && this.#o * 2 >= this.matches.length && (this.matches = this.matches.slice(this.#o), this.#o = 0), { value: t, done: false };
-        }
-        #$() {
-          this.#p = true, this.#m = [], this.#u = [], this.#l = [], this.#w = [], this.#b = [], this.#_?.();
-          for (let t of this.#S.splice(0)) this.#g ? (t.reject(this.#g.er), this.#g = void 0) : t.resolve(zt);
-        }
-        #C = (t) => {
-          this.#p || (this.#g = { er: t }, this.matches = [], this.#o = 0, this.#$());
-        };
-        #q = () => {
-          this.#f--, this.#O();
-        };
-        #X(t, e, s) {
-          if (this.#f--, !this.#p) {
-            try {
-              this.#j(t, e, s, false);
-            } catch (i) {
-              return this.#C(i);
-            }
-            this.#O();
+        for (let t3 = 0; t3 < i2; t3++) {
+          if (z(a2, e2[t3]) && t3 + 1 < i2) {
+            let n3 = t3 + 1;
+            for (; n3 < i2 && ns(e2[n3], r2); ) n3++;
+            if (n3 === i2) return true;
           }
+          if (!ns(e2[t3], r2)) return false;
         }
-        #O() {
-          if (!(this.#d || this.#p)) {
-            this.#d = true;
-            try {
-              for (; !this.#p; ) {
-                if (this.signal?.aborted) {
-                  this.#C(this.signal.reason);
+        return false;
+      }
+      #g(e2, t2, n2, r2, i2) {
+        if (this.#n && V(e2, 0, e2.length, true, i2)) return `maybe`;
+        let a2 = t2[+!n2], o2 = 0;
+        for (let t3 = rs(e2, o2, i2); t3 !== -1; t3 = rs(e2, o2, i2)) {
+          let s2 = t3 + 1;
+          for (; s2 < e2.length && H(e2.charCodeAt(s2), i2); ) s2++;
+          if ((typeof a2 == `string` ? t3 - o2 === a2.length && e2.startsWith(a2, o2) : t3 > o2 && a2.testUnchecked(e2.slice(o2, t3))) && !V(e2, s2, e2.length, r2, i2)) return `yes`;
+          if (n2 || V(e2, o2, s2, r2, i2)) return `no`;
+          o2 = s2;
+        }
+        return `no`;
+      }
+      #_(e2) {
+        let t2 = so;
+        return t2?.f === e2 && t2.isWindows === this.isWindows && t2.preserveMultipleSlashes === this.preserveMultipleSlashes && t2.normalize === this.#r ? t2 : void 0;
+      }
+      #v(e2) {
+        let { isWindows: t2, preserveMultipleSlashes: n2 } = this, r2 = this.#E(t2 ? e2.split(`\\`).join(`/`) : e2), i2 = this.#r;
+        return i2 && (r2 = r2.map((e3) => e3.normalize(i2))), so = { f: e2, isWindows: t2, preserveMultipleSlashes: n2, normalize: i2, parts: r2 };
+      }
+      #y(e2) {
+        let t2 = [...e2], n2 = false;
+        do {
+          if (n2 = false, !this.preserveMultipleSlashes) {
+            for (let e4 = 1; e4 < t2.length - 1; e4++) {
+              let r3 = t2[e4];
+              e4 === 1 && r3 === `` && t2[0] === `` || r3 !== `.` && r3 !== `` || (n2 = true, t2.splice(e4, 1), e4--);
+            }
+            t2[0] === `.` && t2.length === 2 && (t2[1] === `.` || t2[1] === ``) && (n2 = true, t2.pop());
+          }
+          let e3 = this.#f(t2) + 1, r2 = e3;
+          for (; (r2 = t2.indexOf(`..`, r2 + 1)) !== -1; ) {
+            let i2 = t2[r2 - 1];
+            i2 && i2 !== `.` && i2 !== `..` && i2 !== `**` && (n2 = true, t2.splice(r2 - 1, 2), r2 = Math.max(r2 - 2, e3));
+          }
+        } while (n2);
+        return t2.length === 0 ? [``] : t2;
+      }
+      firstPhasePreProcess(e2) {
+        let t2 = M(this.options.braceExpandMax) ?? ci, n2 = 0, r2 = false;
+        do {
+          r2 = false;
+          for (let i2 of e2) {
+            let a2 = -1;
+            for (; (a2 = i2.indexOf(`**`, a2 + 1)) !== -1; ) {
+              let o3 = a2;
+              for (; i2[o3 + 1] === `**`; ) o3++;
+              o3 > a2 && i2.splice(a2 + 1, o3 - a2);
+              let s3 = i2[a2 + 1], c2 = i2[a2 + 2], l2 = i2[a2 + 3];
+              if (s3 !== `..` || !c2 || c2 === `.` || c2 === `..` || !l2 || l2 === `.` || l2 === `..`) continue;
+              let u2 = i2.length - 1;
+              if (e2.length >= t2 || n2 + u2 > 1e6) throw RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
+              r2 = true, i2.splice(a2, 1);
+              let d2 = i2.slice(0);
+              d2[a2] = `**`, n2 += u2, e2.push(d2), a2--;
+            }
+            if (!this.preserveMultipleSlashes) {
+              for (let e3 = 1; e3 < i2.length - 1; e3++) {
+                let t3 = i2[e3];
+                e3 === 1 && t3 === `` && i2[0] === `` || t3 !== `.` && t3 !== `` || (r2 = true, i2.splice(e3, 1), e3--);
+              }
+              i2[0] === `.` && i2.length === 2 && (i2[1] === `.` || i2[1] === ``) && (r2 = true, i2.pop());
+            }
+            let o2 = this.#f(i2) + 1, s2 = o2;
+            for (; (s2 = i2.indexOf(`..`, s2 + 1)) !== -1; ) {
+              let e3 = i2[s2 - 1];
+              if (e3 && e3 !== `.` && e3 !== `..` && e3 !== `**`) {
+                r2 = true;
+                let e4 = s2 === 1 && i2[s2 + 1] === `**` ? [`.`] : [];
+                i2.splice(s2 - 1, 2, ...e4), i2.length === 0 && i2.push(``), s2 = Math.max(s2 - 2, o2);
+              }
+            }
+          }
+        } while (r2);
+        return e2;
+      }
+      secondPhasePreProcess(e2) {
+        let t2 = /* @__PURE__ */ new Set(), n2 = e2.filter((e3) => {
+          let n3 = e3.join(`/`);
+          return !t2.has(n3) && (t2.add(n3), true);
+        }), r2 = /* @__PURE__ */ new Map();
+        for (let e3 of n2) {
+          let t3 = [];
+          for (let n3 = 0; n3 < e3.length; n3++) e3[n3] === `*` && t3.push(n3);
+          t3.length && r2.set(t3.join(`,`), t3);
+        }
+        if (!r2.size || n2.length * r2.size > 1e5) return n2;
+        let { dot: i2 } = this.options;
+        return n2.filter((e3) => {
+          for (let n3 of r2.values()) {
+            if (n3[n3.length - 1] >= e3.length) continue;
+            let r3 = [...e3], a2 = true, o2 = false;
+            for (let t3 of n3) {
+              let n4 = e3[t3];
+              if (n4 !== `*`) {
+                if (!n4 || n4 === `**` || !i2 && n4.startsWith(`.`)) {
+                  a2 = false;
                   break;
                 }
-                for (; this.#S.length && this.#o < this.matches.length; ) this.#S.shift()?.resolve(this.#U());
-                if (this.matches.length - this.#o >= this.#v || !this.#D(false)) break;
+                r3[t3] = `*`, o2 = true;
               }
-            } catch (t) {
-              this.#C(t);
             }
-            this.#d = false, !this.#p && this.#f === 0 && !this.#m.length && this.#$();
+            if (a2 && o2 && t2.has(r3.join(`/`))) return false;
+          }
+          return true;
+        });
+      }
+      parseNegate() {
+        if (this.nonegate) return;
+        let e2 = this.pattern, t2 = false, n2 = 0;
+        for (let r2 = 0; r2 < e2.length && e2.charAt(r2) === `!`; r2++) t2 = !t2, n2++;
+        n2 && (this.pattern = e2.slice(n2)), this.negate = t2;
+      }
+      #b(e2, t2, n2, r2) {
+        let i2 = 0, a2 = 0, o2 = this.isWindows ? ts(t2) : -1, s2 = o2 === -1 ? -1 : ts(n2);
+        if (s2 !== -1) {
+          let e3 = n2[s2], r3 = n2[s2 + 1];
+          typeof e3 != `string` || typeof r3 != `string` ? (i2 = o2, a2 = s2) : t2[o2].toLowerCase() === e3.toLowerCase() && t2[o2 + 1].toLowerCase() === r3.toLowerCase() && (i2 = o2 + 2, a2 = s2 + 2);
+        } else if (this.isWindows) {
+          let t3 = typeof e2[0] == `string` && /^[a-z]:$/i.test(e2[0]), r3 = !t3 && e2[0] === `` && e2[1] === `` && e2[2] === `?` && /^[a-z]:$/i.test(e2[3]), o3 = typeof n2[0] == `string` && /^[a-z]:$/i.test(n2[0]), s3 = !o3 && n2[0] === `` && n2[1] === `` && n2[2] === `?` && typeof n2[3] == `string` && /^[a-z]:$/i.test(n2[3]), c2 = r3 ? 3 : t3 ? 0 : void 0, l2 = s3 ? 3 : o3 ? 0 : void 0;
+          if (typeof c2 == `number` && typeof l2 == `number`) {
+            let [t4, r4] = [e2[c2], n2[l2]];
+            t4.toLowerCase() === r4.toLowerCase() && (a2 = l2 + 1, i2 = c2 + 1);
           }
         }
-        walk() {
-          return new Promise((t, e) => {
-            this.#_ = () => this.#g ? e(this.#g.er) : t(this.matches), this.#z();
+        return e2 = t2, n2.includes(L) ? this.#x(e2, n2, r2, i2, a2) : this.#w(e2, n2, r2, i2, a2);
+      }
+      #x(e2, t2, n2, r2, i2) {
+        let { head: a2, body: o2, tail: s2, segments: c2 } = this.#S(t2, n2, i2);
+        if (a2.length) {
+          let t3 = r2 + a2.length;
+          if (!this.#w(e2, a2, n2, r2, 0, t3)) return false;
+          r2 += a2.length, i2 += a2.length;
+        }
+        let l2 = 0;
+        if (s2.length) {
+          if (s2.length + r2 > e2.length) return false;
+          let t3 = e2.length - s2.length;
+          if (this.#w(e2, s2, n2, t3, 0)) l2 = s2.length;
+          else {
+            if (e2[e2.length - 1] !== `` || r2 + s2.length === e2.length || (t3--, !this.#w(e2, s2, n2, t3, 0))) return false;
+            l2 = s2.length + 1;
+          }
+        }
+        if (!o2.length) {
+          let t3 = !!l2;
+          for (let n3 = r2; n3 < e2.length - l2; n3++) {
+            let r3 = String(e2[n3]);
+            if (t3 = true, r3 === `.` || r3 === `..` || !this.options.dot && r3.startsWith(`.`)) return false;
+          }
+          return n2 || t3;
+        }
+        return !!this.#C(e2, c2, e2.length - l2, r2, 0, n2, 0, !!l2, Array(c2.length).fill(-1));
+      }
+      #S(e2, t2, n2) {
+        let r2 = this.#u.get(e2);
+        r2 || (r2 = [], this.#u.set(e2, r2));
+        let i2 = n2 * 2 + +!!t2, a2 = r2[i2];
+        if (a2) return a2;
+        let o2 = e2.indexOf(L, n2), s2 = e2.lastIndexOf(L), c2 = e2.slice(n2, o2), l2 = e2.slice(o2 + 1, t2 ? void 0 : s2), u2 = t2 ? [] : e2.slice(s2 + 1), d2 = [[[], 0]], f2 = d2[0], p2 = 0, m2 = [0];
+        for (let e3 of l2) e3 === L ? (m2.push(p2), f2 = [[], 0], d2.push(f2)) : (f2[0].push(e3), p2++);
+        d2.forEach((e3, t3) => {
+          e3[1] = p2 - m2[t3];
+        });
+        let h2 = { head: c2, body: l2, tail: u2, segments: d2 };
+        return r2[i2] = h2, h2;
+      }
+      #C(e2, t2, n2, r2, i2, a2, o2, s2, c2) {
+        let l2 = t2[i2];
+        if (!l2) {
+          if (a2) return r2 >= n2 || r2 === n2 - 1 && e2[r2] === ``;
+          for (let t3 = r2; t3 < n2; t3++) {
+            s2 = true;
+            let n3 = e2[t3];
+            if (n3 === `.` || n3 === `..` || !this.options.dot && n3.startsWith(`.`)) return false;
+          }
+          return s2;
+        }
+        let [u2, d2] = l2, f2 = a2 ? n2 : n2 - d2;
+        for (; r2 <= f2; ) {
+          if (r2 <= c2[i2]) return false;
+          if (c2[i2] = r2, this.#w(e2, u2, a2, r2, 0, r2 + u2.length) && o2 < this.maxGlobstarRecursion) {
+            let l4 = this.#C(e2, t2, n2, r2 + u2.length, i2 + 1, a2, o2 + 1, s2, c2);
+            if (l4 !== false) return l4;
+          }
+          if (r2 === f2) break;
+          let l3 = e2[r2];
+          if (l3 === `.` || l3 === `..` || !this.options.dot && l3.startsWith(`.`)) return false;
+          r2++;
+        }
+        return a2 || null;
+      }
+      #w(e2, t2, n2, r2, i2, a2 = e2.length) {
+        let o2, s2, c2, l2;
+        for (o2 = r2, s2 = i2, l2 = Math.min(a2, e2.length), c2 = t2.length; o2 < l2 && s2 < c2; o2++, s2++) {
+          let n3 = t2[s2], r3 = e2[o2];
+          if (n3 === false || n3 === L || !z(n3, r3)) return false;
+        }
+        if (o2 === l2 && s2 === c2) return true;
+        if (o2 === l2) return n2;
+        if (s2 === c2) return o2 === l2 - 1 && e2[o2] === ``;
+        throw Error(`wtf?`);
+      }
+      braceExpand() {
+        return ua(this.pattern, this.options);
+      }
+      #T() {
+        let { pattern: e2 } = this;
+        if (this.options.nobrace) return this.braceExpand();
+        let t2 = 57344;
+        for (; e2.includes(String.fromCharCode(t2)); ) if (++t2 > 63743) return this.braceExpand();
+        let n2 = String.fromCharCode(t2), r2 = false, i2 = e2.replace(da, (e3, t3, i3) => {
+          let a3 = Number(t3), o2 = Number(i3);
+          return !Number.isSafeInteger(a3) || !Number.isSafeInteger(o2) || Math.abs(a3 - o2) + 1 < 100 ? e3 : (r2 = true, `${n2}${t3}..${i3}${n2}`);
+        });
+        if (!r2) return this.braceExpand();
+        let a2 = ua(i2, this.options);
+        for (let e3 of a2) for (let t3 of e3.split(`/`)) {
+          let e4 = t3.indexOf(`[`);
+          if (e4 !== -1 && e4 < t3.lastIndexOf(n2) || !this.options.noext && eo(t3, n2)) return this.braceExpand();
+        }
+        return this.#l = n2, a2;
+      }
+      parse(e2) {
+        k(e2);
+        let t2 = this.options;
+        if (e2 === `**`) return L;
+        if (e2 === ``) return ``;
+        let { nocase: n2, nocaseMagicOnly: r2, noext: i2 = false, dot: a2, normalize: o2 } = t2, s2 = this.#l, c2 = s2 && e2.includes(s2) ? void 0 : ro(e2, i2);
+        if (c2 !== void 0 && (!n2 || r2 || e2.toUpperCase() === e2.toLowerCase())) return this.#d(c2);
+        if (this.#c) return as;
+        let l2 = this.#s.get(e2);
+        return l2 || (i2 || ao(e2), l2 = new si(e2, { nocase: n2, noext: i2, dot: a2, normalize: o2, ...s2 && { rangeMark: s2 } }), this.#s.set(e2, l2)), l2;
+      }
+      #E(e2) {
+        return this.preserveMultipleSlashes ? e2.split(`/`) : this.isWindows && /^\/\/[^/]+/.test(e2) ? [``, ...e2.split(/\/+/)] : e2.split(/\/+/);
+      }
+      match(e2, t2 = this.partial) {
+        if (this.comment) return false;
+        if (this.empty) return e2 === ``;
+        if (e2 === `/` && t2) return true;
+        let n2 = this.options, r2 = this.#_(e2);
+        if (!r2) {
+          if (!t2 && !this.#r && (this.#e || this.#t) && co !== e2) {
+            co = e2;
+            let t3 = this.#m(e2);
+            if (t3 === `no`) return !n2.flipNegate && this.negate;
+            if (t3 === `yes`) return n2.flipNegate ? true : !this.negate;
+          }
+          r2 = this.#v(e2);
+        }
+        let i2 = r2.parts, a2 = this.#n ? r2.resolved ??= this.#y(i2) : i2, o2 = this.set, s2 = i2[i2.length - 1];
+        if (!s2) for (let e3 = i2.length - 2; !s2 && e3 >= 0; e3--) s2 = i2[e3];
+        for (let e3 = 0; e3 < o2.length; e3++) {
+          let r3 = o2[e3], c2 = t2 ? void 0 : this.#a[e3];
+          if (c2 === `base` ? z(r3[0], s2) : c2 ? this.#h(a2, r3, c2) : n2.matchBase && r3.length === 1 ? this.#b([s2], [s2], r3, t2) : this.#b(i2, a2, r3, t2)) return n2.flipNegate ? true : !this.negate;
+        }
+        return !n2.flipNegate && this.negate;
+      }
+      static defaults(e2) {
+        return N.defaults(e2).Minimatch;
+      }
+    };
+    N.Minimatch = U, N.escape = A, N.unescape = j;
+    var os5 = u.realpathSync.native;
+    var W = { lstatSync: u.lstatSync, readdir: u.readdir, readdirSync: u.readdirSync, readlinkSync: u.readlinkSync, realpathSync: os5, promises: { lstat: f.lstat, readdir: f.readdir, readlink: f.readlink, realpath: f.realpath } };
+    var ss = (e2) => !e2 || e2 === W || e2 === d ? W : { ...W, ...e2, promises: { ...W.promises, ...e2.promises } };
+    var cs = /^\\\\\?\\([a-z]:)\\?$/i;
+    var ls = /^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i;
+    var us = /^(\\\\[^\\?]+\\[^\\]+)\\?$/;
+    var ds = (e2) => {
+      let t2 = e2.includes(`/`) ? e2.replace(/\//g, `\\`) : e2;
+      return t2.startsWith(`\\\\`) ? t2.replace(cs, `$1\\`).replace(ls, `\\\\$1\\`).replace(us, `$1\\`) : t2;
+    };
+    var ec = /^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i;
+    var tc = /^[\\/]{2}\?[\\/](?=[a-z]:)/i;
+    var nc = /^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i;
+    var rc = /[\\/]/;
+    var ic = /^[a-z]:(?:$|[^\\/])/i;
+    var G = (e2) => e2.isFile() ? 8 : e2.isDirectory() ? 4 : e2.isSymbolicLink() ? 10 : e2.isCharacterDevice() ? 2 : e2.isBlockDevice() ? 6 : e2.isSocket() ? 12 : +!!e2.isFIFO();
+    var ac = /[^\x00-\x7f]/;
+    var K = (e2) => ac.test(e2) ? e2.normalize(`NFKD`) : e2;
+    var q = (e2) => K(e2.toLowerCase());
+    var oc = (e2, t2, n2) => {
+      e2.size >= 256 && e2.clear(), e2.set(t2, n2);
+    };
+    var sc = class {
+      max;
+      gen = 1;
+      young = [];
+      old = [];
+      constructor(e2 = 16384) {
+        this.max = e2;
+      }
+    };
+    var cc = () => Object.assign([], { provisional: 0 });
+    var lc = /* @__PURE__ */ Symbol(`PathScurry setAsCwd`);
+    var uc = /* @__PURE__ */ Symbol(`PathScurry makeEntry`);
+    var J = class {
+      name;
+      parent;
+      isCWD = false;
+      #e;
+      #t;
+      get dev() {
+        return this.#t?.dev;
+      }
+      get mode() {
+        return this.#t?.mode;
+      }
+      get nlink() {
+        return this.#t?.nlink;
+      }
+      get uid() {
+        return this.#t?.uid;
+      }
+      get gid() {
+        return this.#t?.gid;
+      }
+      get rdev() {
+        return this.#t?.rdev;
+      }
+      get blksize() {
+        return this.#t?.blksize;
+      }
+      get ino() {
+        return this.#t?.ino;
+      }
+      get size() {
+        return this.#t?.size;
+      }
+      get blocks() {
+        return this.#t?.blocks;
+      }
+      get atimeMs() {
+        return this.#t?.atimeMs;
+      }
+      get mtimeMs() {
+        return this.#t?.mtimeMs;
+      }
+      get ctimeMs() {
+        return this.#t?.ctimeMs;
+      }
+      get birthtimeMs() {
+        return this.#t?.birthtimeMs;
+      }
+      get atime() {
+        return this.#t?.atime;
+      }
+      get mtime() {
+        return this.#t?.mtime;
+      }
+      get ctime() {
+        return this.#t?.ctime;
+      }
+      get birthtime() {
+        return this.#t?.birthtime;
+      }
+      #n;
+      #r;
+      #i;
+      #a;
+      #o;
+      #s;
+      #c;
+      #l;
+      #u = 0;
+      #d;
+      #f;
+      get parentPath() {
+        return (this.parent || this).fullpath();
+      }
+      get path() {
+        return this.parentPath;
+      }
+      constructor(e2, t2, n2, r2) {
+        this.name = e2, this.#c = t2 & 1023, this.#i = r2, #e in n2 ? (this.parent = n2, this.#e = n2.#e) : this.#e = { root: this, roots: n2.roots, nocase: n2.nocase, children: n2.children, fs: n2.fs }, this.#n = this.#e.nocase ? q(e2) : K(e2);
+      }
+      get root() {
+        return this.#e.root;
+      }
+      get roots() {
+        return this.#e.roots;
+      }
+      get nocase() {
+        return this.#e.nocase;
+      }
+      get fs() {
+        return this.#e.fs;
+      }
+      depth() {
+        return this.#r === void 0 ? this.#r = this.parent ? this.parent.depth() + 1 : 0 : this.#r;
+      }
+      resolve(e2) {
+        if (!e2) return this;
+        let t2 = this.getRootString(e2), n2 = e2.substring(t2.length).split(this.splitSep);
+        return t2 ? this.getRoot(t2).#p(n2) : this.#p(n2);
+      }
+      #p(e2) {
+        let t2 = this;
+        for (let n2 of e2) t2 = t2.child(n2);
+        return t2;
+      }
+      children() {
+        let e2 = this.#m();
+        return e2.holes && this.#_(e2), e2;
+      }
+      #m() {
+        let e2 = this.#l;
+        if (e2) return this.#u !== this.#e.children.gen && this.#h(), e2;
+        let t2 = [];
+        return t2.provisional = 0, this.#l = t2, this.#c &= -17, this.#h(), t2;
+      }
+      #h() {
+        let e2 = this.#e.children;
+        if (this.#u = e2.gen, e2.young.push(this) > e2.max) {
+          for (let t2 of e2.old) t2.#u !== e2.gen && (t2.#l = void 0);
+          e2.old = e2.young, e2.young = [], e2.gen++;
+        }
+      }
+      child(e2, t2) {
+        if (e2 === `` || e2 === `.`) return this;
+        if (e2 === `..`) return this.parent || this;
+        let n2 = this.children(), r2 = this.#e.nocase ? q(e2) : K(e2), i2 = n2.index;
+        if (!i2 && n2.length >= 16) {
+          i2 = n2.index = /* @__PURE__ */ new Map();
+          for (let e3 of n2) i2.set(e3.#n, e3);
+        }
+        if (i2) {
+          let e3 = i2.get(r2);
+          if (e3) return e3;
+        } else for (let e3 of n2) if (e3.#n === r2) return e3;
+        let a2 = this.parent ? this.sep : ``, o2 = this.#i ? this.#i + a2 + e2 : void 0, s2 = this.newChild(e2, 0, o2);
+        return t2 && (s2.#o = t2.relative, s2.#s = t2.relativePosix), this.canReaddir() || (s2.#c |= 128), n2.push(s2), i2?.set(r2, s2), s2;
+      }
+      relative() {
+        if (this.isCWD) return ``;
+        if (this.#o !== void 0) return this.#o;
+        let e2 = this.name, t2 = this.parent;
+        if (!t2) return this.#o = this.name;
+        let n2 = t2.relative();
+        return n2 + (!n2 || !t2.parent ? `` : this.sep) + e2;
+      }
+      relativePosix() {
+        if (this.sep === `/`) return this.relative();
+        if (this.isCWD) return ``;
+        if (this.#s !== void 0) return this.#s;
+        let e2 = this.name, t2 = this.parent;
+        if (!t2) return this.#s = this.fullpathPosix();
+        let n2 = t2.relativePosix();
+        return n2 + (!n2 || !t2.parent ? `` : `/`) + e2;
+      }
+      fullpath() {
+        if (this.#i !== void 0) return this.#i;
+        let e2 = this.name, t2 = this.parent;
+        if (!t2) return this.#i = this.name;
+        let n2 = t2.fullpath() + (t2.parent ? this.sep : ``) + e2;
+        return this.#i = n2;
+      }
+      fullpathPosix() {
+        if (this.#a !== void 0) return this.#a;
+        if (this.sep === `/`) return this.#a = this.fullpath();
+        if (!this.parent) {
+          let e3 = this.fullpath().replace(/\\/g, `/`);
+          return this.#a = /^[a-z]:\//i.test(e3) ? `//?/${e3}` : e3;
+        }
+        let e2 = this.parent, t2 = e2.fullpathPosix(), n2 = t2 + (!t2 || !e2.parent ? `` : `/`) + this.name;
+        return this.#a = n2;
+      }
+      isUnknown() {
+        return !(this.#c & 15);
+      }
+      isType(e2) {
+        return this[`is${e2}`]();
+      }
+      getType() {
+        return this.isUnknown() ? `Unknown` : this.isDirectory() ? `Directory` : this.isFile() ? `File` : this.isSymbolicLink() ? `SymbolicLink` : this.isFIFO() ? `FIFO` : this.isCharacterDevice() ? `CharacterDevice` : this.isBlockDevice() ? `BlockDevice` : this.isSocket() ? `Socket` : `Unknown`;
+      }
+      isFile() {
+        return (this.#c & 15) == 8;
+      }
+      isDirectory() {
+        return (this.#c & 15) == 4;
+      }
+      isCharacterDevice() {
+        return (this.#c & 15) == 2;
+      }
+      isBlockDevice() {
+        return (this.#c & 15) == 6;
+      }
+      isFIFO() {
+        return (this.#c & 15) == 1;
+      }
+      isSocket() {
+        return (this.#c & 15) == 12;
+      }
+      isSymbolicLink() {
+        return (this.#c & 10) == 10;
+      }
+      lstatCached() {
+        return this.#c & 32 ? this : void 0;
+      }
+      readlinkCached() {
+        return this.#d;
+      }
+      realpathCached() {
+        return this.#f;
+      }
+      readdirCached() {
+        return this.#g(this.children());
+      }
+      #g(e2) {
+        return e2.holes && this.#_(e2), e2.slice(0, e2.provisional);
+      }
+      #_(e2) {
+        let t2 = e2.names.length;
+        for (let n2 = 0; n2 < t2; n2++) e2[n2] || this[uc](e2, n2);
+      }
+      [uc](e2, t2) {
+        let n2 = this.#v(e2.names[t2], e2.types[t2]);
+        return e2[t2] = n2, e2.holes--, n2;
+      }
+      #v(e2, t2) {
+        let n2 = this.newChild(e2, t2);
+        return t2 !== 4 && t2 !== 10 && t2 !== 0 && (n2.#c |= 64), n2;
+      }
+      #y(e2) {
+        let t2 = e2.provisional;
+        if (e2.names?.length !== t2) {
+          let n2 = e2.names = Array(t2), r2 = e2.types = Array(t2);
+          for (let i2 = 0; i2 < t2; i2++) {
+            let t3 = e2[i2];
+            n2[i2] = t3.name, r2[i2] = t3.#c & 15;
+          }
+          e2.holes = 0;
+        }
+        return new dc(this, e2, this.#e.nocase);
+      }
+      canReadlink() {
+        if (this.#d) return true;
+        if (!this.parent) return false;
+        let e2 = this.#c & 15;
+        return !(e2 !== 0 && e2 !== 10 || this.#c & 256 || this.#c & 128);
+      }
+      calledReaddir() {
+        return !!(this.#c & 16);
+      }
+      isENOENT() {
+        return !!(this.#c & 128);
+      }
+      isNamed(e2) {
+        return this.#e.nocase ? this.#n === q(e2) : this.#n === K(e2);
+      }
+      async readlink() {
+        let e2 = this.#d;
+        if (e2) return e2;
+        if (this.canReadlink() && this.parent) try {
+          let e3 = await this.#e.fs.promises.readlink(this.fullpath()), t2 = (await this.parent.realpath())?.resolve(e3);
+          if (t2) return this.#d = t2;
+        } catch (e3) {
+          this.#D(e3.code);
+        }
+      }
+      readlinkSync() {
+        let e2 = this.#d;
+        if (e2) return e2;
+        if (this.canReadlink() && this.parent) try {
+          let e3 = this.#e.fs.readlinkSync(this.fullpath()), t2 = this.parent.realpathSync()?.resolve(e3);
+          if (t2) return this.#d = t2;
+        } catch (e3) {
+          this.#D(e3.code);
+        }
+      }
+      #b(e2) {
+        this.#c |= 16;
+        for (let t2 = e2.provisional; t2 < e2.length; t2++) {
+          let n2 = e2[t2];
+          n2 && n2.#x();
+        }
+      }
+      #x() {
+        this.#c & 128 || (this.#c = (this.#c | 128) & -16, this.#S());
+      }
+      #S() {
+        let e2 = this.children();
+        e2.provisional = 0;
+        for (let t2 of e2) t2.#x();
+      }
+      #C() {
+        this.#c |= 512, this.#w();
+      }
+      #w() {
+        if (this.#c & 64) return;
+        let e2 = this.#c;
+        (e2 & 15) == 4 && (e2 &= -16), this.#c = e2 | 64, this.#S();
+      }
+      #T(e2 = ``) {
+        e2 === `ENOTDIR` || e2 === `EPERM` ? this.#w() : e2 === `ENOENT` ? this.#x() : this.children().provisional = 0;
+      }
+      #E(e2 = ``) {
+        e2 === `ENOTDIR` ? this.parent.#w() : e2 === `ENOENT` && this.#x();
+      }
+      #D(e2 = ``) {
+        let t2 = this.#c;
+        t2 |= 256, e2 === `ENOENT` && (t2 |= 128), (e2 === `EINVAL` || e2 === `UNKNOWN`) && (t2 &= -16), this.#c = t2, e2 === `ENOTDIR` && this.parent && this.parent.#w();
+      }
+      #O(e2, t2) {
+        if (!t2.provisional) {
+          if (t2.provisional < t2.length) this.#k(e2, t2);
+          else for (let n2 of e2) this.#A(n2, t2);
+          this.#b(t2);
+        }
+      }
+      #k(e2, t2) {
+        let n2 = /* @__PURE__ */ new Map();
+        for (let e3 = t2.provisional; e3 < t2.length; e3++) {
+          let r2 = t2[e3];
+          n2.set(r2.#n, r2);
+        }
+        t2.length = t2.provisional;
+        for (let r2 of e2) {
+          let e3 = this.#e.nocase ? q(r2.name) : K(r2.name), i2 = n2.get(e3);
+          i2 ? (n2.delete(e3), i2.#c = i2.#c & -16 | G(r2), i2.name = r2.name, t2.provisional = t2.push(i2)) : this.#A(r2, t2);
+        }
+        for (let e3 of n2.values()) t2.push(e3);
+      }
+      #A(e2, t2) {
+        let n2 = this.#v(e2.name, G(e2));
+        t2.provisional = t2.push(n2), t2.index?.set(n2.#n, n2);
+      }
+      #j(e2, t2) {
+        if (t2.length) return this.#O(e2, t2);
+        let n2 = e2.length, r2 = t2.names = Array(n2), i2 = t2.types = Array(n2);
+        for (let t3 = 0; t3 < n2; t3++) {
+          let n3 = e2[t3];
+          r2[t3] = n3.name, i2[t3] = G(n3);
+        }
+        t2.length = t2.provisional = t2.holes = n2, this.#b(t2);
+      }
+      async lstat() {
+        if (!(this.#c & 128)) try {
+          return this.#M(await this.#e.fs.promises.lstat(this.fullpath())), this;
+        } catch (e2) {
+          this.#E(e2.code);
+        }
+      }
+      lstatSync() {
+        if (!(this.#c & 128)) try {
+          return this.#M(this.#e.fs.lstatSync(this.fullpath())), this;
+        } catch (e2) {
+          this.#E(e2.code);
+        }
+      }
+      #M(e2) {
+        this.#t = e2;
+        let t2 = G(e2);
+        this.#c = this.#c & -16 | t2 | 32, t2 !== 0 && t2 !== 4 && t2 !== 10 && (this.#c |= 64);
+      }
+      #N;
+      #P(e2) {
+        let t2 = this.#N;
+        this.#N = void 0;
+        for (let n2 of t2) n2(e2);
+      }
+      readdirCB(e2, t2 = false) {
+        this.#F((t3) => e2(null, this.#g(t3)), t2, false);
+      }
+      readdirLazyCB(e2, t2 = false) {
+        this.#F((t3) => e2(this.#y(t3)), t2, true);
+      }
+      #F(e2, t2, n2) {
+        let r2 = this.canReaddir(), i2 = r2 ? this.#m() : cc();
+        if (!r2 || this.calledReaddir()) {
+          t2 ? e2(i2) : queueMicrotask(() => e2(i2));
+          return;
+        }
+        if (this.#N) {
+          this.#N.push(e2);
+          return;
+        }
+        this.#N = [e2];
+        let a2 = this.fullpath();
+        this.#e.fs.readdir(a2, { withFileTypes: true }, (e3, t3) => {
+          e3 ? (this.#T(e3.code), i2.provisional = 0) : n2 ? this.#j(t3, i2) : this.#O(t3, i2), this.#P(i2);
+        });
+      }
+      #I;
+      async readdir() {
+        if (!this.canReaddir()) return [];
+        let e2 = this.children();
+        if (this.calledReaddir()) return this.#g(e2);
+        let t2 = this.fullpath();
+        if (this.#I) await this.#I;
+        else {
+          let n2 = () => {
+          };
+          this.#I = new Promise((e3) => n2 = e3);
+          try {
+            this.#O(await this.#e.fs.promises.readdir(t2, { withFileTypes: true }), e2);
+          } catch (t3) {
+            this.#T(t3.code), e2.provisional = 0;
+          }
+          this.#I = void 0, n2();
+        }
+        return this.#g(e2);
+      }
+      readdirSync() {
+        if (!this.canReaddir()) return [];
+        let e2 = this.children();
+        if (this.calledReaddir()) return this.#g(e2);
+        let t2 = this.fullpath();
+        try {
+          this.#O(this.#e.fs.readdirSync(t2, { withFileTypes: true }), e2);
+        } catch (t3) {
+          this.#T(t3.code), e2.provisional = 0;
+        }
+        return this.#g(e2);
+      }
+      readdirLazySync() {
+        let e2 = this.canReaddir(), t2 = e2 ? this.#m() : cc();
+        if (e2 && !this.calledReaddir()) try {
+          this.#j(this.#e.fs.readdirSync(this.fullpath(), { withFileTypes: true }), t2);
+        } catch (e3) {
+          this.#T(e3.code), t2.provisional = 0;
+        }
+        return this.#y(t2);
+      }
+      canReaddir() {
+        if (this.#c & 704) return false;
+        let e2 = 15 & this.#c;
+        return e2 === 0 || e2 === 4 || e2 === 10;
+      }
+      shouldWalk(e2, t2) {
+        return (this.#c & 4) == 4 && !(this.#c & 704) && !e2?.has(this) && (!t2 || t2(this));
+      }
+      async realpath() {
+        if (this.#f) return this.#f;
+        if (!(896 & this.#c)) try {
+          let e2 = await this.#e.fs.promises.realpath(this.fullpath());
+          return this.#f = this.resolve(e2);
+        } catch {
+          this.#C();
+        }
+      }
+      realpathSync() {
+        if (this.#f) return this.#f;
+        if (!(896 & this.#c)) try {
+          let e2 = this.#e.fs.realpathSync(this.fullpath());
+          return this.#f = this.resolve(e2);
+        } catch {
+          this.#C();
+        }
+      }
+      [lc](e2) {
+        if (e2 === this) return;
+        e2.isCWD = false, this.isCWD = true;
+        let t2 = /* @__PURE__ */ new Set([]), n2 = [], r2 = this;
+        for (; r2.parent; ) t2.add(r2), r2.#o = n2.join(this.sep), r2.#s = n2.join(`/`), r2 = r2.parent, n2.push(`..`);
+        for (r2 = e2; r2.parent && !t2.has(r2); ) r2.#o = void 0, r2.#s = void 0, r2 = r2.parent;
+      }
+    };
+    var dc = class {
+      dir;
+      #e;
+      #t;
+      #n;
+      #r;
+      #i;
+      #a;
+      length;
+      constructor(e2, t2, n2) {
+        this.dir = e2, this.#e = t2, this.#t = t2.names, this.#n = t2.types, this.#r = n2, this.length = t2.provisional;
+      }
+      name(e2) {
+        return this.#t[e2];
+      }
+      path(e2) {
+        return this.#e[e2] ?? this.dir[uc](this.#e, e2);
+      }
+      cached(e2) {
+        return this.#e[e2];
+      }
+      isNamed(e2, t2) {
+        let n2 = this.#e[e2];
+        if (n2) return n2.isNamed(t2);
+        let r2 = this.#t[e2];
+        return r2 === t2 || (t2 !== this.#i && (this.#i = t2, this.#a = this.#r ? q(t2) : K(t2)), (this.#r ? q(r2) : K(r2)) === this.#a);
+      }
+      isUnknown(e2) {
+        let t2 = this.#e[e2];
+        return t2 ? t2.isUnknown() : this.#n[e2] === 0;
+      }
+      isDirectory(e2) {
+        let t2 = this.#e[e2];
+        return t2 ? t2.isDirectory() : this.#n[e2] === 4;
+      }
+      isSymbolicLink(e2) {
+        let t2 = this.#e[e2];
+        return t2 ? t2.isSymbolicLink() : this.#n[e2] === 10;
+      }
+      canReaddir(e2) {
+        let t2 = this.#e[e2];
+        if (t2) return t2.canReaddir();
+        let n2 = this.#n[e2];
+        return n2 === 4 || n2 === 10 || n2 === 0;
+      }
+    };
+    var el = class e2 extends J {
+      get sep() {
+        return `\\`;
+      }
+      get splitSep() {
+        return rc;
+      }
+      newChild(t2, n2 = 0, r2) {
+        return new e2(t2, n2, this, r2);
+      }
+      resolve(e3) {
+        return e3 && ic.test(e3) && (e3 = this.sameRoot(e3.slice(0, 2) + this.sep) ? `.` + this.sep + e3.slice(2) : l.win32.resolve(this.fullpath(), e3)), super.resolve(e3);
+      }
+      getRootString(e3) {
+        let t2 = e3.charCodeAt(0);
+        return t2 !== 47 && t2 !== 92 && e3.charCodeAt(1) !== 58 ? `` : ec.exec(e3)?.[0] ?? l.win32.parse(e3).root;
+      }
+      getRoot(e3) {
+        return (e3 = ds(e3.toUpperCase())) === this.root.name || /^[\\/]$/.test(e3) ? this.root : this.roots[e3] || (this.roots[e3] = new rl(e3, { nocase: this.nocase, fs: this.fs }).root);
+      }
+      sameRoot(e3, t2 = this.root.name) {
+        return ds(e3.toUpperCase()) === t2;
+      }
+    };
+    var tl = class e2 extends J {
+      get splitSep() {
+        return `/`;
+      }
+      get sep() {
+        return `/`;
+      }
+      getRootString(e3) {
+        return e3.startsWith(`/`) ? `/` : ``;
+      }
+      getRoot(e3) {
+        return this.root;
+      }
+      newChild(t2, n2 = 0, r2) {
+        return new e2(t2, n2, this, r2);
+      }
+    };
+    var nl = class {
+      root;
+      rootPath;
+      roots;
+      cwd;
+      #e = /* @__PURE__ */ new Map();
+      #t = /* @__PURE__ */ new Map();
+      #n;
+      nocase;
+      #r;
+      constructor(e2 = process.cwd(), t2, n2, { nocase: r2, childrenCacheSize: i2 = 16384, fs: a2 = W } = {}) {
+        this.#r = ss(a2), (e2 instanceof URL || e2.startsWith(`file://`)) && (e2 = (0, c.fileURLToPath)(e2));
+        let o2 = t2.resolve(e2);
+        this.roots = /* @__PURE__ */ Object.create(null), this.rootPath = this.parseRootPath(o2), this.#n = new sc(i2);
+        let s2 = o2.substring(this.rootPath.length).split(n2);
+        if (s2.length === 1 && !s2[0] && s2.pop(), r2 === void 0) throw TypeError(`must provide nocase setting to PathScurryBase ctor`);
+        this.nocase = r2, this.root = this.newRoot(this.#r), this.roots[this.rootPath] = this.root;
+        let l2 = this.root, u2 = s2.length - 1, d2 = t2.sep;
+        for (let e3 of s2) {
+          let t3 = u2--;
+          l2 = l2.child(e3, { relative: Array(t3).fill(`..`).join(d2), relativePosix: Array(t3).fill(`..`).join(`/`) });
+        }
+        this.cwd = l2;
+      }
+      depth(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), e2.depth();
+      }
+      childrenCache() {
+        return this.#n;
+      }
+      resolve(...e2) {
+        let t2 = ``;
+        for (let n3 = e2.length - 1; n3 >= 0; n3--) {
+          let r3 = e2[n3];
+          if (r3 && r3 !== `.` && (t2 = t2 ? `${r3}/${t2}` : r3, this.isAbsolute(r3))) break;
+        }
+        let n2 = this.#e.get(t2);
+        if (n2 !== void 0) return n2;
+        let r2 = this.cwd.resolve(t2).fullpath();
+        return oc(this.#e, t2, r2), r2;
+      }
+      resolvePosix(...e2) {
+        let t2 = ``;
+        for (let n3 = e2.length - 1; n3 >= 0; n3--) {
+          let r3 = e2[n3];
+          if (r3 && r3 !== `.` && (t2 = t2 ? `${r3}/${t2}` : r3, this.isAbsolute(r3))) break;
+        }
+        let n2 = this.#t.get(t2);
+        if (n2 !== void 0) return n2;
+        let r2 = this.cwd.resolve(t2).fullpathPosix();
+        return oc(this.#t, t2, r2), r2;
+      }
+      relative(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), e2.relative();
+      }
+      relativePosix(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), e2.relativePosix();
+      }
+      basename(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), e2.name;
+      }
+      dirname(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), (e2.parent || e2).fullpath();
+      }
+      async readdir(e2 = this.cwd, t2 = { withFileTypes: true }) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2, e2 = this.cwd);
+        let { withFileTypes: n2 } = t2;
+        if (e2.canReaddir()) {
+          let t3 = await e2.readdir();
+          return n2 ? t3 : t3.map((e3) => e3.name);
+        }
+        return [];
+      }
+      readdirSync(e2 = this.cwd, t2 = { withFileTypes: true }) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2, e2 = this.cwd);
+        let { withFileTypes: n2 } = t2;
+        return e2.canReaddir() ? n2 ? e2.readdirSync() : e2.readdirSync().map((e3) => e3.name) : [];
+      }
+      async lstat(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), e2.lstat();
+      }
+      lstatSync(e2 = this.cwd) {
+        return typeof e2 == `string` && (e2 = this.cwd.resolve(e2)), e2.lstatSync();
+      }
+      async readlink(e2 = this.cwd, { withFileTypes: t2 } = { withFileTypes: false }) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2.withFileTypes, e2 = this.cwd);
+        let n2 = await e2.readlink();
+        return t2 ? n2 : n2?.fullpath();
+      }
+      readlinkSync(e2 = this.cwd, { withFileTypes: t2 } = { withFileTypes: false }) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2.withFileTypes, e2 = this.cwd);
+        let n2 = e2.readlinkSync();
+        return t2 ? n2 : n2?.fullpath();
+      }
+      async realpath(e2 = this.cwd, { withFileTypes: t2 } = { withFileTypes: false }) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2.withFileTypes, e2 = this.cwd);
+        let n2 = await e2.realpath();
+        return t2 ? n2 : n2?.fullpath();
+      }
+      realpathSync(e2 = this.cwd, { withFileTypes: t2 } = { withFileTypes: false }) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2.withFileTypes, e2 = this.cwd);
+        let n2 = e2.realpathSync();
+        return t2 ? n2 : n2?.fullpath();
+      }
+      async walk(e2 = this.cwd, t2 = {}) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2, e2 = this.cwd);
+        let { withFileTypes: n2 = true, follow: r2 = false, filter: i2, walkFilter: a2 } = t2, o2 = [];
+        (!i2 || i2(e2)) && o2.push(n2 ? e2 : e2.fullpath());
+        let s2 = r2 ? /* @__PURE__ */ new Set() : void 0, c2 = (e3, t3) => {
+          s2?.add(e3), e3.readdirCB((e4, l3) => {
+            try {
+              if (e4) return t3(e4);
+              let u2 = l3.length;
+              if (!u2) return t3();
+              let d2 = (e5) => {
+                if (e5) return t3(e5);
+                --u2 === 0 && t3();
+              };
+              for (let e5 of l3) (!i2 || i2(e5)) && o2.push(n2 ? e5 : e5.fullpath()), r2 && e5.isSymbolicLink() ? e5.realpath().then((e6) => e6?.isUnknown() ? e6.lstat() : e6).then((e6) => e6?.shouldWalk(s2, a2) ? c2(e6, d2) : d2()).catch(d2) : e5.shouldWalk(s2, a2) ? c2(e5, d2) : d2();
+            } catch (e5) {
+              t3(e5);
+            }
+          }, true);
+        }, l2 = e2;
+        return new Promise((e3, t3) => {
+          c2(l2, (n3) => {
+            if (n3) return t3(n3);
+            e3(o2);
           });
-        }
-        walkSync() {
-          if (this.signal?.aborted) throw this.signal.reason;
-          for (this.#B(); this.#G(); ) ;
-          return this.matches;
-        }
-        iterate() {
-          this.#v = Is.ITERATE_BUFFER;
-          let t = false;
-          return { next: () => {
-            if (t || (t = true, this.#z()), this.signal?.aborted) return this.#C(this.signal.reason), this.matches = [], this.#o = 0, this.#g = void 0, Promise.reject(this.signal.reason);
-            if (this.#o < this.matches.length) {
-              let e = this.#U();
-              return this.#O(), Promise.resolve(e);
+        });
+      }
+      walkSync(e2 = this.cwd, t2 = {}) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2, e2 = this.cwd);
+        let { withFileTypes: n2 = true, follow: r2 = false, filter: i2, walkFilter: a2 } = t2, o2 = [];
+        (!i2 || i2(e2)) && o2.push(n2 ? e2 : e2.fullpath());
+        let s2 = r2 ? /* @__PURE__ */ new Set([e2]) : void 0, c2 = [e2];
+        for (let e3 of c2) {
+          let t3 = e3.readdirSync();
+          for (let e4 of t3) {
+            (!i2 || i2(e4)) && o2.push(n2 ? e4 : e4.fullpath());
+            let t4 = e4;
+            if (e4.isSymbolicLink()) {
+              if (!(r2 && (t4 = e4.realpathSync()))) continue;
+              t4.isUnknown() && t4.lstatSync();
             }
-            if (this.#g) {
-              let { er: e } = this.#g;
-              return this.#g = void 0, Promise.reject(e);
+            t4.shouldWalk(s2, a2) && (s2?.add(t4), c2.push(t4));
+          }
+        }
+        return o2;
+      }
+      [Symbol.asyncIterator]() {
+        return this.iterate();
+      }
+      iterate(e2, t2) {
+        return this.#i(e2, t2, false);
+      }
+      iterateBatches(e2, t2) {
+        return this.#i(e2, t2, true);
+      }
+      #i(e2 = this.cwd, t2 = {}, n2) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2, e2 = this.cwd);
+        let { withFileTypes: r2 = true, follow: i2 = false, filter: a2, walkFilter: o2 } = t2, s2 = { value: void 0, done: true }, c2 = [], l2 = 0, u2 = [e2], d2 = 0, f2 = i2 ? new Set(u2) : void 0, p2 = 0, m2 = false, h2 = false, g2, _2 = [], v2 = () => {
+          if (n2) {
+            let e4 = c2;
+            return c2 = [], { value: e4, done: false };
+          }
+          let e3 = c2[l2++];
+          return l2 === c2.length ? (c2 = [], l2 = 0) : l2 >= 1024 && l2 * 2 >= c2.length && (c2 = c2.slice(l2), l2 = 0), { value: e3, done: false };
+        }, y2 = () => {
+          h2 = true;
+          for (let e3 of _2.splice(0)) g2 ? (e3.reject(g2.er), g2 = void 0) : e3.resolve(s2);
+        }, ee2 = (e3) => {
+          g2 = { er: e3 }, c2 = [], l2 = 0, y2();
+        }, te2 = (e3) => {
+          (!a2 || a2(e3)) && c2.push(r2 ? e3 : e3.fullpath());
+        }, ne2 = (e3) => {
+          if (!h2) {
+            try {
+              for (let t3 of e3) {
+                te2(t3);
+                let e4 = t3;
+                (!t3.isSymbolicLink() || i2 && (e4 = t3.realpathCached())) && e4.shouldWalk(f2, o2) && (f2?.add(e4), u2.push(e4));
+              }
+            } catch (e4) {
+              return ee2(e4);
             }
-            return this.#p ? Promise.resolve(zt) : new Promise((e, s) => {
-              this.#S.push({ resolve: e, reject: s }), this.#O();
-            });
-          }, return: () => (this.matches = [], this.#o = 0, this.#$(), Promise.resolve(zt)), [Symbol.asyncIterator]() {
-            return this;
-          } };
-        }
-        iterateSync() {
-          let t = false;
-          return { next: () => {
-            if (this.signal?.aborted) throw this.signal.reason;
-            for (t || (t = true, this.#B()); this.#o === this.matches.length; ) if (this.matches = [], this.#o = 0, !this.#G()) return zt;
-            return { value: this.matches[this.#o++], done: false };
-          }, [Symbol.iterator]() {
-            return this;
-          } };
-        }
-      };
-      Ut.GlobWalker = Te;
-    });
-    var Fe = _((Ht) => {
-      "use strict";
-      Object.defineProperty(Ht, "__esModule", { value: true });
-      Ht.Glob = void 0;
-      var Fn = L(), Wn = require("node:url"), qt = ke(), Ln = _e(), Xt = $s(), Dn = typeof process == "object" && process && typeof process.platform == "string" ? process.platform : "linux", je = class {
-        absolute;
-        cwd;
-        root;
-        dot;
-        dotRelative;
-        follow;
-        ignore;
-        magicalBraces;
-        mark;
-        matchBase;
-        maxDepth;
-        nobrace;
-        nocase;
-        nodir;
-        noext;
-        noglobstar;
-        pattern;
-        platform;
-        realpath;
-        scurry;
-        stat;
-        signal;
-        windowsPathsNoEscape;
-        withFileTypes;
-        includeChildMatches;
-        opts;
-        patterns;
-        constructor(t, e) {
-          if (!e) throw new TypeError("glob options required");
-          if (this.withFileTypes = !!e.withFileTypes, this.signal = e.signal, this.follow = !!e.follow, this.dot = !!e.dot, this.dotRelative = !!e.dotRelative, this.nodir = !!e.nodir, this.mark = !!e.mark, e.cwd ? (e.cwd instanceof URL || e.cwd.startsWith("file://")) && (e.cwd = (0, Wn.fileURLToPath)(e.cwd)) : this.cwd = "", this.cwd = e.cwd || "", this.root = e.root, this.magicalBraces = !!e.magicalBraces, this.nobrace = !!e.nobrace, this.noext = !!e.noext, this.realpath = !!e.realpath, this.absolute = e.absolute, this.includeChildMatches = e.includeChildMatches !== false, this.noglobstar = !!e.noglobstar, this.matchBase = !!e.matchBase, this.maxDepth = typeof e.maxDepth == "number" ? e.maxDepth : 1 / 0, this.stat = !!e.stat, this.ignore = e.ignore, this.withFileTypes && this.absolute !== void 0) throw new Error("cannot set absolute and withFileTypes:true");
-          let s = typeof t == "string" ? [t] : t;
-          if (this.windowsPathsNoEscape = !!e.windowsPathsNoEscape || e.allowWindowsEscape === false, this.windowsPathsNoEscape && (s = s.map((c) => c.replace(/\\/g, "/"))), this.matchBase) {
-            if (e.noglobstar) throw new TypeError("base matching requires globstar");
-            s = s.map((c) => c.includes("/") ? c : `./**/${c}`);
+            p2--, b2();
           }
-          if (this.pattern = s, this.platform = e.platform || Dn, this.opts = { ...e, platform: this.platform }, e.scurry) {
-            if (this.scurry = e.scurry, e.nocase !== void 0 && e.nocase !== e.scurry.nocase) throw new Error("nocase option contradicts provided scurry option");
-          } else {
-            let c = e.platform === "win32" ? qt.PathScurryWin32 : e.platform === "darwin" ? qt.PathScurryDarwin : e.platform ? qt.PathScurryPosix : qt.PathScurry;
-            this.scurry = new c(this.cwd, { nocase: e.nocase, fs: e.fs });
+        }, re2 = (e3, t3) => {
+          if (i2) {
+            let e4 = [];
+            for (let n3 of t3) n3.isSymbolicLink() && e4.push(n3.realpath().then((e5) => e5?.isUnknown() ? e5.lstat() : e5));
+            if (e4.length) {
+              Promise.all(e4).then(() => ne2(t3));
+              return;
+            }
           }
-          this.nocase = this.scurry.nocase;
-          let i = this.platform === "darwin" || this.platform === "win32", n = { braceExpandMax: 1e4, ...e, dot: this.dot, matchBase: this.matchBase, nobrace: this.nobrace, nocase: this.nocase, nocaseMagicOnly: i, nocomment: true, noext: this.noext, nonegate: true, optimizationLevel: 2, platform: this.platform, windowsPathsNoEscape: this.windowsPathsNoEscape }, o = this.pattern.map((c) => new Fn.Minimatch(c, n)), [h, a] = o.reduce((c, l) => (c[0].push(...l.set), c[1].push(...l.globParts), c), [[], []]);
-          this.patterns = h.map((c, l) => {
-            let u = a[l];
-            if (!u) throw new Error("invalid pattern object");
-            return new Ln.Pattern(c, u, 0, this.platform);
+          ne2(t3);
+        }, b2 = () => {
+          if (!m2) {
+            for (m2 = true; !h2; ) {
+              for (; _2.length && l2 < c2.length; ) _2.shift()?.resolve(v2());
+              let e3 = u2[d2];
+              if (!e3 || c2.length - l2 >= 1024) break;
+              d2++, p2++, e3.readdirCB(re2, true);
+            }
+            m2 = false, !h2 && p2 === 0 && d2 === u2.length && l2 === c2.length && y2();
+          }
+        };
+        return te2(e2), { next() {
+          if (g2) {
+            let { er: e3 } = g2;
+            return g2 = void 0, Promise.reject(e3);
+          }
+          if (l2 < c2.length) {
+            let e3 = v2();
+            return b2(), Promise.resolve(e3);
+          }
+          return h2 ? Promise.resolve(s2) : new Promise((e3, t3) => {
+            _2.push({ resolve: e3, reject: t3 }), b2();
           });
+        }, return() {
+          return c2 = [], l2 = 0, y2(), Promise.resolve(s2);
+        }, [Symbol.asyncIterator]() {
+          return this;
+        } };
+      }
+      [Symbol.iterator]() {
+        return this.iterateSync();
+      }
+      iterateSync(e2 = this.cwd, t2 = {}) {
+        typeof e2 == `string` ? e2 = this.cwd.resolve(e2) : e2 instanceof J || (t2 = e2, e2 = this.cwd);
+        let { withFileTypes: n2 = true, follow: r2 = false, filter: i2, walkFilter: a2 } = t2, o2 = e2, s2 = r2 ? /* @__PURE__ */ new Set([o2]) : void 0, c2 = [o2], l2 = 0, u2 = [], d2 = 0, f2 = false;
+        return { next() {
+          if (!f2 && (f2 = true, !i2 || i2(o2))) return { value: n2 ? o2 : o2.fullpath(), done: false };
+          for (; ; ) {
+            for (; d2 === u2.length; ) {
+              let e4 = c2[l2];
+              if (!e4) return { value: void 0, done: true };
+              l2++, u2 = e4.readdirSync(), d2 = 0;
+            }
+            let e3 = u2[d2++], t3 = e3;
+            if (e3.isSymbolicLink() && (t3 = r2 ? e3.realpathSync() : void 0, t3?.isUnknown() && t3.lstatSync()), t3?.shouldWalk(s2, a2) && (s2?.add(t3), c2.push(t3)), !i2 || i2(e3)) return { value: n2 ? e3 : e3.fullpath(), done: false };
+          }
+        }, [Symbol.iterator]() {
+          return this;
+        } };
+      }
+      chdir(e2 = this.cwd) {
+        let t2 = this.cwd;
+        this.cwd = typeof e2 == `string` ? this.cwd.resolve(e2) : e2, this.#e.clear(), this.#t.clear(), this.cwd[lc](t2);
+      }
+    };
+    var rl = class extends nl {
+      sep = `\\`;
+      constructor(e2 = process.cwd(), t2 = {}) {
+        let { nocase: n2 = true } = t2;
+        typeof e2 == `string` && !e2.startsWith(`file://`) && (e2 = e2.replace(tc, ``).replace(nc, `\\`)), super(e2, l.win32, `\\`, { ...t2, nocase: n2 }), this.nocase = n2;
+      }
+      resolve(...e2) {
+        return e2.some((e3) => ic.test(e3)) ? super.resolve(l.win32.resolve(this.cwd.fullpath(), ...e2)) : super.resolve(...e2);
+      }
+      resolvePosix(...e2) {
+        return e2.some((e3) => ic.test(e3)) ? super.resolvePosix(l.win32.resolve(this.cwd.fullpath(), ...e2)) : super.resolvePosix(...e2);
+      }
+      parseRootPath(e2) {
+        let t2 = l.win32.parse(e2).root.toUpperCase();
+        return t2.endsWith(`\\`) ? t2 : t2 + `\\`;
+      }
+      newRoot(e2) {
+        return new el(this.rootPath, 4, { roots: this.roots, nocase: this.nocase, children: this.childrenCache(), fs: e2 });
+      }
+      isAbsolute(e2) {
+        return e2.startsWith(`/`) || e2.startsWith(`\\`) || /^[a-z]:(\/|\\)/i.test(e2);
+      }
+    };
+    var il = class extends nl {
+      sep = `/`;
+      constructor(e2 = process.cwd(), t2 = {}) {
+        let { nocase: n2 = false } = t2;
+        super(e2, l.posix, `/`, { ...t2, nocase: n2 }), this.nocase = n2;
+      }
+      parseRootPath(e2) {
+        return `/`;
+      }
+      newRoot(e2) {
+        return new tl(this.rootPath, 4, { roots: this.roots, nocase: this.nocase, children: this.childrenCache(), fs: e2 });
+      }
+      isAbsolute(e2) {
+        return e2.startsWith(`/`);
+      }
+    };
+    var al = class extends il {
+      constructor(e2 = process.cwd(), t2 = {}) {
+        let { nocase: n2 = true } = t2;
+        super(e2, { ...t2, nocase: n2 });
+      }
+    };
+    process.platform;
+    var ol = process.platform === `win32` ? rl : process.platform === `darwin` ? al : il;
+    var sl = (e2) => e2.length >= 1;
+    var cl = (e2) => e2.length >= 1;
+    var ll = /* @__PURE__ */ Symbol.for(`nodejs.util.inspect.custom`);
+    var ul = class e2 {
+      #e;
+      #t;
+      #n;
+      length;
+      #r;
+      #i;
+      #a;
+      #o;
+      #s;
+      #c;
+      constructor(e3, t2, n2, r2) {
+        if (!sl(e3)) throw TypeError(`empty pattern list`);
+        if (!cl(t2)) throw TypeError(`empty glob list`);
+        if (t2.length !== e3.length) throw TypeError(`mismatched pattern list and glob list lengths`);
+        if (this.length = e3.length, n2 < 0 || n2 >= this.length) throw TypeError(`index out of range`);
+        if (this.#e = e3, this.#t = t2, this.#n = n2, this.#r = r2, this.#n === 0) {
+          if (this.isUNC()) {
+            let e4 = this.#l() ? 6 : 4, t3 = this.#e.slice(0, e4), n3 = this.#t.slice(0, e4), r3 = this.#e.slice(e4), i2 = this.#t.slice(e4);
+            r3[0] === `` && (r3.shift(), i2.shift());
+            let a2 = [...t3, ``].join(`/`), o2 = [...n3, ``].join(`/`);
+            this.#e = [a2, ...r3], this.#t = [o2, ...i2], this.length = this.#e.length;
+          } else if (this.isDrive() || this.isAbsolute()) {
+            let [e4, ...t3] = this.#e, [n3, ...r3] = this.#t;
+            t3[0] === `` && (t3.shift(), r3.shift());
+            let i2 = `${e4}/`, a2 = `${n3}/`;
+            this.#e = [i2, ...t3], this.#t = [a2, ...r3], this.length = this.#e.length;
+          }
         }
-        async walk() {
-          return await new Xt.GlobWalker(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth !== 1 / 0 ? this.maxDepth + this.scurry.cwd.depth() : 1 / 0, platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).walk();
+      }
+      [ll]() {
+        return `Pattern <${this.#t.slice(this.#n).join(`/`)}>`;
+      }
+      pattern() {
+        return this.#e[this.#n];
+      }
+      isString() {
+        return typeof this.#e[this.#n] == `string`;
+      }
+      isGlobstar() {
+        return this.#e[this.#n] === L;
+      }
+      isMatcher() {
+        return typeof this.#e[this.#n] == `object`;
+      }
+      globString() {
+        return this.#a = this.#a || (this.#n === 0 ? this.isAbsolute() ? this.#t[0] + this.#t.slice(1).join(`/`) : this.#t.join(`/`) : this.#t.slice(this.#n).join(`/`));
+      }
+      hasMore() {
+        return this.length > this.#n + 1;
+      }
+      rest() {
+        return this.#i === void 0 ? this.hasMore() ? (this.#i = new e2(this.#e, this.#t, this.#n + 1, this.#r), this.#i.#c = this.#c, this.#i.#s = this.#s, this.#i.#o = this.#o, this.#i) : this.#i = null : this.#i;
+      }
+      #l() {
+        let e3 = this.#e;
+        return e3[2] === `?` && typeof e3[3] == `string` && /^unc$/i.test(e3[3]);
+      }
+      isUNC() {
+        let e3 = this.#e, t2 = this.#l() ? 4 : 2;
+        return this.#s === void 0 ? this.#s = this.#r === `win32` && this.#n === 0 && e3[0] === `` && e3[1] === `` && typeof e3[t2] == `string` && !!e3[t2] && typeof e3[t2 + 1] == `string` && !!e3[t2 + 1] : this.#s;
+      }
+      isDrive() {
+        let e3 = this.#e;
+        return this.#o === void 0 ? this.#o = this.#r === `win32` && this.#n === 0 && this.length > 1 && typeof e3[0] == `string` && /^[a-z]:$/i.test(e3[0]) : this.#o;
+      }
+      isAbsolute() {
+        let e3 = this.#e;
+        return this.#c === void 0 ? this.#c = e3[0] === `` && e3.length > 1 || this.isDrive() || this.isUNC() : this.#c;
+      }
+      root() {
+        let e3 = this.#e[0];
+        return typeof e3 == `string` && this.isAbsolute() && this.#n === 0 ? e3 : ``;
+      }
+      checkFollowGlobstar() {
+        return this.#n !== 0 && this.isGlobstar();
+      }
+    };
+    var dl = typeof process == `object` && process && typeof process.platform == `string` ? process.platform : `linux`;
+    var Y = class {
+      relative;
+      relativeChildren;
+      absolute;
+      absoluteChildren;
+      platform;
+      mmopts;
+      slashRoot;
+      constructor(e2, { nobrace: t2, nocase: n2, noext: r2, noglobstar: i2, normalize: a2, platform: o2 = dl, root: s2, windowsPathsNoEscape: c2, allowWindowsEscape: l2, braceExpandMax: u2 = 1e4 }, d2) {
+        this.relative = [], this.absolute = [], this.relativeChildren = [], this.absoluteChildren = [], this.platform = o2, c2 = !!c2 || l2 === false, this.mmopts = { braceExpandMax: u2, dot: true, nobrace: t2, nocase: n2, noext: r2, noglobstar: i2, normalize: a2, optimizationLevel: 2, platform: o2, nocomment: true, nonegate: true, windowsPathsNoEscape: c2 };
+        let f2 = d2?.resolve(s2 ?? `/`).fullpath() ?? `/`, p2 = o2 === `win32` ? f2.replace(/\\/g, `/`) : f2;
+        this.slashRoot = A(p2.replace(/\/$/, ``), { magicalBraces: true });
+        for (let t3 of e2) this.add(t3);
+      }
+      add(e2) {
+        let t2 = new U(e2, this.mmopts);
+        for (let e3 = 0; e3 < t2.set.length; e3++) {
+          let n2 = t2.set[e3], r2 = t2.globParts[e3];
+          if (!n2 || !r2) throw Error(`invalid pattern object`);
+          for (; n2[0] === `.` && r2[0] === `.` && n2.length > 1 && n2[1] !== ``; ) n2.shift(), r2.shift();
+          let i2 = new ul(n2, r2, 0, this.platform), a2 = new U(i2.root() === `/` ? `${this.slashRoot}/${i2.rest()?.globString() ?? ``}` : i2.globString(), { ...this.mmopts, windowsPathsNoEscape: false, nobrace: true }), o2 = r2[r2.length - 1] === `**`, s2 = i2.isAbsolute();
+          s2 ? this.absolute.push(a2) : this.relative.push(a2), o2 && (s2 ? this.absoluteChildren.push(a2) : this.relativeChildren.push(a2));
         }
-        walkSync() {
-          return new Xt.GlobWalker(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth !== 1 / 0 ? this.maxDepth + this.scurry.cwd.depth() : 1 / 0, platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).walkSync();
+      }
+      ignored(e2) {
+        return this.ignoredPath(this.relative.length ? e2.relative() : ``, this.absolute.length ? e2.fullpath() : ``);
+      }
+      ignoredPath(e2, t2) {
+        if (this.relative.length) {
+          e2 ||= `.`;
+          let t3 = `${e2}/`;
+          for (let n2 of this.relative) if (n2.match(e2) || n2.match(t3)) return true;
         }
-        iterateSync() {
-          return new Xt.GlobWalker(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth !== 1 / 0 ? this.maxDepth + this.scurry.cwd.depth() : 1 / 0, platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).iterateSync();
+        if (this.absolute.length) {
+          let e3 = `${t2}/`;
+          for (let n2 of this.absolute) if (n2.match(t2) || n2.match(e3)) return true;
         }
-        [Symbol.iterator]() {
-          return this.iterateSync();
-        }
-        iterate() {
-          return new Xt.GlobWalker(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth !== 1 / 0 ? this.maxDepth + this.scurry.cwd.depth() : 1 / 0, platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).iterate();
-        }
-        [Symbol.asyncIterator]() {
-          return this.iterate();
-        }
-      };
-      Ht.Glob = je;
-    });
-    var We = _((Kt) => {
-      "use strict";
-      Object.defineProperty(Kt, "__esModule", { value: true });
-      Kt.hasMagic = void 0;
-      var In = L(), $n = (r, t = {}) => {
-        for (let e of Array.isArray(r) ? r : [r]) if (new In.Minimatch(e, t).hasMagic()) return true;
         return false;
+      }
+      childrenIgnored(e2) {
+        if (this.relativeChildren.length) {
+          let t2 = `${e2.relative() || `.`}/`;
+          for (let e3 of this.relativeChildren) if (e3.match(t2)) return true;
+        }
+        if (this.absoluteChildren.length) {
+          let t2 = `${e2.fullpath()}/`;
+          for (let e3 of this.absoluteChildren) if (e3.match(t2)) return true;
+        }
+        return false;
+      }
+    };
+    var eu;
+    var tu = class e2 {
+      parent;
+      store;
+      #e;
+      constructor(t2) {
+        if (t2 instanceof e2) this.parent = t2, this.#e = t2.#e;
+        else {
+          this.#e = /* @__PURE__ */ new Set();
+          for (let e3 of t2) {
+            let t3 = e3, n2;
+            for (; t3 && (n2 = t3.rest()); ) t3.isString() && this.#e.add(n2.globString()), t3 = n2;
+          }
+        }
+      }
+      stores(e3) {
+        return this.#e.size !== 0 && this.#e.has(e3.globString()) && !(e3.isGlobstar() && !e3.checkFollowGlobstar());
+      }
+      copy() {
+        return this.#e.size ? new e2(this) : this;
+      }
+      #t(e3) {
+        let t2 = this.store?.get(e3);
+        return t2 || !this.parent ? t2 : this.parent.#t(e3);
+      }
+      hasWalked(e3, t2) {
+        return !!this.#t(e3.fullpath())?.has(t2.globString());
+      }
+      storeWalked(e3, t2) {
+        if (!this.stores(t2)) return;
+        let n2 = t2.globString(), r2 = e3.fullpath(), i2 = this.#t(r2);
+        i2 ? i2.add(n2) : (this.store ??= /* @__PURE__ */ new Map()).set(r2, /* @__PURE__ */ new Set([n2]));
+      }
+    };
+    var nu = class {
+      static ABSOLUTE = 2;
+      static IF_DIR = 1;
+      paths = [];
+      flags = [];
+      #e;
+      add(e2, t2, n2) {
+        let { paths: r2 } = this, i2 = r2.length - 1;
+        i2 >= 0 && r2[i2] !== e2 && (this.#e ??= new Map(r2.map((e3, t3) => [e3, t3])), i2 = this.#e.get(e2) ?? -1), i2 === -1 && this.#e?.set(e2, r2.length), this.#t(i2, e2, t2, n2);
+      }
+      #t(e2, t2, n2, r2) {
+        let i2 = (n2 ? eu.ABSOLUTE : 0) | (r2 ? eu.IF_DIR : 0);
+        e2 === -1 ? (this.paths.push(t2), this.flags.push(i2)) : this.flags[e2] = i2 & this.flags[e2];
+      }
+    };
+    eu = nu;
+    var ru = class {
+      targets = [];
+      patterns = [];
+      #e;
+      add(e2, t2) {
+        let { targets: n2 } = this, r2 = n2.length - 1;
+        r2 >= 0 && n2[r2] !== e2 && (this.#e ??= new Map(n2.map((e3, t3) => [e3, t3])), r2 = this.#e.get(e2) ?? -1), this.#t(r2, e2, t2);
+      }
+      addEntry(e2, t2) {
+        if (this.#e) return this.add(e2, t2);
+        let n2 = this.targets.length - 1;
+        this.#t(n2 >= 0 && this.targets[n2] === e2 ? n2 : -1, e2, t2);
+      }
+      #t(e2, t2, n2) {
+        if (t2.canReaddir()) {
+          if (e2 >= 0) {
+            let t3 = this.patterns[e2], r2 = n2.globString(), i2 = n2.checkFollowGlobstar();
+            for (let e3 of t3) if (e3 === n2 || e3.globString() === r2 && e3.checkFollowGlobstar() === i2) return;
+            t3.push(n2);
+          } else this.#e?.set(t2, this.targets.length), this.targets.push(t2), this.patterns.push([n2]);
+        }
+      }
+    };
+    var iu = class e2 {
+      hasWalkedCache;
+      matches = new nu();
+      subwalks = new ru();
+      patterns;
+      follow;
+      dot;
+      opts;
+      constructor(e3, t2) {
+        this.opts = e3, this.follow = !!e3.follow, this.dot = !!e3.dot, this.hasWalkedCache = t2;
+      }
+      processPatterns(e3, t2) {
+        this.patterns = t2;
+        for (let n2 of t2) {
+          let t3 = e3;
+          this.hasWalkedCache.storeWalked(t3, n2);
+          let r2 = n2.root(), i2 = n2.isAbsolute() && this.opts.absolute !== false;
+          if (r2) {
+            t3 = t3.resolve(r2 === `/` && this.opts.root !== void 0 ? this.opts.root : r2);
+            let e4 = n2.rest();
+            if (e4) n2 = e4;
+            else {
+              this.matches.add(t3, true, false);
+              continue;
+            }
+          }
+          if (t3.isENOENT()) continue;
+          let a2, o2, s2 = false;
+          for (; typeof (a2 = n2.pattern()) == `string` && (o2 = n2.rest()); ) t3 = t3.resolve(a2), n2 = o2, s2 = true;
+          if (a2 = n2.pattern(), o2 = n2.rest(), s2) {
+            if (this.hasWalkedCache.hasWalked(t3, n2)) continue;
+            this.hasWalkedCache.storeWalked(t3, n2);
+          }
+          if (typeof a2 == `string`) {
+            let e4 = a2 === `..` || a2 === `` || a2 === `.`;
+            this.matches.add(t3.resolve(a2), i2, e4);
+          } else if (a2 === L) {
+            (!t3.isSymbolicLink() || this.follow || n2.checkFollowGlobstar()) && this.subwalks.add(t3, n2);
+            let e4 = o2?.pattern(), r3 = o2?.rest();
+            if (!o2 || (e4 === `` || e4 === `.`) && !r3) this.matches.add(t3, i2, e4 === `` || e4 === `.`);
+            else if (e4 === `..`) {
+              let e5 = t3.parent || t3;
+              r3 ? this.hasWalkedCache.hasWalked(e5, r3) || this.subwalks.add(e5, r3) : this.matches.add(e5, i2, true);
+            }
+          } else typeof a2 == `object` && this.subwalks.add(t3, n2);
+        }
+        return this;
+      }
+      child() {
+        return new e2(this.opts, this.hasWalkedCache.copy());
+      }
+      filterEntries(e3, t2) {
+        let n2 = new au(t2, this.dot, this.follow), { matches: r2, matched: i2, subwalks: a2 } = n2, { targets: o2 } = a2;
+        for (let a3 = 0; a3 < t2.length; a3++) {
+          let t3 = r2.length;
+          for (let t4 of e3) {
+            let e4 = t4.isAbsolute(), r3 = t4.pattern(), i3 = t4.rest();
+            r3 === L ? n2.testGlobstar(a3, t4, i3, e4) : typeof r3 == `object` ? n2.testMatcher(a3, r3, i3, e4) : n2.testString(a3, r3, i3, e4);
+          }
+          for (; i2.length < o2.length; ) i2.push(r2.length > t3);
+        }
+        return n2;
+      }
+    };
+    var au = class {
+      entries;
+      matches = [];
+      absolute = [];
+      subwalks = new ru();
+      matched = [];
+      dot;
+      follow;
+      constructor(e2, t2, n2) {
+        this.entries = e2, this.dot = t2, this.follow = n2;
+      }
+      #e(e2, t2) {
+        let n2 = this.matches.length - 1;
+        n2 >= 0 && this.matches[n2] === e2 ? t2 || (this.absolute[n2] = false) : (this.matches.push(e2), this.absolute.push(t2));
+      }
+      testGlobstar(e2, t2, n2, r2) {
+        let i2 = this.entries;
+        if ((this.dot || !i2.name(e2).startsWith(`.`)) && (t2.hasMore() || this.#e(e2, r2), i2.canReaddir(e2) && (this.follow || !i2.isSymbolicLink(e2) ? this.subwalks.addEntry(i2.path(e2), t2) : n2 && t2.checkFollowGlobstar() && this.subwalks.addEntry(i2.path(e2), n2))), n2) {
+          let t3 = n2.pattern();
+          typeof t3 == `string` && t3 !== `..` && t3 !== `` && t3 !== `.` ? this.testString(e2, t3, n2.rest(), r2) : t3 === `..` ? this.subwalks.add(i2.dir, n2) : typeof t3 == `object` && this.testMatcher(e2, t3, n2.rest(), r2);
+        }
+      }
+      testMatcher(e2, t2, n2, r2) {
+        let i2 = this.entries;
+        t2.testUnchecked(i2.name(e2)) && (n2 ? i2.canReaddir(e2) && this.subwalks.addEntry(i2.path(e2), n2) : this.#e(e2, r2));
+      }
+      testString(e2, t2, n2, r2) {
+        let i2 = this.entries, a2 = t2.charCodeAt(0), o2 = i2.name(e2).charCodeAt(0);
+        a2 < 128 && o2 < 128 && (a2 | 32) != (o2 | 32) || i2.isNamed(e2, t2) && (n2 ? i2.canReaddir(e2) && this.subwalks.addEntry(i2.path(e2), n2) : this.#e(e2, r2));
+      }
+    };
+    var { ABSOLUTE: ou, IF_DIR: su } = nu;
+    var cu = (e2, t2, n2) => typeof e2 == `string` ? new Y([e2], t2, n2) : Array.isArray(e2) ? new Y(e2, t2, n2) : e2;
+    var lu = (e2) => {
+      let t2;
+      for (let n2 of e2) {
+        let e3 = n2, r2 = ``;
+        for (; e3?.isString(); e3 = e3.rest()) r2 += `${e3.globString()}
+`;
+        if (!e3 || t2 !== void 0 && r2 !== t2) return false;
+        for (t2 = r2; e3; e3 = e3.rest()) if (e3.isString()) return false;
+      }
+      return true;
+    };
+    var X = { value: void 0, done: true };
+    var Z = class {
+      path;
+      patterns;
+      opts;
+      seen = /* @__PURE__ */ new Set();
+      matches = [];
+      #e;
+      #t;
+      #n;
+      #r;
+      #i;
+      signal;
+      maxDepth;
+      includeChildMatches;
+      #a;
+      #o;
+      #s;
+      #c = ``;
+      #l = 0;
+      #u = [];
+      #d = [];
+      #f = [];
+      #p = [];
+      #m = [];
+      #h = 1 / 0;
+      #g = 0;
+      #_ = false;
+      #v = false;
+      #y;
+      #b;
+      #x = [];
+      constructor(e2, t2, n2) {
+        if (this.patterns = e2, this.path = t2, this.opts = n2, this.#i = !n2.posix && n2.platform === `win32` ? `\\` : `/`, this.includeChildMatches = n2.includeChildMatches !== false, (n2.ignore || !this.includeChildMatches) && (this.#n = cu(n2.ignore ?? [], n2, t2), !this.includeChildMatches && typeof this.#n.add != `function`)) throw Error(`cannot ignore child matches, ignore lacks add() method.`);
+        this.maxDepth = n2.maxDepth ?? 1 / 0, this.signal = n2.signal, this.#e = !!n2.realpath || !lu(e2), this.includeChildMatches && this.#n instanceof Y && this.#n !== n2.ignore && (!n2.posix || t2.sep === `/`) && (this.#r = this.#n), this.#t = !(this.#e || this.#n && !this.#r || n2.withFileTypes || n2.stat);
+      }
+      #S(e2) {
+        return this.seen.has(e2) || this.#C(e2);
+      }
+      #C(e2) {
+        let t2 = this.#r;
+        return t2 ? t2.ignoredPath(t2.relative.length ? this.#E(e2) : ``, t2.absolute.length ? e2.fullpath() : ``) : !!this.#n?.ignored?.(e2);
+      }
+      #w(e2) {
+        return !!this.#n?.childrenIgnored?.(e2);
+      }
+      async matchCheck(e2, t2) {
+        if (t2 && this.opts.nodir) return;
+        let n2, r2;
+        if (this.opts.realpath) {
+          if (!(n2 = e2.realpathCached() || await e2.realpath())) return;
+          r2 = n2;
+        } else r2 = e2;
+        let i2 = r2.isUnknown() || this.opts.stat ? await r2.lstat() : r2;
+        if (this.opts.follow && this.opts.nodir && i2?.isSymbolicLink()) {
+          let e3 = await i2.realpath();
+          e3 && (e3.isUnknown() || this.opts.stat) && await e3.lstat();
+        }
+        return this.matchCheckTest(i2, t2);
+      }
+      matchCheckTest(e2, t2) {
+        return e2 && (this.maxDepth === 1 / 0 || e2.depth() <= this.maxDepth) && (!t2 || e2.canReaddir()) && (!this.opts.nodir || !e2.isDirectory()) && (!this.opts.nodir || !this.opts.follow || !e2.isSymbolicLink() || !e2.realpathCached()?.isDirectory()) && !this.#C(e2) ? e2 : void 0;
+      }
+      matchCheckSync(e2, t2) {
+        if (t2 && this.opts.nodir) return;
+        let n2, r2;
+        if (this.opts.realpath) {
+          if (!(n2 = e2.realpathCached() || e2.realpathSync())) return;
+          r2 = n2;
+        } else r2 = e2;
+        let i2 = r2.isUnknown() || this.opts.stat ? r2.lstatSync() : r2;
+        if (this.opts.follow && this.opts.nodir && i2?.isSymbolicLink()) {
+          let e3 = i2.realpathSync();
+          e3 && (e3?.isUnknown() || this.opts.stat) && e3.lstatSync();
+        }
+        return this.matchCheckTest(i2, t2);
+      }
+      matchFinish(e2, t2) {
+        this.#C(e2) || this.#T(e2, t2);
+      }
+      #T(e2, t2) {
+        if (this.#e) {
+          let { seen: t3 } = this, n3 = t3.size;
+          if (t3.add(e2), t3.size === n3) return;
+        }
+        if (!this.includeChildMatches && this.#n?.add) {
+          let { windowsPathsNoEscape: t3, allowWindowsEscape: n3 } = this.opts, r3 = A(e2.relativePosix(), { windowsPathsNoEscape: !!t3 || n3 === false, magicalBraces: true });
+          this.#n.add(`${r3}/**`);
+        }
+        let n2 = this.opts.absolute === void 0 ? t2 : this.opts.absolute, r2 = this.opts.mark && e2.isDirectory() ? this.#i : ``, i2 = this.matches;
+        if (this.opts.withFileTypes) i2.push(e2);
+        else if (n2) {
+          let t3 = this.opts.posix ? e2.fullpathPosix() : e2.fullpath();
+          i2.push(t3 + r2);
+        } else {
+          let t3 = this.#E(e2), n3 = this.opts.dotRelative && !t3.startsWith(`..${this.#i}`) ? `.${this.#i}` : ``;
+          i2.push(t3 ? n3 + t3 + r2 : `.${r2}`);
+        }
+      }
+      #E(e2) {
+        let t2 = e2.parent, n2 = t2 && this.#D(t2);
+        return n2 === void 0 ? this.opts.posix ? e2.relativePosix() : e2.relative() : n2 + e2.name;
+      }
+      #D(e2) {
+        if (e2 !== this.#a) {
+          let t2 = this.opts.posix, n2 = t2 ? e2.relativePosix() : e2.relative();
+          this.#a = e2, this.#o = !e2.parent || n2.endsWith(`..`) ? void 0 : n2 ? n2 + (t2 ? `/` : e2.sep) : ``;
+        }
+        return this.#o;
+      }
+      #O(e2, t2, n2) {
+        let { opts: r2 } = this;
+        if (!this.#t || e2.cached(t2) || e2.isUnknown(t2) || r2.follow && r2.nodir && e2.isSymbolicLink(t2)) return false;
+        let i2 = e2.isDirectory(t2);
+        if (i2 && r2.nodir) return true;
+        let a2 = i2 && r2.mark ? this.#i : ``, { dir: o2 } = e2, s2 = this.#r, c2 = r2.absolute ?? n2, l2 = ``;
+        (c2 || s2?.absolute.length) && (o2 !== this.#s && (this.#s = o2, this.#c = r2.posix ? o2.fullpathPosix() + (o2.parent ? `/` : ``) : o2.fullpath() + (o2.parent ? o2.sep : ``)), l2 = this.#c + e2.name(t2));
+        let u2 = ``;
+        if (!c2 || s2?.relative.length) {
+          let n3 = this.#D(o2);
+          if (n3 === void 0) return false;
+          u2 = n3 + e2.name(t2);
+        }
+        if (s2?.ignoredPath(u2, l2)) return true;
+        if (c2) return this.matches.push(l2 + a2), true;
+        let d2 = r2.dotRelative && !u2.startsWith(`..${this.#i}`) ? `.${this.#i}` : ``;
+        return this.matches.push(d2 + u2 + a2), true;
+      }
+      async match(e2, t2, n2) {
+        let r2 = await this.matchCheck(e2, n2);
+        r2 && this.matchFinish(r2, t2);
+      }
+      matchSync(e2, t2, n2) {
+        let r2 = this.matchCheckSync(e2, n2);
+        r2 && this.#T(r2, t2);
+      }
+      #k(e2, t2, n2, r2, i2) {
+        this.#u.push(e2), this.#d.push(t2), this.#f.push(n2), this.#p.push(r2), this.#m.push(i2);
+      }
+      #A(e2, t2, n2) {
+        let { paths: r2, flags: i2 } = e2.matches;
+        for (let e3 = 0; e3 < r2.length; e3++) {
+          let a2 = r2[e3];
+          if (a2 === n2) continue;
+          let o2 = i2[e3];
+          this.#j(a2, !!(o2 & ou), !!(o2 & su), t2);
+        }
+      }
+      #j(e2, t2, n2, r2) {
+        let { realpath: i2, stat: a2, follow: o2, nodir: s2 } = this.opts;
+        if (r2 || !(i2 || a2 || e2.isUnknown() || o2 && s2 && e2.isSymbolicLink())) {
+          if (i2 && this.#S(e2)) return;
+          this.matchSync(e2, t2, n2);
+        } else {
+          if (this.#S(e2)) return;
+          this.#g++, this.match(e2, t2, n2).then(this.#W, this.#U);
+        }
+      }
+      #M(e2, t2, n2, r2) {
+        let i2 = n2.filterEntries(t2, e2), { matches: a2, absolute: o2, matched: s2 } = i2;
+        for (let t3 = 0; t3 < a2.length; t3++) {
+          let n3 = a2[t3], i3 = o2[t3];
+          this.#O(e2, n3, i3) || this.#j(e2.path(n3), i3, false, r2);
+        }
+        let { targets: c2, patterns: l2 } = i2.subwalks, u2 = !this.#e;
+        for (let e3 = 0; e3 < c2.length; e3++) {
+          let t3 = c2[e3];
+          if (t3.canReaddir()) {
+            let r3 = l2[e3], i3 = u2 && s2[e3], a3 = this.#N(t3, r3, i3, n2);
+            this.#k(t3, r3, a3 ? n2 : n2.child(), i3, a3);
+          }
+        }
+      }
+      #N(e2, t2, n2, r2) {
+        if (e2.isSymbolicLink() && !this.opts.follow) return false;
+        let i2 = r2.hasWalkedCache;
+        for (let e3 of t2) {
+          if (i2.stores(e3)) return false;
+          if (e3.isMatcher()) continue;
+          if (!e3.isGlobstar()) return false;
+          let t3 = e3.rest();
+          if (!t3) {
+            if (!n2) return false;
+            continue;
+          }
+          let r3 = t3.pattern();
+          if (r3 === `` || r3 === `.` || r3 === `..`) return false;
+        }
+        return true;
+      }
+      #P(e2) {
+        let t2 = this.#u.pop();
+        if (!t2) return false;
+        let n2 = this.#d.pop(), r2 = this.#f.pop(), i2 = this.#p.pop(), a2 = this.#m.pop();
+        if (this.#w(t2)) return true;
+        if (a2) return this.#F(t2, n2, r2, e2), true;
+        r2.processPatterns(t2, n2), this.#A(r2, e2, i2 ? t2 : void 0);
+        let { targets: o2, patterns: s2 } = r2.subwalks;
+        for (let t3 = 0; t3 < o2.length; t3++) this.#F(o2[t3], s2[t3], r2, e2);
+        return true;
+      }
+      #F(e2, t2, n2, r2) {
+        this.#I(e2) && (r2 ? this.#M(e2.readdirLazySync(), t2, n2, true) : (this.#g++, e2.readdirLazyCB((e3) => this.#G(e3, t2, n2), true)));
+      }
+      #I(e2) {
+        return e2.canReaddir() && (this.maxDepth === 1 / 0 || e2.depth() < this.maxDepth);
+      }
+      #L() {
+        this.#k(this.path, this.patterns, new iu(this.opts, new tu(this.patterns)), false, false);
+      }
+      #R() {
+        if (this.signal?.aborted) throw this.signal.reason;
+        return this.#P(true);
+      }
+      #z() {
+        this.path.isUnknown() && this.path.lstatSync(), this.#L();
+      }
+      #B() {
+        if (this.signal?.aborted) return this.#U(this.signal.reason);
+        this.path.isUnknown() ? (this.#g++, this.path.lstat().then(() => {
+          this.#g--, this.#L(), this.#K();
+        })) : (this.#L(), this.#K());
+      }
+      #V() {
+        let e2 = this.matches[this.#l++];
+        return this.#l === this.matches.length ? (this.matches = [], this.#l = 0) : this.#l >= 1024 && this.#l * 2 >= this.matches.length && (this.matches = this.matches.slice(this.#l), this.#l = 0), { value: e2, done: false };
+      }
+      #H() {
+        this.#v = true, this.#u = [], this.#d = [], this.#f = [], this.#p = [], this.#m = [], this.#b?.();
+        for (let e2 of this.#x.splice(0)) this.#y ? (e2.reject(this.#y.er), this.#y = void 0) : e2.resolve(X);
+      }
+      #U = (e2) => {
+        this.#v || (this.#y = { er: e2 }, this.matches = [], this.#l = 0, this.#H());
       };
-      Kt.hasMagic = $n;
-    });
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.glob = exports2.sync = exports2.iterate = exports2.iterateSync = exports2.Ignore = exports2.hasMagic = exports2.Glob = exports2.unescape = exports2.escape = void 0;
-    exports2.globSync = Le;
-    exports2.globIterateSync = gt;
-    exports2.globIterate = De;
-    var Gs = L();
-    var pt = Fe();
-    var Gn = We();
-    var zs = L();
-    Object.defineProperty(exports2, "escape", { enumerable: true, get: function() {
-      return zs.escape;
-    } });
-    Object.defineProperty(exports2, "unescape", { enumerable: true, get: function() {
-      return zs.unescape;
-    } });
-    var Bn = Fe();
-    Object.defineProperty(exports2, "Glob", { enumerable: true, get: function() {
-      return Bn.Glob;
-    } });
-    var zn = We();
-    Object.defineProperty(exports2, "hasMagic", { enumerable: true, get: function() {
-      return zn.hasMagic;
-    } });
-    var Un = Me();
-    Object.defineProperty(exports2, "Ignore", { enumerable: true, get: function() {
-      return Un.Ignore;
-    } });
-    function Le(r, t = {}) {
-      return new pt.Glob(r, t).walkSync();
+      #W = () => {
+        this.#g--, this.#K();
+      };
+      #G(e2, t2, n2) {
+        if (this.#g--, !this.#v) {
+          try {
+            this.#M(e2, t2, n2, false);
+          } catch (e3) {
+            return this.#U(e3);
+          }
+          this.#K();
+        }
+      }
+      #K() {
+        if (!(this.#_ || this.#v)) {
+          this.#_ = true;
+          try {
+            for (; !this.#v; ) {
+              if (this.signal?.aborted) {
+                this.#U(this.signal.reason);
+                break;
+              }
+              for (; this.#x.length && this.#l < this.matches.length; ) this.#x.shift()?.resolve(this.#V());
+              if (this.matches.length - this.#l >= this.#h || !this.#P(false)) break;
+            }
+          } catch (e2) {
+            this.#U(e2);
+          }
+          this.#_ = false, !this.#v && this.#g === 0 && !this.#u.length && this.#H();
+        }
+      }
+      walk() {
+        return new Promise((e2, t2) => {
+          this.#b = () => this.#y ? t2(this.#y.er) : e2(this.matches), this.#B();
+        });
+      }
+      walkSync() {
+        if (this.signal?.aborted) throw this.signal.reason;
+        for (this.#z(); this.#R(); ) ;
+        return this.matches;
+      }
+      iterate() {
+        this.#h = 1024;
+        let e2 = false;
+        return { next: () => {
+          if (e2 || (e2 = true, this.#B()), this.signal?.aborted) return this.#U(this.signal.reason), this.matches = [], this.#l = 0, this.#y = void 0, Promise.reject(this.signal.reason);
+          if (this.#l < this.matches.length) {
+            let e3 = this.#V();
+            return this.#K(), Promise.resolve(e3);
+          }
+          if (this.#y) {
+            let { er: e3 } = this.#y;
+            return this.#y = void 0, Promise.reject(e3);
+          }
+          return this.#v ? Promise.resolve(X) : new Promise((e3, t2) => {
+            this.#x.push({ resolve: e3, reject: t2 }), this.#K();
+          });
+        }, return: () => (this.matches = [], this.#l = 0, this.#H(), Promise.resolve(X)), [Symbol.asyncIterator]() {
+          return this;
+        } };
+      }
+      iterateSync() {
+        let e2 = false;
+        return { next: () => {
+          if (this.signal?.aborted) throw this.signal.reason;
+          for (e2 || (e2 = true, this.#z()); this.#l === this.matches.length; ) if (this.matches = [], this.#l = 0, !this.#R()) return X;
+          return { value: this.matches[this.#l++], done: false };
+        }, [Symbol.iterator]() {
+          return this;
+        } };
+      }
+    };
+    var uu = typeof process == `object` && process && typeof process.platform == `string` ? process.platform : `linux`;
+    var Q = class {
+      absolute;
+      cwd;
+      root;
+      dot;
+      dotRelative;
+      follow;
+      ignore;
+      magicalBraces;
+      mark;
+      matchBase;
+      maxDepth;
+      nobrace;
+      nocase;
+      nodir;
+      noext;
+      noglobstar;
+      pattern;
+      platform;
+      realpath;
+      scurry;
+      stat;
+      signal;
+      windowsPathsNoEscape;
+      withFileTypes;
+      includeChildMatches;
+      opts;
+      patterns;
+      constructor(e2, t2) {
+        if (!t2) throw TypeError(`glob options required`);
+        if (this.withFileTypes = !!t2.withFileTypes, this.signal = t2.signal, this.follow = !!t2.follow, this.dot = !!t2.dot, this.dotRelative = !!t2.dotRelative, this.nodir = !!t2.nodir, this.mark = !!t2.mark, t2.cwd ? (t2.cwd instanceof URL || t2.cwd.startsWith(`file://`)) && (t2.cwd = (0, c.fileURLToPath)(t2.cwd)) : this.cwd = ``, this.cwd = t2.cwd || ``, this.root = t2.root, this.magicalBraces = !!t2.magicalBraces, this.nobrace = !!t2.nobrace, this.noext = !!t2.noext, this.realpath = !!t2.realpath, this.absolute = t2.absolute, this.includeChildMatches = t2.includeChildMatches !== false, this.noglobstar = !!t2.noglobstar, this.matchBase = !!t2.matchBase, this.maxDepth = typeof t2.maxDepth == `number` ? t2.maxDepth : 1 / 0, this.stat = !!t2.stat, this.ignore = t2.ignore, this.withFileTypes && this.absolute !== void 0) throw Error(`cannot set absolute and withFileTypes:true`);
+        let n2 = typeof e2 == `string` ? [e2] : e2;
+        if (this.windowsPathsNoEscape = !!t2.windowsPathsNoEscape || t2.allowWindowsEscape === false, this.windowsPathsNoEscape && (n2 = n2.map((e3) => e3.replace(/\\/g, `/`))), this.matchBase) {
+          if (t2.noglobstar) throw TypeError(`base matching requires globstar`);
+          n2 = n2.map((e3) => e3.includes(`/`) ? e3 : `./**/${e3}`);
+        }
+        if (this.pattern = n2, this.platform = t2.platform || uu, this.opts = { ...t2, platform: this.platform }, t2.scurry) {
+          if (this.scurry = t2.scurry, t2.nocase !== void 0 && t2.nocase !== t2.scurry.nocase) throw Error(`nocase option contradicts provided scurry option`);
+        } else {
+          let e3 = t2.platform === `win32` ? rl : t2.platform === `darwin` ? al : t2.platform ? il : ol;
+          this.scurry = new e3(this.cwd, { nocase: t2.nocase, fs: t2.fs });
+        }
+        this.nocase = this.scurry.nocase;
+        let r2 = this.platform === `darwin` || this.platform === `win32`, i2 = { braceExpandMax: 1e4, ...t2, dot: this.dot, matchBase: this.matchBase, nobrace: this.nobrace, nocase: this.nocase, nocaseMagicOnly: r2, nocomment: true, noext: this.noext, nonegate: true, optimizationLevel: 2, platform: this.platform, windowsPathsNoEscape: this.windowsPathsNoEscape }, [a2, o2] = this.pattern.map((e3) => new U(e3, i2)).reduce((e3, t3) => (e3[0].push(...t3.set), e3[1].push(...t3.globParts), e3), [[], []]);
+        this.patterns = a2.map((e3, t3) => {
+          let n3 = o2[t3];
+          if (!n3) throw Error(`invalid pattern object`);
+          return new ul(e3, n3, 0, this.platform);
+        });
+      }
+      async walk() {
+        return await new Z(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth === 1 / 0 ? 1 / 0 : this.maxDepth + this.scurry.cwd.depth(), platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).walk();
+      }
+      walkSync() {
+        return new Z(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth === 1 / 0 ? 1 / 0 : this.maxDepth + this.scurry.cwd.depth(), platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).walkSync();
+      }
+      iterateSync() {
+        return new Z(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth === 1 / 0 ? 1 / 0 : this.maxDepth + this.scurry.cwd.depth(), platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).iterateSync();
+      }
+      [Symbol.iterator]() {
+        return this.iterateSync();
+      }
+      iterate() {
+        return new Z(this.patterns, this.scurry.cwd, { ...this.opts, maxDepth: this.maxDepth === 1 / 0 ? 1 / 0 : this.maxDepth + this.scurry.cwd.depth(), platform: this.platform, nocase: this.nocase, includeChildMatches: this.includeChildMatches }).iterate();
+      }
+      [Symbol.asyncIterator]() {
+        return this.iterate();
+      }
+    };
+    var du = (e2, t2 = {}) => {
+      for (let n2 of Array.isArray(e2) ? e2 : [e2]) if (new U(n2, t2).hasMagic()) return true;
+      return false;
+    };
+    function ed(e2, t2 = {}) {
+      return new Q(e2, t2).walkSync();
     }
-    async function Bs(r, t = {}) {
-      return new pt.Glob(r, t).walk();
+    async function td(e2, t2 = {}) {
+      return new Q(e2, t2).walk();
     }
-    function gt(r, t = {}) {
-      return new pt.Glob(r, t).iterateSync();
+    function $(e2, t2 = {}) {
+      return new Q(e2, t2).iterateSync();
     }
-    function De(r, t = {}) {
-      return new pt.Glob(r, t).iterate();
+    function nd(e2, t2 = {}) {
+      return new Q(e2, t2).iterate();
     }
-    exports2.iterateSync = gt;
-    exports2.iterate = Object.assign(De, { sync: gt });
-    exports2.sync = Object.assign(Le, { iterate: gt });
-    exports2.glob = Object.assign(Bs, { glob: Bs, globSync: Le, sync: exports2.sync, globIterate: De, iterate: exports2.iterate, globIterateSync: gt, iterateSync: exports2.iterateSync, Glob: pt.Glob, hasMagic: Gn.hasMagic, escape: Gs.escape, unescape: Gs.unescape });
-    exports2.glob.glob = exports2.glob;
+    var rd = $;
+    var id = Object.assign(nd, { sync: $ });
+    var ad = Object.assign(ed, { iterate: $ });
+    var od = Object.assign(td, { glob: td, globSync: ed, sync: ad, globIterate: nd, iterate: id, globIterateSync: $, iterateSync: rd, Glob: Q, hasMagic: du, escape: A, unescape: j });
+    od.glob = od, exports2.Glob = Q, exports2.Ignore = Y, exports2.escape = A, exports2.glob = od, exports2.globIterate = nd, exports2.globIterateSync = $, exports2.globSync = ed, exports2.hasMagic = du, exports2.iterate = id, exports2.iterateSync = rd, exports2.sync = ad, exports2.unescape = j;
   }
 });
 

@@ -35,6 +35,8 @@ jobs:
           version-file: None
           unity-version: ${{ matrix.unity-version }}
           build-targets: ${{ matrix.build-target }}
+          # the streams include the beta and alpha, which only have prereleases until they ship
+          channels: f,b,a
           # the legacy rows install editors with known security alerts, which only need to install and activate
           allow-security-alert: true
       # macOS and Linux runners all report the same machine identity to Unity, so the license the license job activated
